@@ -93,9 +93,12 @@
         .ios-card {
             background: rgba(18, 18, 20, 0.7);
             backdrop-filter: blur(20px);
-            border-radius: 32px;
+            border-radius: 24px;
             border: 1px solid rgba(255,255,255,0.06);
             transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @media (min-width: 768px) {
+            .ios-card { border-radius: 32px; }
         }
 
         /* Cinematic Reveals */
@@ -120,7 +123,10 @@
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
         /* PE Grade Dashboard Table */
-        .pe-table th, .pe-table td { padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .pe-table th, .pe-table td { padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        @media (min-width: 768px) {
+            .pe-table th, .pe-table td { padding: 16px 20px; }
+        }
         .pe-table tr:last-child td { border-bottom: none; }
         .pe-table tr:hover td { background-color: rgba(255,255,255,0.02); }
 
@@ -159,11 +165,18 @@
         @keyframes modSnap4 { 0% { opacity: 0; transform: translate(100px, 100px) rotate(45deg); } 100% { opacity: 1; transform: translate(0, 0) rotate(0); } }
 
         /* --- COMIC PANEL JOURNEY --- */
-        .comic-panel {
-            position: sticky;
-            top: 15vh;
-            margin-bottom: 30vh;
-            box-shadow: 0 -20px 50px rgba(0,0,0,0.8);
+        @media (min-width: 768px) {
+            .comic-panel {
+                position: sticky;
+                box-shadow: 0 -20px 50px rgba(0,0,0,0.8);
+            }
+            .panel-1 { top: 15vh; margin-bottom: 30vh; }
+            .panel-2 { top: 20vh; margin-bottom: 30vh; }
+            .panel-3 { top: 25vh; margin-bottom: 0; }
+        }
+        @media (max-width: 767px) {
+            .comic-panel { margin-bottom: 1.5rem; }
+            .comic-panel:last-child { margin-bottom: 0; }
         }
 
         /* --- 3D GAMIFICATION EXPLOSIONS --- */
@@ -203,7 +216,7 @@
         .group:hover .bemmels-system .l-front { transform: translateZ(100px) translateX(-50px) rotateY(-15deg) rotateX(10deg); box-shadow: -30px 30px 60px rgba(79,209,168,0.4); filter: drop-shadow(0 0 15px rgba(79,209,168,0.3)); }
 
         /* GX100 Hover Explode */
-        .gx100-system .l-back { transform: translateZ(-10px) rotateY(-30deg); }
+        .gx100-system .l-back { transform: translateZ(-5px) rotateY(-30deg); }
         .gx100-system .l-mid { transform: translateZ(0px) rotateY(-30deg); }
         .gx100-system .l-front { transform: translateZ(10px) rotateY(-30deg); }
         
@@ -212,11 +225,19 @@
         .group:hover .gx100-system .l-front { transform: translateZ(120px) translateX(-80px) rotateY(-20deg); box-shadow: -30px 30px 60px rgba(0,0,0,0.9); }
 
         /* --- 3D ISOMETRIC MODULAR STUDIO --- */
-        .iso-assembly-scene, .iso-scene {
-            transform: rotateX(60deg) rotateZ(-45deg) scale(1.1);
+        .iso-scene { transform-style: preserve-3d; position: relative; }
+        
+        .iso-assembly-scene {
+            transform: rotateX(60deg) rotateZ(-45deg) scale(0.85);
             transform-style: preserve-3d; width: 240px; height: 240px; position: relative;
             transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
         }
+        @media (min-width: 768px) {
+            .iso-assembly-scene {
+                transform: rotateX(60deg) rotateZ(-45deg) scale(1.1);
+            }
+        }
+
         .assembly-layer { position: absolute; width: 100%; height: 100%; transform-style: preserve-3d; transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1); opacity: 0; }
 
         .asm-foundation { background: rgba(255,255,255,0.1); border: 2px solid rgba(79, 209, 168, 0.4); transform: translateZ(0px) scale(0.9); box-shadow: inset 0 0 40px rgba(79, 209, 168, 0.2); }
@@ -292,8 +313,8 @@
     </div>
 
     <!-- Concierge Buffer Overlay -->
-    <div id="concierge-buffer" class="fixed inset-0 z-[300] bg-black/90 backdrop-blur-2xl hidden flex-col items-center justify-center">
-        <div class="w-full max-w-md p-8 rounded-3xl border border-brand-green/30 bg-[#0a0a0c] shadow-[0_0_50px_rgba(79,209,168,0.2)]">
+    <div id="concierge-buffer" class="fixed inset-0 z-[300] bg-black/90 backdrop-blur-2xl hidden flex-col items-center justify-center px-4">
+        <div class="w-full max-w-md p-6 md:p-8 rounded-2xl md:rounded-3xl border border-brand-green/30 bg-[#0a0a0c] shadow-[0_0_50px_rgba(79,209,168,0.2)] max-h-[90vh] overflow-y-auto">
             <div class="flex justify-center mb-6">
                 <svg class="w-12 h-12 text-brand-green animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
             </div>
@@ -306,65 +327,65 @@
 
     <!-- Jarvis-Style Gamified Commit Capital Filter Modal -->
     <div id="commit-modal" class="fixed inset-0 z-[250] bg-black/90 backdrop-blur-2xl hidden flex-col items-center justify-center p-4">
-        <div class="w-full max-w-2xl bg-[#050505] border border-brand-green/20 rounded-[32px] overflow-hidden shadow-[0_0_80px_rgba(79,209,168,0.15)] relative">
+        <div class="w-full max-w-2xl bg-[#050505] border border-brand-green/20 rounded-2xl md:rounded-[32px] overflow-hidden shadow-[0_0_80px_rgba(79,209,168,0.15)] relative max-h-[95vh] flex flex-col">
             
             <!-- Scanner line effect -->
-            <div class="absolute inset-x-0 h-[1px] bg-brand-green/50 shadow-[0_0_20px_#4fd1a8] top-0 animate-[scan_3s_ease-in-out_infinite] z-30"></div>
+            <div class="absolute inset-x-0 h-[1px] bg-brand-green/50 shadow-[0_0_20px_#4fd1a8] top-0 animate-[scan_3s_ease-in-out_infinite] z-30 pointer-events-none"></div>
             
-            <div class="p-8 flex flex-col items-center border-b border-white/5 relative overflow-hidden">
+            <div class="p-6 md:p-8 flex flex-col items-center border-b border-white/5 relative overflow-hidden flex-shrink-0">
                 <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(79,209,168,0.1),transparent_70%)]"></div>
                 <!-- AI Orb -->
-                <div class="w-20 h-20 rounded-full border border-brand-green/30 flex items-center justify-center relative mb-4 shadow-[0_0_30px_rgba(79,209,168,0.2)]">
+                <div class="w-16 h-16 md:w-20 md:h-20 rounded-full border border-brand-green/30 flex items-center justify-center relative mb-4 shadow-[0_0_30px_rgba(79,209,168,0.2)]">
                     <div class="absolute inset-2 rounded-full border border-brand-green/50 border-t-transparent animate-spin"></div>
                     <div class="absolute inset-4 rounded-full border border-brand-teal/50 border-b-transparent animate-[spin_2s_linear_infinite_reverse]"></div>
-                    <div class="w-6 h-6 bg-brand-green rounded-full blur-[4px] animate-pulse"></div>
+                    <div class="w-4 h-4 md:w-6 md:h-6 bg-brand-green rounded-full blur-[4px] animate-pulse"></div>
                 </div>
-                <h3 class="text-xl font-black text-white tracking-widest uppercase z-10">Fjäll Allocation Concierge</h3>
-                <p class="text-brand-green font-mono text-[10px] tracking-widest mt-2 uppercase z-10">Awaiting Institutional Input...</p>
+                <h3 class="text-lg md:text-xl font-black text-white tracking-widest uppercase z-10 text-center">Fjäll Allocation Concierge</h3>
+                <p class="text-brand-green font-mono text-[10px] tracking-widest mt-2 uppercase z-10 text-center">Awaiting Institutional Input...</p>
                 
-                <button onclick="window.closeCommitModal()" class="absolute top-6 right-6 text-brand-muted hover:text-white transition-colors z-20">
+                <button onclick="window.closeCommitModal()" class="absolute top-4 right-4 md:top-6 md:right-6 text-brand-muted hover:text-white transition-colors z-20">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                 </button>
             </div>
 
-            <div class="p-10 relative z-10 h-72 flex items-center justify-center">
+            <div class="p-6 md:p-10 relative z-10 flex-1 overflow-y-auto flex flex-col justify-center min-h-[250px] w-full">
                 
                 <!-- STEP 1: Firm -->
                 <div id="filter-step-1" class="w-full space-y-6">
-                    <div class="relative group">
+                    <div class="relative group max-w-lg mx-auto w-full">
                         <label class="block text-[10px] font-bold text-brand-green uppercase tracking-widest mb-4 font-mono text-center">> Identify Firm Designation</label>
                         <div class="relative">
-                            <input id="investor-firm" type="text" class="w-full bg-black border border-white/10 text-white rounded-lg px-4 py-4 font-mono text-sm focus:border-brand-green focus:outline-none transition-colors text-center placeholder-gray-700" placeholder="e.g., Sequoia Capital" required>
+                            <input id="investor-firm" type="text" class="w-full bg-black border border-white/10 text-white rounded-lg px-4 py-3 md:py-4 font-mono text-sm focus:border-brand-green focus:outline-none transition-colors text-center placeholder-gray-700" placeholder="e.g., Sequoia Capital" required>
                             <div class="absolute right-3 top-1/2 -translate-y-1/2 w-2 h-2 bg-brand-green rounded-full opacity-0 group-focus-within:opacity-100 animate-pulse"></div>
                         </div>
                     </div>
-                    <button type="button" onclick="window.nextFilterStep(1, 2)" class="w-full mt-4 py-4 bg-brand-green text-black font-black tracking-widest uppercase text-xs rounded-lg hover:bg-white transition-all shadow-[0_0_20px_rgba(79,209,168,0.2)] hover:shadow-[0_0_40px_rgba(255,255,255,0.4)]">
+                    <button type="button" onclick="window.nextFilterStep(1, 2)" class="w-full max-w-lg mx-auto block mt-4 py-3 md:py-4 bg-brand-green text-black font-black tracking-widest uppercase text-xs rounded-lg hover:bg-white transition-all shadow-[0_0_20px_rgba(79,209,168,0.2)] hover:shadow-[0_0_40px_rgba(255,255,255,0.4)]">
                         Acknowledge & Proceed
                     </button>
                 </div>
 
                 <!-- STEP 2: Email -->
                 <div id="filter-step-2" class="w-full space-y-6 hidden">
-                    <div class="relative group">
+                    <div class="relative group max-w-lg mx-auto w-full">
                         <label class="block text-[10px] font-bold text-brand-green uppercase tracking-widest mb-4 font-mono text-center">> Establish Secure Relay (Email)</label>
-                        <input id="investor-email" type="email" class="w-full bg-black border border-white/10 text-white rounded-lg px-4 py-4 font-mono text-sm focus:border-brand-green focus:outline-none transition-colors text-center placeholder-gray-700" placeholder="investor@firm.com" required>
+                        <input id="investor-email" type="email" class="w-full bg-black border border-white/10 text-white rounded-lg px-4 py-3 md:py-4 font-mono text-sm focus:border-brand-green focus:outline-none transition-colors text-center placeholder-gray-700" placeholder="investor@firm.com" required>
                     </div>
-                    <button type="button" onclick="window.nextFilterStep(2, 3)" class="w-full mt-4 py-4 bg-brand-green text-black font-black tracking-widest uppercase text-xs rounded-lg hover:bg-white transition-all shadow-[0_0_20px_rgba(79,209,168,0.2)] hover:shadow-[0_0_40px_rgba(255,255,255,0.4)]">
+                    <button type="button" onclick="window.nextFilterStep(2, 3)" class="w-full max-w-lg mx-auto block mt-4 py-3 md:py-4 bg-brand-green text-black font-black tracking-widest uppercase text-xs rounded-lg hover:bg-white transition-all shadow-[0_0_20px_rgba(79,209,168,0.2)] hover:shadow-[0_0_40px_rgba(255,255,255,0.4)]">
                         Establish Link
                     </button>
                 </div>
 
                 <!-- STEP 3: Timeline -->
-                <div id="filter-step-3" class="w-full space-y-6 hidden">
-                    <label class="block text-[10px] font-bold text-brand-green uppercase tracking-widest mb-4 font-mono text-center">> Select Capital Deployment Horizon</label>
-                    <div class="space-y-3">
-                        <button type="button" onclick="window.completeFilter('Immediate (< 30 Days)')" class="w-full py-4 bg-black border border-white/10 text-white font-mono tracking-widest text-xs uppercase rounded-lg hover:border-brand-green hover:text-brand-green transition-all focus:outline-none">
+                <div id="filter-step-3" class="w-full space-y-4 md:space-y-6 hidden max-w-lg mx-auto">
+                    <label class="block text-[10px] font-bold text-brand-green uppercase tracking-widest mb-2 md:mb-4 font-mono text-center">> Select Capital Deployment Horizon</label>
+                    <div class="space-y-2 md:space-y-3">
+                        <button type="button" onclick="window.completeFilter('Immediate (< 30 Days)')" class="w-full py-3 md:py-4 bg-black border border-white/10 text-white font-mono tracking-widest text-xs uppercase rounded-lg hover:border-brand-green hover:text-brand-green transition-all focus:outline-none">
                             Immediate (< 30 Days)
                         </button>
-                        <button type="button" onclick="window.completeFilter('Strategic (Q3/Q4 2026)')" class="w-full py-4 bg-black border border-white/10 text-white font-mono tracking-widest text-xs uppercase rounded-lg hover:border-brand-green hover:text-brand-green transition-all focus:outline-none">
+                        <button type="button" onclick="window.completeFilter('Strategic (Q3/Q4 2026)')" class="w-full py-3 md:py-4 bg-black border border-white/10 text-white font-mono tracking-widest text-xs uppercase rounded-lg hover:border-brand-green hover:text-brand-green transition-all focus:outline-none">
                             Strategic (Q3/Q4 2026)
                         </button>
-                        <button type="button" onclick="window.completeFilter('Exploratory')" class="w-full py-4 bg-black border border-white/10 text-white font-mono tracking-widest text-xs uppercase rounded-lg hover:border-brand-green hover:text-brand-green transition-all focus:outline-none">
+                        <button type="button" onclick="window.completeFilter('Exploratory')" class="w-full py-3 md:py-4 bg-black border border-white/10 text-white font-mono tracking-widest text-xs uppercase rounded-lg hover:border-brand-green hover:text-brand-green transition-all focus:outline-none">
                             Exploratory / Watchlist
                         </button>
                     </div>
@@ -375,23 +396,23 @@
     </div>
 
     <!-- Floating Dynamic Island Nav -->
-    <nav class="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-[900px] ios-glass rounded-full px-5 py-3 flex items-center justify-between shadow-[0_20px_40px_rgba(0,0,0,0.8)]">
-        <a href="#" class="h-6 flex-shrink-0 hover:opacity-80 transition-opacity flex items-center gap-3">
+    <nav class="fixed top-6 left-1/2 -translate-x-1/2 z-40 w-[95%] max-w-[900px] ios-glass rounded-full px-4 md:px-5 py-3 flex items-center justify-between shadow-[0_20px_40px_rgba(0,0,0,0.8)]">
+        <a href="#" class="h-5 md:h-6 flex-shrink-0 hover:opacity-80 transition-opacity flex items-center gap-2 md:gap-3">
             <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-full w-auto">
                 <path d="M10,65 L70,25 L130,65 L105,82 L70,58 L35,82 Z" fill="#4fd1a8"/>
                 <path d="M70,75 L105,100 L70,125 L35,100 Z" fill="#357766"/>
             </svg>
-            <span class="font-black tracking-tight text-white text-lg">FJÄLL</span>
+            <span class="font-black tracking-tight text-white text-base md:text-lg">FJÄLL</span>
         </a>
 
         <div class="hidden md:flex items-center gap-8 text-[13px] font-medium tracking-wide">
             <a href="#manifesto" class="nav-link active">Manifesto</a>
             <a href="#journey" class="nav-link">The Evolution</a>
-            <a href="#product" class="nav-link">Platform</a>
+            <a href="#assembly" class="nav-link">Platform</a>
             <a href="#economics" class="nav-link">Financial Engine</a>
         </div>
 
-        <button onclick="window.openCommitModal()" class="bg-white text-black px-6 py-2.5 rounded-full text-[13px] font-bold hover:bg-brand-green hover:text-black transition-colors flex-shrink-0 shadow-lg">
+        <button onclick="window.openCommitModal()" class="bg-white text-black px-4 py-2 md:px-6 md:py-2.5 rounded-full text-[11px] md:text-[13px] font-bold hover:bg-brand-green hover:text-black transition-colors flex-shrink-0 shadow-lg">
             Commit Capital
         </button>
     </nav>
@@ -429,8 +450,8 @@
         <div class="max-w-[1080px] mx-auto px-6">
             
             <!-- 01: The Journey Comic Story -->
-            <section id="journey" class="pt-24 pb-48 relative">
-                <div class="reveal text-center mb-16 relative z-20">
+            <section id="journey" class="pt-24 pb-24 md:pb-48 relative">
+                <div class="reveal text-center mb-12 md:mb-16 relative z-20">
                     <div class="text-[12px] font-bold tracking-widest text-brand-green uppercase mb-4">The Evolution</div>
                     <h2 class="text-4xl md:text-6xl font-black tracking-tight mb-6">From Friction to the Future.</h2>
                     <p class="text-xl text-brand-muted font-medium max-w-2xl mx-auto">
@@ -440,16 +461,16 @@
 
                 <div class="relative w-full">
                     <!-- Panel 1: The Friction -->
-                    <div class="comic-panel ios-card bg-[#0a0a0c] border border-red-900/30 p-10 md:p-16 z-10 overflow-hidden">
+                    <div class="comic-panel panel-1 ios-card bg-[#0a0a0c] border border-red-900/30 p-6 md:p-16 z-10 overflow-hidden">
                         <div class="absolute inset-0 bg-gradient-to-br from-red-500/5 to-transparent"></div>
-                        <div class="relative z-10 flex flex-col md:flex-row gap-10 items-center">
+                        <div class="relative z-10 flex flex-col md:flex-row gap-8 md:gap-10 items-center">
                             <div class="flex-1">
                                 <div class="text-red-500 font-bold tracking-widest uppercase text-xs mb-2">Panel 01: The Friction</div>
-                                <h3 class="text-4xl font-black text-white mb-4">The Mud & The Chaos.</h3>
-                                <p class="text-brand-muted leading-relaxed text-lg mb-6">Traditional construction forces complex, heavy fabrication outdoors. Timelines are held hostage by weather. Labour is scarce. Capital is trapped for 24 months before an asset ever generates yield.</p>
-                                <div class="flex gap-4">
-                                    <span class="px-3 py-1 bg-red-500/10 text-red-500 text-xs font-bold rounded">WEATHER DELAYS</span>
-                                    <span class="px-3 py-1 bg-red-500/10 text-red-500 text-xs font-bold rounded">LABOUR DEPENDENCY</span>
+                                <h3 class="text-3xl md:text-4xl font-black text-white mb-4">The Mud & The Chaos.</h3>
+                                <p class="text-brand-muted leading-relaxed text-base md:text-lg mb-6">Traditional construction forces complex, heavy fabrication outdoors. Timelines are held hostage by weather. Labour is scarce. Capital is trapped for 24 months before an asset ever generates yield.</p>
+                                <div class="flex flex-wrap gap-3 md:gap-4">
+                                    <span class="px-3 py-1 bg-red-500/10 text-red-500 text-[10px] md:text-xs font-bold rounded">WEATHER DELAYS</span>
+                                    <span class="px-3 py-1 bg-red-500/10 text-red-500 text-[10px] md:text-xs font-bold rounded">LABOUR DEPENDENCY</span>
                                 </div>
                             </div>
                             <div class="w-full md:w-1/3 aspect-video bg-[#0a0a0c] rounded-2xl border border-red-900/50 flex items-center justify-center overflow-hidden perspective-container">
@@ -463,16 +484,16 @@
                     </div>
 
                     <!-- Panel 2: The Shift -->
-                    <div class="comic-panel ios-card bg-[#121214] border border-white/10 p-10 md:p-16 z-20 overflow-hidden" style="top: 20vh;">
+                    <div class="comic-panel panel-2 ios-card bg-[#121214] border border-white/10 p-6 md:p-16 z-20 overflow-hidden">
                         <div class="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent"></div>
-                        <div class="relative z-10 flex flex-col md:flex-row gap-10 items-center">
+                        <div class="relative z-10 flex flex-col md:flex-row gap-8 md:gap-10 items-center">
                             <div class="flex-1">
                                 <div class="text-white/50 font-bold tracking-widest uppercase text-xs mb-2">Panel 02: The Paradigm Shift</div>
-                                <h3 class="text-4xl font-black text-white mb-4">Moving Indoors.</h3>
-                                <p class="text-brand-muted leading-relaxed text-lg mb-6">We don't build faster on-site. We eliminate on-site building entirely. By shifting structural creation to precise, climate-controlled factory hubs, we replace the manual relic with automated manufacturing.</p>
-                                <div class="flex gap-4">
-                                    <span class="px-3 py-1 bg-white/10 text-white text-xs font-bold rounded">CLIMATE-CONTROLLED</span>
-                                    <span class="px-3 py-1 bg-white/10 text-white text-xs font-bold rounded">OFF-SITE FABRICATION</span>
+                                <h3 class="text-3xl md:text-4xl font-black text-white mb-4">Moving Indoors.</h3>
+                                <p class="text-brand-muted leading-relaxed text-base md:text-lg mb-6">We don't build faster on-site. We eliminate on-site building entirely. By shifting structural creation to precise, climate-controlled factory hubs, we replace the manual relic with automated manufacturing.</p>
+                                <div class="flex flex-wrap gap-3 md:gap-4">
+                                    <span class="px-3 py-1 bg-white/10 text-white text-[10px] md:text-xs font-bold rounded">CLIMATE-CONTROLLED</span>
+                                    <span class="px-3 py-1 bg-white/10 text-white text-[10px] md:text-xs font-bold rounded">OFF-SITE FABRICATION</span>
                                 </div>
                             </div>
                             <div class="w-full md:w-1/3 aspect-video bg-[#0a0a0c] rounded-2xl border border-white/20 flex items-center justify-center overflow-hidden perspective-container relative">
@@ -487,16 +508,16 @@
                     </div>
 
                     <!-- Panel 3: The Future -->
-                    <div class="comic-panel ios-card bg-[#0a0a0c] border border-brand-green/30 p-10 md:p-16 z-30 overflow-hidden" style="top: 25vh; margin-bottom: 0;">
+                    <div class="comic-panel panel-3 ios-card bg-[#0a0a0c] border border-brand-green/30 p-6 md:p-16 z-30 overflow-hidden">
                         <div class="absolute inset-0 bg-gradient-to-br from-brand-green/10 to-transparent"></div>
-                        <div class="relative z-10 flex flex-col md:flex-row gap-10 items-center">
+                        <div class="relative z-10 flex flex-col md:flex-row gap-8 md:gap-10 items-center">
                             <div class="flex-1">
                                 <div class="text-brand-green font-bold tracking-widest uppercase text-xs mb-2">Panel 03: The Future</div>
-                                <h3 class="text-4xl font-black text-white mb-4">The Hardware Antidote.</h3>
-                                <p class="text-brand-muted leading-relaxed text-lg mb-6">Precision components arrive flat-packed and snap together perfectly. No heavy cranes. No compounding human error. Timelines compress to 8 months. Developers recycle capital instantly.</p>
-                                <div class="flex gap-4">
-                                    <span class="px-3 py-1 bg-brand-green/20 text-brand-green text-xs font-bold rounded">8-MONTH BUILD</span>
-                                    <span class="px-3 py-1 bg-brand-green/20 text-brand-green text-xs font-bold rounded">FRICTIONLESS ASSEMBLY</span>
+                                <h3 class="text-3xl md:text-4xl font-black text-white mb-4">The Hardware Antidote.</h3>
+                                <p class="text-brand-muted leading-relaxed text-base md:text-lg mb-6">Precision components arrive flat-packed and snap together perfectly. No heavy cranes. No compounding human error. Timelines compress to 8 months. Developers recycle capital instantly.</p>
+                                <div class="flex flex-wrap gap-3 md:gap-4">
+                                    <span class="px-3 py-1 bg-brand-green/20 text-brand-green text-[10px] md:text-xs font-bold rounded">8-MONTH BUILD</span>
+                                    <span class="px-3 py-1 bg-brand-green/20 text-brand-green text-[10px] md:text-xs font-bold rounded">FRICTIONLESS ASSEMBLY</span>
                                 </div>
                             </div>
                             <div class="w-full md:w-1/3 aspect-video bg-[#0a0a0c] rounded-2xl border border-brand-green/50 flex items-center justify-center relative overflow-hidden perspective-container">
@@ -520,45 +541,45 @@
                     <div class="text-[12px] font-bold tracking-widest text-brand-green uppercase mb-4">The Hardware Moat</div>
                     <h2 class="text-4xl md:text-6xl font-black tracking-tight mb-8">Building blocks of the future.</h2>
                     <p class="text-xl md:text-2xl text-brand-muted font-light leading-relaxed max-w-3xl">
-                        We don't just supply materials. We supply an integrated ecosystem. Experience how we turn digital precision into physical reality.
+                        We don't just supply materials. We supply an integrated ecosystem. Hover over our proprietary hardware to inspect the architecture of mass.
                     </p>
                 </div>
 
                 <div class="space-y-8">
                     
                     <!-- BEMMELS Gamification Card -->
-                    <div class="ios-card p-8 md:p-12 reveal relative overflow-hidden group bg-gradient-to-br from-[#121214] to-[#0a0a0c]">
+                    <div class="ios-card p-6 md:p-12 reveal relative overflow-hidden group bg-gradient-to-br from-[#121214] to-[#0a0a0c]">
                         <div class="flex flex-col md:flex-row gap-10 items-center justify-between relative z-10">
                             <div class="w-full md:w-1/2">
                                 <div class="inline-block px-3 py-1 bg-black text-[#4fd1a8] text-[10px] font-bold tracking-widest uppercase rounded mb-6 border border-[#4fd1a8]/20">1:20 Steel Ratio Showcase</div>
-                                <h3 class="text-4xl font-bold text-white tracking-tight mb-4">BEMMELS Volcanic Core</h3>
-                                <p class="text-brand-muted text-lg leading-relaxed mb-8">The successor to structural steel. Fusing advanced composites with volcanic rock fibre yields a non-corrosive structural framework that defies gravity.</p>
+                                <h3 class="text-3xl md:text-4xl font-bold text-white tracking-tight mb-4">BEMMELS Volcanic Core</h3>
+                                <p class="text-brand-muted text-base md:text-lg leading-relaxed mb-8">The successor to structural steel. Fusing advanced composites with volcanic rock fibre yields a non-corrosive structural framework that defies gravity.</p>
                                 
-                                <div class="grid grid-cols-2 gap-6 pt-6 border-t border-brand-border">
+                                <div class="grid grid-cols-2 gap-4 md:gap-6 pt-6 border-t border-brand-border">
                                     <div>
-                                        <div class="text-white font-bold mb-1">1:20 Ratio</div>
-                                        <div class="text-sm text-brand-muted">Eradicates heavy machinery.</div>
+                                        <div class="text-white font-bold text-sm md:text-base mb-1">1:20 Ratio</div>
+                                        <div class="text-xs md:text-sm text-brand-muted">Eradicates heavy machinery.</div>
                                     </div>
                                     <div>
-                                        <div class="text-white font-bold mb-1">Total Immunity</div>
-                                        <div class="text-sm text-brand-muted">Zero marine salt-air corrosion.</div>
+                                        <div class="text-white font-bold text-sm md:text-base mb-1">Total Immunity</div>
+                                        <div class="text-xs md:text-sm text-brand-muted">Zero marine salt-air corrosion.</div>
                                     </div>
                                 </div>
                             </div>
                             
                             <!-- BEMMELS Lines to Solid Interactivity -->
-                            <div class="w-full md:w-1/2 flex justify-center perspective-container">
+                            <div class="w-full md:w-1/2 flex justify-center perspective-container py-8 md:py-0">
                                 <div class="w-48 h-64 relative preserve-3d bemmels-system cursor-crosshair">
                                     <div class="gami-layer l-back bg-[#111]/40 border-2 border-dashed border-[#444] rounded-lg flex items-center justify-center p-4">
                                         <span class="text-[#555] font-bold text-xs uppercase text-center tracking-widest">Heavy Steel<br>(Obsolete)</span>
                                     </div>
                                     <div class="gami-layer l-front bg-[#1c1c1e]/90 border border-brand-green/60 rounded-lg flex items-center justify-center">
-                                        <span class="text-brand-green font-bold text-xs uppercase rotate-90 tracking-widest transition-opacity group-hover:opacity-0 absolute z-20">Hover to Inspect</span>
+                                        <span class="text-brand-green font-bold text-[10px] md:text-xs uppercase rotate-90 tracking-widest transition-opacity group-hover:opacity-0 absolute z-20">Hover to Inspect</span>
                                         
                                         <div class="absolute inset-0 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 p-4 text-center gap-2">
                                             <div class="w-full h-full absolute inset-0 opacity-30 mix-blend-screen" style="background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, #4fd1a8 10px, #4fd1a8 20px);"></div>
-                                            <span class="text-brand-green font-black text-xl tracking-widest z-10 bg-black/90 px-4 py-2 rounded border border-brand-green/30">BEMMELS</span>
-                                            <span class="text-white font-bold text-[10px] tracking-widest z-10 bg-black/80 px-2 py-1 rounded">VOLCANIC CORE</span>
+                                            <span class="text-brand-green font-black text-lg md:text-xl tracking-widest z-10 bg-black/90 px-3 py-2 md:px-4 md:py-2 rounded border border-brand-green/30">BEMMELS</span>
+                                            <span class="text-white font-bold text-[8px] md:text-[10px] tracking-widest z-10 bg-black/80 px-2 py-1 rounded">VOLCANIC CORE</span>
                                         </div>
                                     </div>
                                 </div>
@@ -567,27 +588,27 @@
                     </div>
 
                     <!-- GX-100 Exploded View Card -->
-                    <div class="ios-card p-8 md:p-12 reveal relative overflow-hidden group bg-gradient-to-br from-[#121214] to-[#0a0a0c]">
+                    <div class="ios-card p-6 md:p-12 reveal relative overflow-hidden group bg-gradient-to-br from-[#121214] to-[#0a0a0c]">
                         <div class="flex flex-col md:flex-row gap-10 items-center justify-between relative z-10">
                             <div class="w-full md:w-1/2">
                                 <div class="inline-block px-3 py-1 bg-black text-white text-[10px] font-bold tracking-widest uppercase rounded mb-6 border border-white/20">The Envelope</div>
-                                <h3 class="text-4xl font-bold text-white tracking-tight mb-4">GX-100 Snap Panels</h3>
-                                <p class="text-brand-muted text-lg leading-relaxed mb-8">CNC-milled off-site guaranteeing absolute engineered accuracy. Delivered flat-packed and ready to lock in place without manual adjustments.</p>
+                                <h3 class="text-3xl md:text-4xl font-bold text-white tracking-tight mb-4">GX-100 Snap Panels</h3>
+                                <p class="text-brand-muted text-base md:text-lg leading-relaxed mb-8">CNC-milled off-site guaranteeing absolute engineered accuracy. Delivered flat-packed and ready to lock in place without manual adjustments.</p>
                                 
-                                <div class="grid grid-cols-2 gap-6 pt-6 border-t border-brand-border">
+                                <div class="grid grid-cols-2 gap-4 md:gap-6 pt-6 border-t border-brand-border">
                                     <div>
-                                        <div class="text-white font-bold mb-1">Engineered Precision</div>
-                                        <div class="text-sm text-brand-muted">Locks perfectly to eliminate errors.</div>
+                                        <div class="text-white font-bold text-sm md:text-base mb-1">Engineered Precision</div>
+                                        <div class="text-xs md:text-sm text-brand-muted">Locks perfectly to eliminate errors.</div>
                                     </div>
                                     <div>
-                                        <div class="text-white font-bold mb-1">Weather Shield</div>
-                                        <div class="text-sm text-brand-muted">Supreme fire & moisture resistance.</div>
+                                        <div class="text-white font-bold text-sm md:text-base mb-1">Weather Shield</div>
+                                        <div class="text-xs md:text-sm text-brand-muted">Supreme fire & moisture resistance.</div>
                                     </div>
                                 </div>
                             </div>
                             
                             <!-- GX-100 3D Exploded Visual -->
-                            <div class="w-full md:w-1/2 flex justify-center perspective-container">
+                            <div class="w-full md:w-1/2 flex justify-center perspective-container py-8 md:py-0">
                                 <div class="w-40 h-64 relative preserve-3d gx100-system cursor-crosshair">
                                     <!-- Inner -->
                                     <div class="gami-layer l-back bg-[#151515] border border-white/10 rounded-xl flex items-center justify-center p-4 text-center">
@@ -599,8 +620,8 @@
                                     </div>
                                     <!-- Exterior -->
                                     <div class="gami-layer l-front bg-[#222225] border border-white/20 rounded-xl flex items-center justify-center p-4 text-center">
-                                        <span class="text-white/80 font-bold text-xs uppercase rotate-90 tracking-widest transition-opacity group-hover:opacity-0 absolute">Hover to Explode</span>
-                                        <span class="text-white/90 font-bold text-xs uppercase rotate-90 tracking-widest absolute opacity-0 group-hover:opacity-100 transition-opacity z-10 bg-black/50 px-3 py-1.5 rounded">Exterior Shield</span>
+                                        <span class="text-white/80 font-bold text-[10px] md:text-xs uppercase rotate-90 tracking-widest transition-opacity group-hover:opacity-0 absolute">Hover to Explode</span>
+                                        <span class="text-white/90 font-bold text-[10px] md:text-xs uppercase rotate-90 tracking-widest absolute opacity-0 group-hover:opacity-100 transition-opacity z-10 bg-black/50 px-3 py-1.5 rounded">Exterior Shield</span>
                                     </div>
                                 </div>
                             </div>
@@ -622,7 +643,7 @@
                 <div class="ios-card bg-gradient-to-br from-[#121214] to-black border border-white/10 overflow-hidden reveal flex flex-col lg:flex-row h-auto lg:h-[600px]">
                     
                     <!-- Control Panel (Left) -->
-                    <div class="w-full lg:w-1/3 p-8 border-b lg:border-b-0 lg:border-r border-white/5 flex flex-col justify-center bg-[#0a0a0c] z-20">
+                    <div class="w-full lg:w-1/3 p-6 md:p-8 border-b lg:border-b-0 lg:border-r border-white/5 flex flex-col justify-center bg-[#0a0a0c] z-20">
                         <h3 class="text-2xl font-bold text-white mb-6">Assembly Sequencer</h3>
                         <p class="text-sm text-brand-muted mb-8 leading-relaxed">Select a stage below to build the structure. Our modular components arrive flat-packed and snap together seamlessly.</p>
                         
@@ -632,26 +653,26 @@
                             </button>
                             <button onclick="window.setAssemblyStep(2)" id="btn-asm-2" class="studio-btn w-full text-left p-4 rounded-xl text-brand-muted hover:text-white hover:bg-white/5 font-medium text-sm flex justify-between items-center">
                                 <span>2. Structure (BEMMELS)</span>
-                                <span class="text-[10px] font-mono opacity-50 bg-black/50 px-2 py-1 rounded">1:20 Ratio</span>
+                                <span class="text-[10px] font-mono opacity-50 bg-black/50 px-2 py-1 rounded hidden md:block">1:20 Ratio</span>
                             </button>
                             <button onclick="window.setAssemblyStep(3)" id="btn-asm-3" class="studio-btn w-full text-left p-4 rounded-xl text-brand-muted hover:text-white hover:bg-white/5 font-medium text-sm flex justify-between items-center">
                                 <span>3. Envelope (GX-100)</span>
-                                <span class="text-[10px] font-mono opacity-50 bg-black/50 px-2 py-1 rounded">Snap Panel</span>
+                                <span class="text-[10px] font-mono opacity-50 bg-black/50 px-2 py-1 rounded hidden md:block">Snap Panel</span>
                             </button>
                             <button onclick="window.setAssemblyStep(4)" id="btn-asm-4" class="studio-btn w-full text-left p-4 rounded-xl text-brand-muted hover:text-white hover:bg-white/5 font-medium text-sm flex justify-between items-center">
                                 <span>4. Roofing / Finish</span>
-                                <span class="text-[10px] font-mono opacity-50 bg-black/50 px-2 py-1 rounded">Locked</span>
+                                <span class="text-[10px] font-mono opacity-50 bg-black/50 px-2 py-1 rounded hidden md:block">Locked</span>
                             </button>
                         </div>
                     </div>
 
                     <!-- CSS 3D Scene (Right) -->
-                    <div class="w-full lg:w-2/3 relative flex items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_center,rgba(79,209,168,0.1),transparent_70%)] perspective-container p-10 min-h-[400px]">
+                    <div class="w-full lg:w-2/3 relative flex items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_center,rgba(79,209,168,0.1),transparent_70%)] perspective-container p-6 md:p-10 min-h-[350px] md:min-h-[400px]">
                         
                         <!-- Dynamic Info Overlay -->
-                        <div class="absolute top-6 right-8 text-right z-20">
-                            <div id="studio-info-title" class="text-brand-green font-bold tracking-widest text-xs uppercase mb-1">Site Prepared</div>
-                            <div id="studio-info-desc" class="text-white text-sm">Minimal ecological footprint.</div>
+                        <div class="absolute top-6 right-6 md:right-8 text-right z-20">
+                            <div id="studio-info-title" class="text-brand-green font-bold tracking-widest text-[10px] md:text-xs uppercase mb-1">Site Prepared</div>
+                            <div id="studio-info-desc" class="text-white text-xs md:text-sm">Minimal ecological footprint.</div>
                         </div>
 
                         <!-- Isometric Assembly Rig -->
@@ -688,70 +709,70 @@
                 <div class="ios-card bg-[#0a0a0c] overflow-hidden reveal">
                     <!-- Dashboard Tabs -->
                     <div class="flex border-b border-white/5 bg-[#121214] px-4 overflow-x-auto">
-                        <button onclick="window.setDashTab('unit')" id="tab-unit" class="dash-tab active px-6 py-4 text-sm font-bold tracking-widest uppercase whitespace-nowrap">Unit Economics</button>
-                        <button onclick="window.setDashTab('pipeline')" id="tab-pipeline" class="dash-tab px-6 py-4 text-sm font-bold tracking-widest uppercase whitespace-nowrap">Contracted Pipeline</button>
-                        <button onclick="window.setDashTab('payback')" id="tab-payback" class="dash-tab px-6 py-4 text-sm font-bold tracking-widest uppercase whitespace-nowrap">Payback Paradigm</button>
+                        <button onclick="window.setDashTab('unit')" id="tab-unit" class="dash-tab active px-4 md:px-6 py-4 text-xs md:text-sm font-bold tracking-widest uppercase whitespace-nowrap">Unit Economics</button>
+                        <button onclick="window.setDashTab('pipeline')" id="tab-pipeline" class="dash-tab px-4 md:px-6 py-4 text-xs md:text-sm font-bold tracking-widest uppercase whitespace-nowrap">Contracted Pipeline</button>
+                        <button onclick="window.setDashTab('payback')" id="tab-payback" class="dash-tab px-4 md:px-6 py-4 text-xs md:text-sm font-bold tracking-widest uppercase whitespace-nowrap">Payback Paradigm</button>
                     </div>
 
                     <!-- Pane 1: Unit Economics Table (PE Style) -->
                     <div id="pane-unit" class="dash-pane active p-2 overflow-x-auto">
-                        <table class="w-full text-left font-mono text-sm pe-table min-w-[600px]">
+                        <table class="w-full text-left font-mono text-[10px] md:text-sm pe-table min-w-[600px]">
                             <thead>
-                                <tr class="text-brand-muted text-xs uppercase tracking-widest bg-black/50">
-                                    <th class="p-4 border-b border-white/5">Metric</th>
-                                    <th class="p-4 border-b border-white/5">Traditional Masonry</th>
-                                    <th class="p-4 border-b border-white/5 text-brand-green bg-brand-green/5">Fjäll MMC</th>
-                                    <th class="p-4 border-b border-white/5 text-right">Financial Impact</th>
+                                <tr class="text-brand-muted uppercase tracking-widest bg-black/50">
+                                    <th class="border-b border-white/5">Metric</th>
+                                    <th class="border-b border-white/5">Traditional Masonry</th>
+                                    <th class="border-b border-white/5 text-brand-green bg-brand-green/5">Fjäll MMC</th>
+                                    <th class="border-b border-white/5 text-right">Financial Impact</th>
                                 </tr>
                             </thead>
                             <tbody class="text-gray-300">
                                 <tr>
-                                    <td class="p-4 border-b border-white/5 font-semibold text-white">Time to Revenue</td>
-                                    <td class="p-4 border-b border-white/5">24 Months</td>
-                                    <td class="p-4 border-b border-white/5 text-brand-green font-bold bg-brand-green/5">8 Months</td>
-                                    <td class="p-4 border-b border-white/5 text-right text-brand-teal font-bold">- 66% Timeline</td>
+                                    <td class="border-b border-white/5 font-semibold text-white">Time to Revenue</td>
+                                    <td class="border-b border-white/5">24 Months</td>
+                                    <td class="border-b border-white/5 text-brand-green font-bold bg-brand-green/5">8 Months</td>
+                                    <td class="border-b border-white/5 text-right text-brand-teal font-bold">- 66% Timeline</td>
                                 </tr>
                                 <tr>
-                                    <td class="p-4 border-b border-white/5 font-semibold text-white">Labour Dependency</td>
-                                    <td class="p-4 border-b border-white/5">High (Specialised Trades)</td>
-                                    <td class="p-4 border-b border-white/5 text-brand-green font-bold bg-brand-green/5">Low (Frictionless Assembly)</td>
-                                    <td class="p-4 border-b border-white/5 text-right text-brand-teal font-bold">Margin Protection</td>
+                                    <td class="border-b border-white/5 font-semibold text-white">Labour Dependency</td>
+                                    <td class="border-b border-white/5">High (Specialised Trades)</td>
+                                    <td class="border-b border-white/5 text-brand-green font-bold bg-brand-green/5">Low (Frictionless Assembly)</td>
+                                    <td class="border-b border-white/5 text-right text-brand-teal font-bold">Margin Protection</td>
                                 </tr>
                                 <tr>
-                                    <td class="p-4 border-b border-white/5 font-semibold text-white">Material Weight</td>
-                                    <td class="p-4 border-b border-white/5">Heavy (Cranes Required)</td>
-                                    <td class="p-4 border-b border-white/5 text-brand-green font-bold bg-brand-green/5">1:20 Ratio (BEMMELS)</td>
-                                    <td class="p-4 border-b border-white/5 text-right text-brand-teal font-bold">Slashes Foundation Cost</td>
+                                    <td class="border-b border-white/5 font-semibold text-white">Material Weight</td>
+                                    <td class="border-b border-white/5">Heavy (Cranes Required)</td>
+                                    <td class="border-b border-white/5 text-brand-green font-bold bg-brand-green/5">1:20 Ratio (BEMMELS)</td>
+                                    <td class="border-b border-white/5 text-right text-brand-teal font-bold">Slashes Foundation Cost</td>
                                 </tr>
                                 <tr>
-                                    <td class="p-4 font-semibold text-white">Cost Certainty</td>
-                                    <td class="p-4">Variable (Weather Delays)</td>
-                                    <td class="p-4 text-brand-green font-bold bg-brand-green/5">Fixed (Engineered Precision)</td>
-                                    <td class="p-4 text-right text-brand-teal font-bold">Zero Overruns</td>
+                                    <td class="font-semibold text-white">Cost Certainty</td>
+                                    <td>Variable (Weather Delays)</td>
+                                    <td class="text-brand-green font-bold bg-brand-green/5">Fixed (Engineered Precision)</td>
+                                    <td class="text-right text-brand-teal font-bold">Zero Overruns</td>
                                 </tr>
                             </tbody>
                         </table>
                     </div>
 
                     <!-- Pane 2: Pipeline Breakdown -->
-                    <div id="pane-pipeline" class="dash-pane p-8">
-                        <div class="flex flex-col md:flex-row items-center gap-12">
-                            <div class="w-full md:w-1/3">
-                                <div class="text-sm font-bold tracking-widest text-brand-muted uppercase mb-4">Total Contracted</div>
-                                <div class="text-6xl font-black text-brand-green mb-2">$23.6M</div>
-                                <p class="text-sm text-gray-400">Immediate, guaranteed revenue awaiting automated execution.</p>
+                    <div id="pane-pipeline" class="dash-pane p-6 md:p-8">
+                        <div class="flex flex-col md:flex-row items-center gap-8 md:gap-12">
+                            <div class="w-full md:w-1/3 text-center md:text-left">
+                                <div class="text-xs md:text-sm font-bold tracking-widest text-brand-muted uppercase mb-4">Total Contracted</div>
+                                <div class="text-5xl md:text-6xl font-black text-brand-green mb-2">$23.6M</div>
+                                <p class="text-xs md:text-sm text-gray-400">Immediate, guaranteed revenue awaiting automated execution.</p>
                             </div>
                             <div class="w-full md:w-2/3 space-y-6">
                                 <div>
-                                    <div class="flex justify-between text-sm font-bold text-white mb-2"><span>Government & Mass Housing</span> <span>55%</span></div>
+                                    <div class="flex justify-between text-xs md:text-sm font-bold text-white mb-2"><span>Government & Mass Housing</span> <span>55%</span></div>
                                     <div class="w-full h-2 bg-[#1c1c1e] rounded-full overflow-hidden"><div class="h-full bg-brand-green" style="width: 55%"></div></div>
                                 </div>
                                 <div>
-                                    <div class="flex justify-between text-sm font-bold text-white mb-2"><span>Luxury Bespoke & Resorts</span> <span>30%</span></div>
+                                    <div class="flex justify-between text-xs md:text-sm font-bold text-white mb-2"><span>Luxury Bespoke & Resorts</span> <span>30%</span></div>
                                     <div class="w-full h-2 bg-[#1c1c1e] rounded-full overflow-hidden"><div class="h-full bg-white" style="width: 30%"></div></div>
                                 </div>
                                 <div>
-                                    <div class="flex justify-between text-sm font-bold text-white mb-2"><span>Commercial / Drop Pods</span> <span>15%</span></div>
+                                    <div class="flex justify-between text-xs md:text-sm font-bold text-white mb-2"><span>Commercial / Drop Pods</span> <span>15%</span></div>
                                     <div class="w-full h-2 bg-[#1c1c1e] rounded-full overflow-hidden"><div class="h-full bg-brand-teal" style="width: 15%"></div></div>
                                 </div>
                             </div>
@@ -759,15 +780,15 @@
                     </div>
 
                     <!-- Pane 3: Payback Paradigm -->
-                    <div id="pane-payback" class="dash-pane p-8">
+                    <div id="pane-payback" class="dash-pane p-6 md:p-8">
                         <div class="flex flex-col md:flex-row justify-between items-center gap-8">
-                            <div class="flex-1">
-                                <h3 class="text-3xl font-black text-white mb-4">Accelerated Capital Recycling</h3>
+                            <div class="flex-1 text-center md:text-left">
+                                <h3 class="text-2xl md:text-3xl font-black text-white mb-4">Accelerated Capital Recycling</h3>
                                 <p class="text-sm text-brand-muted leading-relaxed max-w-2xl">By erasing 16 months from the development cycle, partners commercialise assets years earlier, entirely neutralising financial carrying costs and interest burdens. This allows developers to scale their portfolios drastically faster using the same initial capital allocation.</p>
                             </div>
-                            <div class="w-full md:w-auto p-8 bg-[#1c1c1e] rounded-2xl border border-white/10 text-center shadow-lg">
-                                <div class="text-brand-muted font-mono text-xs tracking-widest uppercase mb-2">Delivery Compression</div>
-                                <div class="text-6xl font-black text-white">-60%</div>
+                            <div class="w-full md:w-auto p-6 md:p-8 bg-[#1c1c1e] rounded-2xl border border-white/10 text-center shadow-lg">
+                                <div class="text-brand-muted font-mono text-[10px] md:text-xs tracking-widest uppercase mb-2">Delivery Compression</div>
+                                <div class="text-5xl md:text-6xl font-black text-white">-60%</div>
                             </div>
                         </div>
                     </div>
@@ -782,21 +803,21 @@
                     <h2 class="text-4xl md:text-6xl font-black tracking-tight">Financing Automated Scale.</h2>
                 </div>
                 
-                <div class="ios-card bg-white text-black p-10 md:p-16 mb-12 flex flex-col md:flex-row items-center justify-between gap-12 text-center md:text-left shadow-[0_20px_50px_rgba(255,255,255,0.05)]">
+                <div class="ios-card bg-white text-black p-8 md:p-16 mb-12 flex flex-col md:flex-row items-center justify-between gap-8 md:gap-12 text-center md:text-left shadow-[0_20px_50px_rgba(255,255,255,0.05)]">
                     <div class="flex-1">
-                        <div class="text-xs font-bold uppercase tracking-widest text-gray-500 mb-3">We are raising</div>
-                        <div class="text-6xl md:text-7xl font-black tracking-tighter mb-4">$500K</div>
-                        <p class="text-gray-800 font-bold text-lg">To automate production and secure 12 months runway.</p>
+                        <div class="text-[10px] md:text-xs font-bold uppercase tracking-widest text-gray-500 mb-3">We are raising</div>
+                        <div class="text-5xl md:text-7xl font-black tracking-tighter mb-4">$500K</div>
+                        <p class="text-gray-800 font-bold text-sm md:text-lg">To automate production and secure 12 months runway.</p>
                     </div>
                     <div class="hidden md:block w-px h-24 bg-gray-200"></div>
-                    <div class="flex-1">
-                        <div class="text-xs font-bold uppercase tracking-widest text-gray-500 mb-3">At a Valuation of</div>
-                        <div class="text-6xl md:text-7xl font-black tracking-tighter mb-4">$30.0M</div>
-                        <p class="text-gray-800 font-bold text-lg">Post-Money Valuation.</p>
+                    <div class="flex-1 border-t md:border-none border-gray-200 pt-8 md:pt-0">
+                        <div class="text-[10px] md:text-xs font-bold uppercase tracking-widest text-gray-500 mb-3">At a Valuation of</div>
+                        <div class="text-5xl md:text-7xl font-black tracking-tighter mb-4">$30.0M</div>
+                        <p class="text-gray-800 font-bold text-sm md:text-lg">Post-Money Valuation.</p>
                     </div>
                 </div>
 
-                <h3 class="text-2xl font-bold text-white mb-8 tracking-tight px-4">Capital Allocation Protocol</h3>
+                <h3 class="text-xl md:text-2xl font-bold text-white mb-8 tracking-tight px-4">Capital Allocation Protocol</h3>
                 
                 <div class="ios-card overflow-hidden">
                     <div class="relative h-4 bg-[#1c1c1e] w-full flex">
@@ -807,56 +828,56 @@
                     </div>
 
                     <div class="p-2">
-                        <div class="flex flex-col md:flex-row items-start md:items-center p-6 border-b border-white/5 hover:bg-white/5 transition-colors gap-6 group">
-                            <div class="w-4 h-4 rounded bg-brand-green flex-shrink-0"></div>
+                        <div class="flex flex-col md:flex-row items-start md:items-center p-6 border-b border-white/5 hover:bg-white/5 transition-colors gap-4 md:gap-6 group">
+                            <div class="w-4 h-4 rounded bg-brand-green flex-shrink-0 hidden md:block"></div>
                             <div class="flex-1">
-                                <h4 class="text-white font-bold text-lg mb-1">50% — Factory Automation</h4>
-                                <p class="text-sm text-brand-muted leading-relaxed">Deploying high-precision machinery to instantly scale component output and fulfill backlog.</p>
+                                <h4 class="text-white font-bold text-base md:text-lg mb-1">50% — Factory Automation</h4>
+                                <p class="text-xs md:text-sm text-brand-muted leading-relaxed">Deploying high-precision machinery to instantly scale component output and fulfill backlog.</p>
                             </div>
-                            <div class="font-mono text-gray-400 font-bold bg-[#1c1c1e] px-4 py-2 rounded-full border border-white/10">$250,000</div>
+                            <div class="font-mono text-gray-400 font-bold bg-[#1c1c1e] px-4 py-2 rounded-full border border-white/10 text-xs md:text-sm">$250,000</div>
                         </div>
 
-                        <div class="flex flex-col md:flex-row items-start md:items-center p-6 border-b border-white/5 hover:bg-white/5 transition-colors gap-6 group">
-                            <div class="w-4 h-4 rounded bg-white flex-shrink-0"></div>
+                        <div class="flex flex-col md:flex-row items-start md:items-center p-6 border-b border-white/5 hover:bg-white/5 transition-colors gap-4 md:gap-6 group">
+                            <div class="w-4 h-4 rounded bg-white flex-shrink-0 hidden md:block"></div>
                             <div class="flex-1">
-                                <h4 class="text-white font-bold text-lg mb-1">25% — Working Capital</h4>
-                                <p class="text-sm text-brand-muted leading-relaxed">Securing raw material chains for rapid backlog execution without financial lag.</p>
+                                <h4 class="text-white font-bold text-base md:text-lg mb-1">25% — Working Capital</h4>
+                                <p class="text-xs md:text-sm text-brand-muted leading-relaxed">Securing raw material chains for rapid backlog execution without financial lag.</p>
                             </div>
-                            <div class="font-mono text-gray-400 font-bold bg-[#1c1c1e] px-4 py-2 rounded-full border border-white/10">$125,000</div>
+                            <div class="font-mono text-gray-400 font-bold bg-[#1c1c1e] px-4 py-2 rounded-full border border-white/10 text-xs md:text-sm">$125,000</div>
                         </div>
 
-                        <div class="flex flex-col md:flex-row items-start md:items-center p-6 border-b border-white/5 hover:bg-white/5 transition-colors gap-6 group">
-                            <div class="w-4 h-4 rounded bg-brand-teal flex-shrink-0"></div>
+                        <div class="flex flex-col md:flex-row items-start md:items-center p-6 border-b border-white/5 hover:bg-white/5 transition-colors gap-4 md:gap-6 group">
+                            <div class="w-4 h-4 rounded bg-brand-teal flex-shrink-0 hidden md:block"></div>
                             <div class="flex-1">
-                                <h4 class="text-white font-bold text-lg mb-1">15% — APAC IP Licensing</h4>
-                                <p class="text-sm text-brand-muted leading-relaxed">Structuring definitive global IP frameworks across Japan and Australia.</p>
+                                <h4 class="text-white font-bold text-base md:text-lg mb-1">15% — APAC IP Licensing</h4>
+                                <p class="text-xs md:text-sm text-brand-muted leading-relaxed">Structuring definitive global IP frameworks across Japan and Australia.</p>
                             </div>
-                            <div class="font-mono text-gray-400 font-bold bg-[#1c1c1e] px-4 py-2 rounded-full border border-white/10">$75,000</div>
+                            <div class="font-mono text-gray-400 font-bold bg-[#1c1c1e] px-4 py-2 rounded-full border border-white/10 text-xs md:text-sm">$75,000</div>
                         </div>
 
-                        <div class="flex flex-col md:flex-row items-start md:items-center p-6 hover:bg-white/5 transition-colors gap-6 group">
-                            <div class="w-4 h-4 rounded bg-[#444] flex-shrink-0"></div>
+                        <div class="flex flex-col md:flex-row items-start md:items-center p-6 hover:bg-white/5 transition-colors gap-4 md:gap-6 group">
+                            <div class="w-4 h-4 rounded bg-[#444] flex-shrink-0 hidden md:block"></div>
                             <div class="flex-1">
-                                <h4 class="text-white font-bold text-lg mb-1">10% — Global SG&A</h4>
-                                <p class="text-sm text-brand-muted leading-relaxed">Onboarding elite engineering talent to manage mass-scale execution.</p>
+                                <h4 class="text-white font-bold text-base md:text-lg mb-1">10% — Global SG&A</h4>
+                                <p class="text-xs md:text-sm text-brand-muted leading-relaxed">Onboarding elite engineering talent to manage mass-scale execution.</p>
                             </div>
-                            <div class="font-mono text-gray-400 font-bold bg-[#1c1c1e] px-4 py-2 rounded-full border border-white/10">$50,000</div>
+                            <div class="font-mono text-gray-400 font-bold bg-[#1c1c1e] px-4 py-2 rounded-full border border-white/10 text-xs md:text-sm">$50,000</div>
                         </div>
                     </div>
                 </div>
 
                 <div class="mt-16 text-center">
-                    <button onclick="window.openCommitModal()" class="inline-flex items-center justify-center py-5 px-12 bg-brand-green text-black font-bold text-lg rounded-full hover:scale-105 active:scale-95 transition-all shadow-[0_0_20px_rgba(79,209,168,0.3)] hover:shadow-[0_0_40px_rgba(79,209,168,0.5)]">
+                    <button onclick="window.openCommitModal()" class="inline-flex items-center justify-center py-4 md:py-5 px-8 md:px-12 bg-brand-green text-black font-bold text-sm md:text-lg rounded-full hover:scale-105 active:scale-95 transition-all shadow-[0_0_20px_rgba(79,209,168,0.3)] hover:shadow-[0_0_40px_rgba(79,209,168,0.5)]">
                         Request Data Room Access
                     </button>
                 </div>
             </section>
             
             <!-- Footer -->
-            <footer class="border-t border-brand-border pt-10 pb-24 text-[12px] font-bold text-brand-muted flex flex-col md:flex-row justify-between items-center gap-6">
+            <footer class="border-t border-brand-border pt-10 pb-24 text-[10px] md:text-[12px] font-bold text-brand-muted flex flex-col md:flex-row justify-between items-center gap-4 md:gap-6 text-center md:text-left">
                 <div>© 2026 FJÄLL GROUP. CONFIDENTIAL.</div>
-                <div class="text-[10px] tracking-widest uppercase font-black text-white/50">Manufacturing Permanence.</div>
-                <div class="flex gap-6 uppercase tracking-wider">
+                <div class="text-[8px] md:text-[10px] tracking-widest uppercase font-black text-white/50">Manufacturing Permanence.</div>
+                <div class="flex gap-4 md:gap-6 uppercase tracking-wider">
                     <span>Bali, ID</span>
                     <span>Fukuoka, JP</span>
                 </div>
@@ -973,7 +994,7 @@
                     clearInterval(typeInterval);
                     
                     const greeting = document.createElement('div');
-                    greeting.className = "text-white mt-6 font-bold uppercase tracking-widest text-sm border-l-2 border-brand-green pl-4";
+                    greeting.className = "text-white mt-6 font-bold uppercase tracking-widest text-[10px] md:text-sm border-l-2 border-brand-green pl-4";
                     greeting.innerText = '>> "The future is not inherited. It is manufactured. We will see you on the other side."';
                     terminal.appendChild(greeting);
 
