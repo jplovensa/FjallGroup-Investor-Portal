@@ -136,9 +136,7 @@
 
         /* --- PRELOADER ANIMATIONS --- */
         #preloader { transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.8s; }
-        .logo-path { stroke-dasharray: 600; stroke-dashoffset: 600; animation: drawLogo 2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        @keyframes drawLogo { to { stroke-dashoffset: 0; } }
-
+        
         .concrete-block {
             width: 80px; height: 80px; background: #333; border-radius: 8px;
             position: relative; box-shadow: inset 0 0 20px rgba(0,0,0,0.8), 0 10px 30px rgba(0,0,0,0.5);
@@ -184,7 +182,7 @@
         }
 
         /* --- 3D GAMIFICATION EXPLOSIONS --- */
-        .perspective-container { perspective: 2000px; transform-style: preserve-3d; }
+        .perspective-container { perspective: 2000px; transform-style: preserve-3d; display: flex; align-items: center; justify-content: center; }
         .gami-layer { 
             transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.8s, box-shadow 0.8s, filter 0.8s; 
             position: absolute; inset: 0; transform-style: preserve-3d;
@@ -221,53 +219,116 @@
         .gx100-system .l-mid { transform: translateZ(0px) rotateY(-30deg); }
         .gx100-system .l-front { transform: translateZ(5px) rotateY(-30deg); }
         
-        .group:hover .gx100-system .l-back, .group:active .gx100-system .l-back, .group:focus-within .gx100-system .l-back { transform: translateZ(-100px) translateX(60px) rotateY(-20deg); box-shadow: 0 20px 50px rgba(0,0,0,0.9); filter: blur(2px); }
+        .group:hover .gx100-system .l-back, .group:active .gx100-system .l-back, .group:focus-within .gx100-system .l-back { transform: translateZ(-100px) translateX(60px) rotateY(-20deg); box-shadow: 0 20px 50px rgba(0,0,0,0.9); filter: blur(2px); opacity: 0.5;}
         .group:hover .gx100-system .l-mid, .group:active .gx100-system .l-mid, .group:focus-within .gx100-system .l-mid { transform: translateZ(0px) rotateY(-20deg); box-shadow: 0 10px 40px rgba(79,209,168,0.3); }
         .group:hover .gx100-system .l-front, .group:active .gx100-system .l-front, .group:focus-within .gx100-system .l-front { transform: translateZ(100px) translateX(-60px) rotateY(-20deg); box-shadow: -30px 30px 60px rgba(0,0,0,0.9); }
 
         /* --- 3D ISOMETRIC MODULAR STUDIO --- */
         .iso-scene { transform-style: preserve-3d; position: relative; }
         
+        /* Interactive scaling container ensuring it fits inside */
         .iso-assembly-scene {
-            transform: rotateX(60deg) rotateZ(-45deg) scale(0.7);
-            transform-style: preserve-3d; width: 240px; height: 240px; position: relative;
-            transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        @media (min-width: 768px) {
-            .iso-assembly-scene { transform: rotateX(60deg) rotateZ(-45deg) scale(1.1); }
-            .group:hover .bemmels-system .l-back { transform: translateZ(-100px) translateX(50px) rotateY(-15deg) rotateX(10deg); }
-            .group:hover .bemmels-system .l-front { transform: translateZ(100px) translateX(-50px) rotateY(-15deg) rotateX(10deg); }
-            .group:hover .gx100-system .l-back { transform: translateZ(-120px) translateX(80px) rotateY(-20deg); }
-            .group:hover .gx100-system .l-front { transform: translateZ(120px) translateX(-80px) rotateY(-20deg); }
+            position: absolute; left: 50%; top: 50%;
+            margin-left: -80px; margin-top: -60px; /* Offset to center volumetric size */
+            width: 160px; height: 160px;
+            transform: scale(var(--zoom-level, 1.2)) rotateX(60deg) rotateZ(-45deg);
+            transform-style: preserve-3d; 
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .assembly-layer { position: absolute; width: 100%; height: 100%; transform-style: preserve-3d; transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1); opacity: 0; }
+        .assembly-layer { position: absolute; inset: 0; transform-style: preserve-3d; transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1); opacity: 0; pointer-events: none; }
 
-        .asm-foundation { background: rgba(255,255,255,0.1); border: 2px solid rgba(79, 209, 168, 0.4); transform: translateZ(0px) scale(0.9); box-shadow: inset 0 0 40px rgba(79, 209, 168, 0.2); }
-        .asm-beam { position: absolute; background: #222; border: 1px solid #4fd1a8; box-shadow: inset 0 0 10px rgba(0,0,0,0.8); }
-        .b-v1 { width: 12px; height: 140px; left: 0; top: 0; transform-origin: bottom; transform: rotateX(-90deg) translateZ(0); }
-        .b-v2 { width: 12px; height: 140px; right: 0; top: 0; transform-origin: bottom; transform: rotateX(-90deg) translateZ(0); }
-        .b-v3 { width: 12px; height: 140px; left: 0; bottom: 0; transform-origin: bottom; transform: rotateX(-90deg) translateZ(0); }
-        .b-h1 { width: 240px; height: 12px; left: 0; top: 0; transform: translateZ(140px); }
-        .b-h2 { width: 12px; height: 240px; left: 0; top: 0; transform: translateZ(140px); }
+        /* Layer Parts Upgraded */
+        .asm-foundation { 
+            position: absolute; inset: 0; 
+            background: rgba(30, 30, 30, 0.95); 
+            border: 1px solid rgba(79, 209, 168, 0.5); 
+            box-shadow: inset 0 0 20px rgba(79, 209, 168, 0.2), 0 10px 40px rgba(0,0,0,0.8); 
+            transform: translateZ(0px);
+        }
+        /* Thick foundation effect mapping exactly to boundaries */
+        .asm-foundation::after {
+            content: ''; position: absolute; top: 100%; left: -1px; width: calc(100% + 2px); height: 16px;
+            background: rgba(20, 20, 20, 0.95);
+            transform-origin: top; transform: rotateX(-90deg); border: 1px solid rgba(79, 209, 168, 0.3);
+        }
+        .asm-foundation::before {
+            content: ''; position: absolute; right: 100%; top: -1px; width: 16px; height: calc(100% + 2px);
+            background: rgba(25, 25, 25, 0.95);
+            transform-origin: right; transform: rotateY(-90deg); border: 1px solid rgba(79, 209, 168, 0.3);
+        }
 
-        .asm-wall-front { position: absolute; width: 240px; height: 140px; bottom: 0; left: 0; background: rgba(255,255,255,0.8); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid #fff; transform-origin: bottom; transform: rotateX(-90deg) translateZ(0); }
-        .asm-wall-right { position: absolute; width: 140px; height: 240px; top: 0; right: 0; background: rgba(220,220,220,0.8); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid #ddd; transform-origin: right; transform: rotateY(90deg) translateZ(0); }
-        .asm-window { position: absolute; background: rgba(0,0,0,0.6); border: 2px solid rgba(255,255,255,0.3); }
+        /* Structure / Beams */
+        .asm-beam { position: absolute; background: #1a1a1c; border: 1px solid #4fd1a8; box-shadow: inset 0 0 5px #000; }
+        
+        .b-v1 { width: 8px; height: 100px; left: 0; bottom: 0; transform-origin: bottom; transform: rotateX(-90deg); }
+        .b-v2 { width: 8px; height: 100px; right: 0; bottom: 0; transform-origin: bottom; transform: rotateX(-90deg); }
+        .b-v3 { width: 8px; height: 100px; left: 0; top: 0; transform-origin: top; transform: rotateX(90deg); }
+        .b-v4 { width: 8px; height: 100px; right: 0; top: 0; transform-origin: top; transform: rotateX(90deg); }
+        
+        .b-h1 { width: 100%; height: 8px; left: 0; bottom: 0; transform: translateZ(100px); }
+        .b-h2 { width: 100%; height: 8px; left: 0; top: 0; transform: translateZ(100px); }
+        .b-h3 { width: 8px; height: 100%; left: 0; top: 0; transform: translateZ(100px); }
+        .b-h4 { width: 8px; height: 100%; right: 0; top: 0; transform: translateZ(100px); }
 
-        .asm-roof { position: absolute; width: 240px; height: 240px; top: 0; left: 0; background: rgba(79, 209, 168, 0.9); border: 2px solid #fff; transform: translateZ(140px); box-shadow: inset 0 0 30px rgba(0,0,0,0.2), 0 20px 50px rgba(0,0,0,0.5); }
+        /* Panels / Walls */
+        .asm-wall-front { 
+            position: absolute; width: 100%; height: 100px; left: 0; bottom: 0; 
+            background: rgba(240,240,245,0.9); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); 
+            border: 1px solid #fff; transform-origin: bottom; transform: rotateZ(90deg) translateZ(0); 
+            display: flex; justify-content: center; align-items: center; box-shadow: inset 0 0 20px rgba(0,0,0,0.1); 
+        }
+        /* Panels / Walls - Form an exact matching L-shape structure vertically standing up on the outer edges */
+        .asm-wall-front { 
+            position: absolute; width: 100%; height: 100px; left: 0; bottom: 0; 
+            background: rgba(240,240,245,0.9); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); 
+            border: 1px solid #fff; transform-origin: bottom; transform: rotateX(-90deg); 
+            display: flex; justify-content: center; align-items: center; box-shadow: inset 0 0 20px rgba(0,0,0,0.1); 
+        }
+        /* Right wall precisely mapped to stand up on the right edge along Y-axis, creating a perfect L-wrap with the front wall */
+        .asm-wall-right { 
+            position: absolute; width: 100px; height: 100%; right: 0; top: 0; 
+            background: rgba(200,200,205,0.95); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); 
+            border: 1px solid #ddd; transform-origin: right; transform: rotateY(90deg); 
+            display: flex; justify-content: center; align-items: center; box-shadow: inset 0 0 20px rgba(0,0,0,0.2); 
+        }
+        /* Realistic Windows */
+        .asm-window { 
+            width: 60px; height: 50px; background: linear-gradient(135deg, rgba(10,10,10,0.8), rgba(30,30,30,0.9)); 
+            border: 2px solid rgba(255,255,255,0.4); border-radius: 2px; box-shadow: inset 0 0 15px rgba(0,0,0,0.8); 
+            position: relative; overflow: hidden; margin-bottom: 15px;
+        }
+        .asm-window::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 50%); pointer-events: none; }
 
-        /* Assembly Steps */
-        .step-0 .assembly-layer { opacity: 0; transform: translateZ(200px); }
-        .step-1 .l-foundation { opacity: 1; transform: translateZ(0) scale(1); }
-        .step-1 .l-structure, .step-1 .l-envelope, .step-1 .l-roofing { opacity: 0; transform: translateZ(200px); }
-        .step-2 .l-foundation { opacity: 1; transform: translateZ(0) scale(1); }
+        /* Roof Layer */
+        .asm-roof { 
+            position: absolute; inset: 0; background: rgba(79, 209, 168, 0.95); 
+            border: 2px solid #fff; transform: translateZ(100px); 
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.5), 0 15px 30px rgba(0,0,0,0.7); 
+            display: flex; align-items: center; justify-content: center; 
+        }
+        .asm-solar { 
+            width: 85%; height: 85%; background: #0a0a0a; border: 1px solid #333; border-radius: 4px; 
+            background-image: 
+                repeating-linear-gradient(90deg, transparent, transparent 15px, rgba(79,209,168,0.2) 15px, rgba(79,209,168,0.2) 16px), 
+                repeating-linear-gradient(0deg, transparent, transparent 25px, rgba(79,209,168,0.2) 25px, rgba(79,209,168,0.2) 26px); 
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.9);
+        }
+
+        /* Assembly Step Animations */
+        .step-0 .assembly-layer { opacity: 0; transform: translateZ(150px); }
+        .step-1 .l-foundation { opacity: 1; transform: translateZ(0); }
+        .step-1 .l-structure, .step-1 .l-envelope, .step-1 .l-roofing { opacity: 0; transform: translateZ(150px); pointer-events: none; }
+        
+        .step-2 .l-foundation { opacity: 1; transform: translateZ(0); }
         .step-2 .l-structure { opacity: 1; transform: translateZ(0); }
-        .step-2 .l-envelope, .step-2 .l-roofing { opacity: 0; transform: translateZ(200px); }
-        .step-3 .l-foundation, .step-3 .l-structure { opacity: 1; transform: translateZ(0) scale(1); }
+        .step-2 .l-envelope, .step-2 .l-roofing { opacity: 0; transform: translateZ(150px); pointer-events: none; }
+        
+        .step-3 .l-foundation, .step-3 .l-structure { opacity: 1; transform: translateZ(0); }
         .step-3 .l-envelope { opacity: 1; transform: translateZ(0); }
-        .step-3 .l-roofing { opacity: 0; transform: translateZ(200px); }
-        .step-4 .l-foundation, .step-4 .l-structure, .step-4 .l-envelope { opacity: 1; transform: translateZ(0) scale(1); }
+        .step-3 .l-roofing { opacity: 0; transform: translateZ(150px); pointer-events: none; }
+        
+        .step-4 .l-foundation, .step-4 .l-structure, .step-4 .l-envelope { opacity: 1; transform: translateZ(0); }
         .step-4 .l-roofing { opacity: 1; transform: translateZ(0); }
 
         .studio-btn { transition: all 0.3s; border-left: 2px solid transparent; }
@@ -275,6 +336,82 @@
 
         @keyframes float { 0%, 100% { transform: translateZ(40px); } 50% { transform: translateZ(60px); } }
         @keyframes scan { 0% { top: 0; } 50% { top: 100%; } 100% { top: 0; } }
+
+        /* --- 3D SHOWROOM MODAL --- */
+        .iso-showroom-scene {
+            transform: scale(var(--sr-zoom-level, 1.2)) rotateX(60deg) rotateZ(-45deg);
+            transform-style: preserve-3d;
+            width: 160px; height: 160px;
+            position: absolute; left: 50%; top: 50%;
+            margin-left: -80px; margin-top: -60px;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .sh-base {
+            position: absolute; inset: -10%;
+            background: rgba(30, 30, 30, 0.95);
+            border: 1px solid rgba(53, 119, 102, 0.5);
+            box-shadow: inset 0 0 20px rgba(53, 119, 102, 0.2), 0 10px 40px rgba(0,0,0,0.8);
+            transform: translateZ(0px);
+            transition: all 0.8s ease;
+        }
+        .sh-base::after {
+            content: ''; position: absolute; top: 100%; left: -1px; width: calc(100% + 2px); height: 16px;
+            background: rgba(20, 20, 20, 0.95);
+            transform-origin: top; transform: rotateX(-90deg); border: 1px solid rgba(53, 119, 102, 0.3);
+        }
+        .sh-base::before {
+            content: ''; position: absolute; right: 100%; top: -1px; width: 16px; height: calc(100% + 2px);
+            background: rgba(25, 25, 25, 0.95);
+            transform-origin: right; transform: rotateY(-90deg); border: 1px solid rgba(53, 119, 102, 0.3);
+        }
+
+        .sh-beads-container {
+            position: absolute; inset: 0; transform-style: preserve-3d;
+            display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr); gap: 6px; padding: 10px;
+            transition: all 0.8s ease;
+        }
+        .sh-bead {
+            background: rgba(255,255,255,0.8); border-radius: 50%;
+            box-shadow: inset -2px -2px 5px rgba(0,0,0,0.3), 0 2px 5px rgba(0,0,0,0.5);
+            transform: translateZ(10px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .sr-step-1 .sh-bead { transform: translateZ(10px) scale(1); border-radius: 50%; }
+        .sr-step-2 .sh-bead { transform: translateZ(30px) scale(1.5); border-radius: 4px; box-shadow: inset -1px -1px 2px rgba(0,0,0,0.1); background: rgba(240,240,245,0.95); }
+        
+        .sh-eps-block {
+            position: absolute; inset: 0; background: rgba(240,240,245,0.95); border: 1px solid #fff;
+            transform: translateZ(60px); box-shadow: inset 0 0 20px rgba(0,0,0,0.1); transition: all 0.8s ease; opacity: 0; pointer-events: none;
+        }
+        .sh-eps-block::before {
+            content: ''; position: absolute; right: 100%; top: 0; width: 60px; height: 100%; background: rgba(200,200,205,0.95); border: 1px solid #fff; transform-origin: right; transform: rotateY(-90deg);
+        }
+        .sh-eps-block::after {
+            content: ''; position: absolute; top: 100%; left: 0; width: 100%; height: 60px; background: rgba(180,180,185,0.95); border: 1px solid #fff; transform-origin: top; transform: rotateX(-90deg);
+        }
+
+        .sh-laser-grid {
+            position: absolute; inset: 0; transform: translateZ(61px);
+            background-image: linear-gradient(rgba(53, 119, 102, 0.8) 1px, transparent 1px), linear-gradient(90deg, rgba(53, 119, 102, 0.8) 1px, transparent 1px);
+            background-size: 20px 20px; opacity: 0; transition: opacity 0.5s;
+        }
+        .sh-scanner {
+            position: absolute; left: 0; right: 0; top: 0; height: 4px; 
+            background: #357766; box-shadow: 0 0 20px #357766; 
+            animation: scanShowroom 2s infinite ease-in-out alternate; z-index: 10; opacity: 0; transition: opacity 0.5s;
+        }
+        @keyframes scanShowroom { 0% { transform: translateY(0); } 100% { transform: translateY(160px); } }
+
+        .sr-step-3 .sh-beads-container { opacity: 0; transform: scale(0.9); }
+        .sr-step-3 .sh-eps-block { opacity: 1; transform: translateZ(0px); }
+        
+        .sr-step-4 .sh-beads-container { opacity: 0; }
+        .sr-step-4 .sh-eps-block { opacity: 1; transform: translateZ(0px); }
+        .sr-step-4 .sh-laser-grid { opacity: 1; }
+        .sr-step-4 .sh-scanner { opacity: 1; }
+
+        .showroom-btn { transition: all 0.3s; }
+        .showroom-btn.active { border-color: #357766; background: rgba(53,119,102,0.1); color: #fff; }
 
     </style>
 </head>
@@ -306,7 +443,7 @@
             </div>
         </div>
         <div class="flex flex-col items-center px-4 text-center">
-            <h2 id="preloader-title" class="text-lg md:text-2xl font-bold tracking-tight text-white mb-6 opacity-0 transition-opacity duration-500">Replacing the Manual Relic...</h2>
+            <h2 id="preloader-title" class="text-xl md:text-2xl font-bold tracking-tight text-white mb-6 opacity-0 transition-opacity duration-500">Replacing the Manual Relic...</h2>
             <div class="w-48 md:w-64 h-[2px] bg-[#1c1c1e] rounded-full overflow-hidden">
                 <div id="progress-bar" class="h-full bg-brand-green w-0 transition-all duration-100 ease-out"></div>
             </div>
@@ -315,14 +452,17 @@
 
     <!-- Concierge Buffer Overlay -->
     <div id="concierge-buffer" class="fixed inset-0 z-[300] bg-black/90 backdrop-blur-2xl hidden flex-col items-center justify-center px-4">
-        <div class="w-full max-w-md p-6 md:p-8 rounded-2xl md:rounded-3xl border border-brand-green/30 bg-[#0a0a0c] shadow-[0_0_50px_rgba(79,209,168,0.2)] max-h-[90vh] overflow-y-auto">
+        <div class="w-full max-w-md p-6 md:p-8 rounded-2xl md:rounded-3xl border border-brand-green/30 bg-[#0a0a0c] shadow-[0_0_50px_rgba(79,209,168,0.2)] max-h-[90vh] overflow-y-auto relative">
             <div class="flex justify-center mb-6">
                 <svg class="w-10 h-10 md:w-12 md:h-12 text-brand-green animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
             </div>
             <h3 class="text-lg md:text-xl font-bold text-white text-center mb-6">Secure VDR Connection</h3>
-            <div class="font-mono text-[10px] md:text-xs text-brand-green space-y-2" id="terminal-text">
+            <div class="font-mono text-[10px] md:text-xs text-brand-green space-y-2 mb-6" id="terminal-text">
                 <!-- Terminal text injected here via JS -->
             </div>
+            
+            <!-- Mobile Fallback Button Container -->
+            <div id="terminal-action" class="w-full"></div>
         </div>
     </div>
 
@@ -396,6 +536,76 @@
         </div>
     </div>
 
+    <!-- Cinematic Showroom Modal -->
+    <div id="showroom-modal" class="fixed inset-0 z-[250] bg-black/90 backdrop-blur-2xl hidden flex-col items-center justify-center p-4">
+        <div class="w-full max-w-6xl bg-[#050505] border border-brand-teal/20 rounded-2xl md:rounded-[32px] overflow-hidden shadow-[0_0_80px_rgba(53,119,102,0.15)] relative max-h-[95vh] flex flex-col">
+            <!-- Header -->
+            <div class="p-6 border-b border-white/5 flex justify-between items-center relative z-20">
+                <div class="flex items-center gap-3">
+                    <div class="w-3 h-3 bg-brand-teal rounded-full animate-pulse shadow-[0_0_10px_#357766]"></div>
+                    <h2 class="text-sm md:text-xl font-bold text-white tracking-widest uppercase">Manufacturing Walkthrough</h2>
+                </div>
+                <button onclick="window.closeShowroomModal()" class="text-slate-400 hover:text-white transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            
+            <div class="flex flex-col md:flex-row flex-1 overflow-hidden">
+                <!-- Left Controls -->
+                <div class="w-full md:w-1/3 p-6 md:p-8 border-b md:border-b-0 md:border-r border-white/5 bg-[#0a0a0c] flex flex-col justify-center space-y-4 overflow-y-auto">
+                    <!-- Buttons 1 to 4 -->
+                    <button onclick="window.setShowroomStep(1, true)" id="btn-sr-1" class="showroom-btn active w-full text-left p-4 rounded-xl text-brand-teal bg-brand-teal/10 border border-brand-teal/50 hover:bg-brand-teal/20 font-medium text-xs md:text-sm transition-all outline-none shadow-[0_0_20px_rgba(53,119,102,0.15)]">
+                        1. Raw Polystyrene Resin
+                    </button>
+                    <button onclick="window.setShowroomStep(2, true)" id="btn-sr-2" class="showroom-btn w-full text-left p-4 rounded-xl text-brand-muted hover:text-white border border-white/5 hover:bg-white/5 font-medium text-xs md:text-sm transition-all outline-none">
+                        2. Steam Pre-Expansion
+                    </button>
+                    <button onclick="window.setShowroomStep(3, true)" id="btn-sr-3" class="showroom-btn w-full text-left p-4 rounded-xl text-brand-muted hover:text-white border border-white/5 hover:bg-white/5 font-medium text-xs md:text-sm transition-all outline-none">
+                        3. Block Molding Fusion
+                    </button>
+                    <button onclick="window.setShowroomStep(4, true)" id="btn-sr-4" class="showroom-btn w-full text-left p-4 rounded-xl text-brand-muted hover:text-white border border-white/5 hover:bg-white/5 font-medium text-xs md:text-sm transition-all outline-none">
+                        4. Precision Blank Prep
+                    </button>
+                    
+                    <div class="mt-8 p-4 bg-brand-teal/5 border border-brand-teal/20 rounded-lg">
+                        <p id="sr-desc" class="text-[10px] md:text-xs text-brand-teal/80 leading-relaxed font-mono">High-grade expandable polystyrene beads loaded into the staging chamber.</p>
+                    </div>
+                </div>
+
+                <!-- Right 3D Viewport -->
+                <div class="w-full md:w-2/3 relative flex items-center justify-center p-4 md:p-10 bg-[radial-gradient(ellipse_at_center,rgba(53,119,102,0.15),transparent_70%)] perspective-container min-h-[300px] md:min-h-[400px]">
+                    <div id="iso-showroom-rig" class="iso-showroom-scene sr-step-1">
+                        <!-- Base -->
+                        <div class="sh-layer l-base">
+                            <div class="sh-base"></div>
+                        </div>
+                        
+                        <!-- Beads Grid -->
+                        <div class="sh-layer l-beads">
+                            <div class="sh-beads-container">
+                                <div class="sh-bead"></div><div class="sh-bead"></div><div class="sh-bead"></div><div class="sh-bead"></div>
+                                <div class="sh-bead"></div><div class="sh-bead"></div><div class="sh-bead"></div><div class="sh-bead"></div>
+                                <div class="sh-bead"></div><div class="sh-bead"></div><div class="sh-bead"></div><div class="sh-bead"></div>
+                                <div class="sh-bead"></div><div class="sh-bead"></div><div class="sh-bead"></div><div class="sh-bead"></div>
+                            </div>
+                        </div>
+
+                        <!-- Solid Block -->
+                        <div class="sh-layer l-eps">
+                            <div class="sh-eps-block"></div>
+                        </div>
+
+                        <!-- Laser Grid -->
+                        <div class="sh-layer l-laser">
+                            <div class="sh-laser-grid"></div>
+                            <div class="sh-scanner"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Floating Dynamic Island Nav -->
     <nav class="fixed top-6 left-1/2 -translate-x-1/2 z-40 w-[95%] max-w-[900px] ios-glass rounded-full px-4 md:px-5 py-2.5 md:py-3 flex items-center justify-between shadow-[0_20px_40px_rgba(0,0,0,0.8)]">
         <a href="#" class="h-5 md:h-6 flex-shrink-0 hover:opacity-80 transition-opacity flex items-center gap-2 md:gap-3">
@@ -403,7 +613,7 @@
                 <path d="M10,65 L70,25 L130,65 L105,82 L70,58 L35,82 Z" fill="#4fd1a8"/>
                 <path d="M70,75 L105,100 L70,125 L35,100 Z" fill="#357766"/>
             </svg>
-            <span class="font-black tracking-tight text-white text-sm md:text-lg">FJÄLL</span>
+            <span class="font-black tracking-tight text-white text-base md:text-lg">FJÄLL</span>
         </a>
 
         <div class="hidden md:flex items-center gap-6 lg:gap-8 text-[12px] lg:text-[13px] font-medium tracking-wide overflow-x-auto no-scrollbar">
@@ -430,7 +640,7 @@
             
             <div class="relative z-10 text-center px-4 md:px-6 max-w-[1080px] w-full flex flex-col items-center pt-24 md:pt-20">
                 
-                <h1 class="text-[12vw] md:text-[7.5vw] font-black tracking-tighter leading-[0.95] text-white mb-6 md:mb-8 reveal delay-100">
+                <h1 class="text-[11vw] md:text-[7.5vw] font-black tracking-tighter leading-[0.95] text-white mb-6 md:mb-8 reveal delay-100">
                     We build housing <br> <span class="text-brand-green">like we build cars.</span>
                 </h1>
                 
@@ -439,9 +649,13 @@
                     <strong class="text-white">Today, Fjäll Group brings the automated assembly line to the built environment.</strong>
                 </p>
 
-                <div class="mt-12 md:mt-16 reveal delay-300">
-                    <a href="#journey" class="text-[10px] font-semibold uppercase tracking-widest text-white/50 hover:text-brand-green transition-colors flex flex-col items-center gap-3 p-4">
-                        <span>Read The Memo</span>
+                <div class="mt-10 md:mt-12 reveal delay-300 flex flex-col items-center gap-4">
+                    <button onclick="window.openShowroomModal()" class="flex items-center justify-center gap-3 px-6 py-3 md:px-8 md:py-4 bg-transparent border border-white/20 text-white font-bold tracking-widest text-[10px] md:text-xs hover:bg-white hover:text-black transition-all rounded-full shadow-lg group outline-none focus:outline-none">
+                        <svg class="w-4 h-4 md:w-5 md:h-5 group-hover:fill-current" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                        EPS MANUFACTURING SHOWROOM
+                    </button>
+                    <a href="#journey" class="text-[10px] font-semibold uppercase tracking-widest text-white/50 hover:text-brand-green transition-colors flex flex-col items-center gap-2 p-2 outline-none mt-4">
+                        <span>Scroll The Memo</span>
                         <svg class="w-4 h-4 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
                     </a>
                 </div>
@@ -525,7 +739,7 @@
                                 <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(79,209,168,0.2),transparent_70%)]"></div>
                                 <div class="iso-scene" style="transform: rotateX(60deg) rotateZ(-45deg); width: 80px; height: 80px;">
                                     <div class="absolute inset-0 transform translateZ(20px) animate-[float_4s_ease-in-out_infinite]">
-                                        <div class="absolute w-[80px] h-[80px] bg-white/90 border border-white transform translateZ(40px) shadow-[inset_0_0_20px_rgba(79,209,168,0.3)]"></div>
+                                        <div class="absolute w-[80px] h-[80px] bg-white/90 border border-white transform translateZ(40px) shadow-[inset_0_0_30px_rgba(79,209,168,0.3)]"></div>
                                         <div class="absolute w-[80px] h-[40px] bg-brand-green/60 border border-white/50 transform-origin-bottom bottom-0 rotateX(-90deg) translateZ(40px)"></div>
                                         <div class="absolute w-[40px] h-[80px] bg-brand-teal/60 border border-white/50 transform-origin-right right-0 rotateY(90deg) translateZ(40px)"></div>
                                     </div>
@@ -645,7 +859,7 @@
                     </p>
                 </div>
 
-                <div class="ios-card bg-gradient-to-br from-[#121214] to-black border border-white/10 overflow-hidden reveal flex flex-col lg:flex-row h-auto lg:h-[600px]">
+                <div class="ios-card bg-gradient-to-br from-[#121214] to-black border border-white/10 overflow-hidden reveal flex flex-col lg:flex-row h-auto lg:h-[600px] relative">
                     
                     <!-- Control Panel (Left) -->
                     <div class="w-full lg:w-1/3 p-6 md:p-8 border-b lg:border-b-0 lg:border-r border-white/5 flex flex-col justify-center bg-[#0a0a0c] z-20 order-2 lg:order-1">
@@ -671,29 +885,46 @@
                         </div>
                     </div>
 
+                    <!-- Zoom Controls -->
+                    <div class="absolute bottom-6 right-6 z-30 flex gap-2">
+                        <button onclick="window.zoomAssembly(0.1)" class="w-8 h-8 md:w-10 md:h-10 rounded-full bg-black/60 border border-white/10 text-white flex items-center justify-center hover:bg-white/10 hover:border-brand-green transition-all backdrop-blur-md shadow-lg outline-none text-xl font-light">+</button>
+                        <button onclick="window.zoomAssembly(-0.1)" class="w-8 h-8 md:w-10 md:h-10 rounded-full bg-black/60 border border-white/10 text-white flex items-center justify-center hover:bg-white/10 hover:border-brand-green transition-all backdrop-blur-md shadow-lg outline-none text-xl font-light">-</button>
+                    </div>
+
                     <!-- CSS 3D Scene (Right) -->
                     <div class="w-full lg:w-2/3 relative flex items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_center,rgba(79,209,168,0.1),transparent_70%)] perspective-container p-4 md:p-10 min-h-[300px] md:min-h-[400px] order-1 lg:order-2">
                         
                         <!-- Dynamic Info Overlay -->
-                        <div class="absolute top-4 right-4 md:top-6 md:right-8 text-right z-20">
+                        <div class="absolute top-4 right-4 md:top-6 md:right-8 text-right z-20 pointer-events-none">
                             <div id="studio-info-title" class="text-brand-green font-bold tracking-widest text-[9px] md:text-xs uppercase mb-1">Site Prepared</div>
                             <div id="studio-info-desc" class="text-white text-xs md:text-sm">Minimal ecological footprint.</div>
                         </div>
 
                         <!-- Isometric Assembly Rig -->
-                        <div id="iso-assembly-rig" class="iso-assembly-scene step-1">
+                        <div id="iso-assembly-rig" class="iso-assembly-scene step-1" style="transform: scale(var(--zoom-level, 1)) rotateX(60deg) rotateZ(-45deg);">
                             <div class="absolute inset-[-50%] border border-brand-green/20 rounded-full" style="transform: translateZ(-2px); box-shadow: inset 0 0 50px rgba(79,209,168,0.1);"></div>
-                            <div class="assembly-layer l-foundation asm-foundation"></div>
+                            
+                            <div class="assembly-layer l-foundation">
+                                <div class="asm-foundation"></div>
+                            </div>
+                            
                             <div class="assembly-layer l-structure">
-                                <div class="asm-beam b-v1"></div><div class="asm-beam b-v2"></div><div class="asm-beam b-v3"></div><div class="asm-beam b-h1"></div><div class="asm-beam b-h2"></div>
+                                <div class="asm-beam b-v1"></div><div class="asm-beam b-v2"></div><div class="asm-beam b-v3"></div><div class="asm-beam b-v4"></div>
+                                <div class="asm-beam b-h1"></div><div class="asm-beam b-h2"></div><div class="asm-beam b-h3"></div><div class="asm-beam b-h4"></div>
                             </div>
+                            
                             <div class="assembly-layer l-envelope">
-                                <div class="asm-wall-front"><div class="asm-window" style="bottom: 20px; left: 40px; width: 60px; height: 80px;"></div></div>
-                                <div class="asm-wall-right"><div class="asm-window" style="bottom: 20px; right: 20px; width: 80px; height: 60px;"></div></div>
+                                <div class="asm-wall-front">
+                                    <div class="asm-window-f"></div>
+                                </div>
+                                <div class="asm-wall-right">
+                                    <div class="asm-window-r"></div>
+                                </div>
                             </div>
+                            
                             <div class="assembly-layer l-roofing">
                                 <div class="asm-roof flex items-center justify-center">
-                                    <div class="w-3/4 h-3/4 bg-[#111] border border-[#333] rounded" style="background-image: linear-gradient(0deg, transparent 24%, rgba(255, 255, 255, .05) 25%, rgba(255, 255, 255, .05) 26%, transparent 27%, transparent 74%, rgba(255, 255, 255, .05) 75%, rgba(255, 255, 255, .05) 76%, transparent 77%, transparent), linear-gradient(90deg, transparent 24%, rgba(255, 255, 255, .05) 25%, rgba(255, 255, 255, .05) 26%, transparent 27%, transparent 74%, rgba(255, 255, 255, .05) 75%, rgba(255, 255, 255, .05) 76%, transparent 77%, transparent); background-size: 20px 20px;"></div>
+                                    <div class="asm-solar"></div>
                                 </div>
                             </div>
                         </div>
@@ -931,6 +1162,92 @@
             }
         };
 
+        // --- 3D STUDIO MODAL LOGIC (CINEMATIC WALKTHROUGH) ---
+        window.showroomTrailerInterval = null;
+        window.currentShowroomStep = 1;
+
+        window.openShowroomModal = function() {
+            const modal = document.getElementById('showroom-modal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+                window.setShowroomStep(1, false);
+                window.startShowroomTrailer();
+            }
+        };
+
+        window.closeShowroomModal = function() {
+            const modal = document.getElementById('showroom-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = '';
+                if (window.showroomTrailerInterval) clearInterval(window.showroomTrailerInterval);
+            }
+        };
+
+        window.startShowroomTrailer = function() {
+            if (window.showroomTrailerInterval) clearInterval(window.showroomTrailerInterval);
+            window.showroomTrailerInterval = setInterval(() => {
+                window.currentShowroomStep++;
+                if (window.currentShowroomStep > 4) window.currentShowroomStep = 1;
+                window.setShowroomStep(window.currentShowroomStep, false);
+            }, 3500); 
+        };
+
+        window.setShowroomStep = function(step, manualOverride) {
+            const rig = document.getElementById('iso-showroom-rig');
+            const btns = document.querySelectorAll('.showroom-btn');
+            const beadsContainer = document.querySelector('.sh-beads-container');
+            const descElement = document.getElementById('sr-desc');
+            const camCoord = document.getElementById('sh-cam-coord');
+            
+            if (!rig) return;
+            
+            if (manualOverride) {
+                if (window.showroomTrailerInterval) clearInterval(window.showroomTrailerInterval);
+                window.currentShowroomStep = step;
+            }
+            
+            btns.forEach(b => {
+                b.classList.remove('active', 'border-brand-teal', 'bg-brand-teal/10', 'shadow-[0_0_20px_rgba(53,119,102,0.15)]', 'text-brand-teal');
+                b.classList.add('text-brand-muted', 'border-white/5');
+            });
+
+            const activeBtn = document.getElementById(`btn-sr-${step}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-brand-muted', 'border-white/5');
+                activeBtn.classList.add('active', 'text-brand-teal', 'bg-brand-teal/10', 'border-brand-teal', 'shadow-[0_0_20px_rgba(53,119,102,0.15)]');
+            }
+            
+            if (camCoord) {
+                if (step === 1) camCoord.innerHTML = 'SHOWROOM / EPS_RAW<br/>ZOOM: 1.0X';
+                if (step === 2) camCoord.innerHTML = 'SHOWROOM / EXPANSION<br/>ZOOM: 1.2X';
+                if (step === 3) camCoord.innerHTML = 'SHOWROOM / MOLDING<br/>ZOOM: 1.3X';
+                if (step === 4) camCoord.innerHTML = 'SHOWROOM / CNC_PREP<br/>ZOOM: 1.1X';
+            }
+
+            if (descElement) {
+                if (step === 1) descElement.innerText = "High-grade expandable polystyrene beads loaded into the staging chamber.";
+                if (step === 2) descElement.innerText = "Beads expand up to 40x their original volume, forming cellular air pockets.";
+                if (step === 3) descElement.innerText = "Heat and pressure fuse the expanded beads into a solid, monolithic block.";
+                if (step === 4) descElement.innerText = "The block is stabilized and prepped for CNC robotic milling into GX-100 panels.";
+            }
+
+            if (beadsContainer) {
+                if (step >= 2) {
+                    beadsContainer.classList.add('expanded-beads');
+                } else {
+                    beadsContainer.classList.remove('expanded-beads');
+                }
+            }
+
+            setTimeout(() => {
+                rig.className = `iso-showroom-scene sr-step-${step}`;
+            }, 50);
+        };
+
         // --- GAMIFIED INVESTMENT PRE-FILTER LOGIC ---
         window.nextFilterStep = function(currentStep, nextStep) {
             if (currentStep === 1) {
@@ -973,12 +1290,14 @@
             window.closeCommitModal(); 
             const buffer = document.getElementById('concierge-buffer');
             const terminal = document.getElementById('terminal-text');
+            const terminalAction = document.getElementById('terminal-action');
             if (!buffer || !terminal) return;
 
             buffer.classList.remove('hidden');
             buffer.classList.add('flex');
             document.body.style.overflow = 'hidden';
             terminal.innerHTML = "";
+            if (terminalAction) terminalAction.innerHTML = "";
 
             const messages = [
                 "> Initiating secure connection...",
@@ -1004,19 +1323,25 @@
                     greeting.innerText = '>> "The future is not inherited. It is manufactured. We will see you on the other side."';
                     terminal.appendChild(greeting);
 
+                    // Create manual link for mobile saftey just in case timeout redirect is blocked
+                    const waUrl = `https://wa.me/6287786010290?text=${encodeURIComponent(`Hello Fjäll Group Concierge.\n\n> Firm Designation: ${firm}\n> Communication Relay: ${email}\n> Capital Commitment Intent: ${intent}\n> Deployment Horizon: ${timeline}\n\nWe are interested in accessing the Data Room and proceeding with the investment protocol.`)}`;
+                    
+                    if (terminalAction) {
+                        const connectBtn = document.createElement('a');
+                        connectBtn.href = waUrl;
+                        connectBtn.className = "mt-6 flex items-center justify-center w-full py-3 md:py-4 bg-brand-green text-black font-bold uppercase tracking-widest text-[10px] md:text-xs rounded-lg hover:bg-white transition-all shadow-[0_0_20px_rgba(79,209,168,0.2)]";
+                        connectBtn.innerText = "Connect to Concierge";
+                        terminalAction.appendChild(connectBtn);
+                    }
+
                     setTimeout(() => {
-                        buffer.classList.add('hidden');
-                        buffer.classList.remove('flex');
-                        document.body.style.overflow = '';
-                        
-                        const text = `Hello Fjäll Group Concierge.%0A%0A> Firm Designation: ${firm}%0A> Communication Relay: ${email}%0A> Capital Commitment Intent: ${intent}%0A> Deployment Horizon: ${timeline}%0A%0AWe are interested in accessing the Data Room and proceeding with the investment protocol.`;
-                        window.open(`https://wa.me/6287786010290?text=${text}`, '_blank');
-                    }, 4000);
+                        window.location.href = waUrl;
+                    }, 1500);
                 }
             }, 800);
         };
 
-        // --- 3D INTERACTIVE ASSEMBLY LOGIC ---
+        // --- 3D INTERACTIVE ASSEMBLY & ZOOM LOGIC ---
         window.setAssemblyStep = function(step) {
             const rig = document.getElementById('iso-assembly-rig');
             const title = document.getElementById('studio-info-title');
@@ -1025,7 +1350,10 @@
             
             if (!rig) return;
 
+            // Preserve current zoom while changing steps
+            const currentZoom = window.currentAssemblyZoom || (window.innerWidth >= 768 ? 1.0 : 0.65);
             rig.className = `iso-assembly-scene step-${step}`;
+            rig.style.setProperty('--zoom-level', currentZoom);
 
             btns.forEach(b => b.classList.remove('active', 'bg-white/5'));
             const activeBtn = document.getElementById(`btn-asm-${step}`);
@@ -1046,6 +1374,28 @@
             }
         };
 
+        // Initialize Zoom State - updated to ensure base size fits within bounding box without cutoff
+        window.currentAssemblyZoom = window.innerWidth >= 768 ? 1.0 : 0.65;
+        
+        window.zoomAssembly = function(delta) {
+            const rig = document.getElementById('iso-assembly-rig');
+            if (!rig) return;
+            
+            window.currentAssemblyZoom += delta;
+            // Clamp zoom levels (0.4x to 1.8x)
+            window.currentAssemblyZoom = Math.max(0.4, Math.min(window.currentAssemblyZoom, 1.8));
+            
+            rig.style.setProperty('--zoom-level', window.currentAssemblyZoom);
+        };
+
+        // Handle resize events to reset zoom cleanly
+        window.addEventListener('resize', () => {
+            const rig = document.getElementById('iso-assembly-rig');
+            if (!rig) return;
+            window.currentAssemblyZoom = window.innerWidth >= 768 ? 1.0 : 0.65;
+            rig.style.setProperty('--zoom-level', window.currentAssemblyZoom);
+        });
+
         // --- DASHBOARD TABS LOGIC ---
         window.setDashTab = function(tabId) {
             document.querySelectorAll('.dash-tab').forEach(b => b.classList.remove('active'));
@@ -1063,6 +1413,12 @@
             window.addEventListener('scroll', () => {
                 document.body.style.setProperty('--scroll', window.scrollY);
             });
+
+            // Initialize Assembly Zoom CSS Var (Fallback mechanism)
+            const rig = document.getElementById('iso-assembly-rig');
+            if(rig) {
+                rig.style.setProperty('--zoom-level', window.currentAssemblyZoom);
+            }
 
             // Preloader Logic
             let progress = 0;
