@@ -404,7 +404,7 @@ document.querySelector('#build-review').addEventListener('toggle', event => {
 });
 
 const readingProgress = $('#reading-progress');
-const chapterLinks = [...$$('#main-nav a'), ...$$('.studio-index a')];
+const chapterLinks = $$('#main-nav a, .studio-index a, .mobile-dock a');
 const chapterSections = chapters.map(([id]) => document.getElementById(id));
 let scrollFrame;
 let currentChapter;
@@ -417,7 +417,8 @@ function trackReading() {
   if (active === currentChapter) return;
   currentChapter = active;
   for (const link of chapterLinks) {
-    if (link.hash === `#${active}`) link.setAttribute('aria-current', 'location');
+    const matches = link.dataset.stops ? link.dataset.stops.split(' ').includes(active) : link.hash === `#${active}`;
+    if (matches) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   }
 }
@@ -431,14 +432,21 @@ trackReading();
 
 const menu = $('.menu');
 const nav = $('#main-nav');
-menu.addEventListener('click', () => {
-  const open = nav.classList.toggle('is-open');
+function setChapterMenu(open) {
+  nav.classList.toggle('is-open', open);
   menu.setAttribute('aria-expanded', String(open));
+}
+menu.addEventListener('click', () => setChapterMenu(!nav.classList.contains('is-open')));
+$$('a', nav).forEach(link => link.addEventListener('click', () => setChapterMenu(false)));
+document.addEventListener('click', event => {
+  if (!event.target.closest('.topbar')) setChapterMenu(false);
 });
-$$('a', nav).forEach(link => link.addEventListener('click', () => {
-  nav.classList.remove('is-open');
-  menu.setAttribute('aria-expanded', 'false');
-}));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+    setChapterMenu(false);
+    menu.focus();
+  }
+});
 $('#access-form').addEventListener('submit', event => {
   event.preventDefault();
   const subject = 'Fjäll Investor Studio — material request';
