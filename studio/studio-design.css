@@ -65,7 +65,13 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline-color:#b67947}
   border:1px solid transparent;border-radius:7px;padding:.42rem .7rem;
   background:#132a1bb8;color:#f9fbf3;font-weight:650;font-size:.84rem
 }
-.cover-film span{font-size:.72rem;color:var(--studio-accent)}
+.studio-play-icon{
+  width:0;height:0;border-top:5px solid transparent;
+  border-bottom:5px solid transparent;border-left:8px solid var(--studio-accent)
+}
+.studio-arrow{width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor}
+.studio-arrow-down{transform:rotate(45deg);margin-top:-3px}
+.studio-arrow-up{transform:rotate(-135deg);margin-top:3px}
 .cover-caption{align-self:end;justify-self:end;white-space:nowrap;font-size:.74rem;color:#e0e8de;padding:0 0 1.1rem}
 
 .studio-index{background:#ebeee6;border-bottom:1px solid var(--studio-rule);padding:clamp(1.35rem,3.2vw,2.8rem) 0}
@@ -148,7 +154,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline-color:#b67947}
 #portfolio .project-card:first-child .card-text strong{font-size:clamp(1.7rem,4.2vw,3.9rem);letter-spacing:-.065em}
 #portfolio .card-text{padding:clamp(1rem,3vw,2.3rem)}
 #portfolio .card-link{display:flex;gap:.55rem;align-items:center}
-#portfolio .card-link span{font-size:1rem;color:var(--studio-accent)}
+#portfolio .card-link .studio-arrow{color:var(--studio-accent)}
 #track-show{background:#f3f6ee;border:1px solid #cbd7ca}
 .data-room{background:#152e25}
 footer{background:#111e1a;border-top:1px solid #a6c8ab51}

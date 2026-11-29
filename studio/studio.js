@@ -270,7 +270,7 @@ projects.forEach(project => {
   button.type = 'button';
   button.className = `project-card${project.img ? '' : ' no-photo'}`;
   button.setAttribute('aria-haspopup', 'dialog');
-  button.innerHTML = `${project.img ? `<img src="${media(project.img)}" alt="" loading="lazy">` : ''}<span class="card-text"><small>${project.place} · ${project.status}</small><strong>${project.title}</strong><span class="card-link">View scope <span aria-hidden="true">↗</span></span></span>`;
+  button.innerHTML = `${project.img ? `<img src="${media(project.img)}" alt="" loading="lazy">` : ''}<span class="card-text"><small>${project.place} · ${project.status}</small><strong>${project.title}</strong><span class="card-link">View scope <span class="studio-arrow studio-arrow-up" aria-hidden="true"></span></span></span>`;
   button.addEventListener('click', () => {
     lastProject = button;
     $('#project-detail').innerHTML = `${project.img ? `<img src="${media(project.img)}" alt="${project.title}">` : ''}<p class="eyebrow">${project.place} · ${project.status}</p><h2 id="dialog-title">${project.title}</h2><p>${project.scope}</p><p class="fine">${project.link}</p>`;
