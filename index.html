@@ -12,8 +12,8 @@
   <link rel="stylesheet" href="studio/investment.css?v=investment-1">
   <link rel="stylesheet" href="studio/studio-design.css?v=design-3">
   <link rel="stylesheet" href="studio/future.css?v=future-1">
-  <link rel="stylesheet" href="studio/pitch-motion.css?v=motion-1">
-  <script type="module" src="studio/studio.js?v=motion-1"></script>
+  <link rel="stylesheet" href="studio/pitch-motion.css?v=video-1">
+  <script type="module" src="studio/studio.js?v=video-1"></script>
 </head>
 <body>
   <a class="skip" href="#briefing">Skip to the investment memo</a>
@@ -84,23 +84,20 @@
     <section id="vision" class="section tinted vision-editorial">
       <div class="section-head"><p class="eyebrow">03 / The promised land</p><h2>From the first site to the next.</h2><p>Follow a Fjäll shell from the first design through fabrication and delivery, then see what carries over when the developer places a repeat order.</p></div>
       <div class="vision-film">
-        <div id="vision-stage" class="vision-stage" aria-labelledby="vision-shot-title">
-          <img src="studio/media/future-forest.webp" alt="" width="1170" height="780" loading="lazy">
-          <div class="vision-shot-copy">
-            <p id="vision-shot-caption" class="eyebrow">Forest Sanctuary · Design study</p>
-            <h3 id="vision-shot-title">Price the first shell.</h3>
-            <p id="vision-shot-detail">Agree the drawings, building scope and component list before committing to production.</p>
-          </div>
-        </div>
+        <video id="vision-film" controls muted playsinline preload="metadata" width="960" height="540" poster="studio/media/housing.webp" aria-label="The Promised Land, from the first site to the next">
+          <source src="studio/media/promised-land.mp4" type="video/mp4">
+        </video>
         <div class="vision-controls">
-          <button id="vision-play" class="primary" type="button" aria-pressed="false">Play sequence</button>
-          <div class="vision-beats" role="group" aria-label="Choose a step in the building sequence">
-            <button type="button" aria-pressed="true">Specify</button>
-            <button type="button" aria-pressed="false">Prepare</button>
-            <button type="button" aria-pressed="false">Deliver</button>
-            <button type="button" aria-pressed="false">Repeat</button>
+          <div class="vision-beats" role="group" aria-label="Jump to a step in the film">
+            <button type="button" data-time="0" aria-pressed="true">Specify</button>
+            <button type="button" data-time="4" aria-pressed="false">Prepare</button>
+            <button type="button" data-time="8" aria-pressed="false">Deliver</button>
+            <button type="button" data-time="12" aria-pressed="false">Repeat</button>
           </div>
         </div>
+        <details class="vision-transcript"><summary>Read the four steps</summary>
+          <ol><li>Agree the drawings, scope and component list.</li><li>Prepare the components in Bali to the agreed specification.</li><li>Coordinate crews, connections and the installation sequence on site.</li><li>Adapt the design to the next site and carry forward the specifications that still apply.</li></ol>
+        </details>
       </div>
       <p class="case-bridge vision-close"><strong>What has to go right.</strong> Repeat orders need to hold their margins, milestone payments need to clear on time, and added manufacturing capacity needs to follow signed demand.</p>
     </section>
@@ -340,21 +337,9 @@
   </dialog>
   <dialog id="project-dialog"><div id="project-detail"></div><form method="dialog"><button class="outline" type="submit" autofocus>Close project</button></form></dialog>
   <dialog id="film-dialog" aria-label="Fjäll opening film">
-    <div class="opening-stage" id="opening-stage">
-      <div class="opening-shot">
-        <img src="studio/media/gx100-detail.webp" alt="" loading="lazy" decoding="async">
-        <div class="opening-copy"><p>01 / Materials</p><strong>Engineered<br>building components.</strong></div>
-      </div>
-      <div class="opening-shot" hidden>
-        <img src="studio/media/nuanu.webp" alt="" loading="lazy" decoding="async">
-        <div class="opening-copy"><p>02 / Building systems</p><strong>Prepared in Bali.<br>Assembled on site.</strong></div>
-      </div>
-      <div class="opening-shot" hidden>
-        <img src="studio/media/hero.webp" alt="" loading="lazy" decoding="async">
-        <span class="opening-caption">Architectural concept</span>
-        <div class="opening-copy"><img class="opening-logo" src="studio/media/logo.png" alt="Fjäll Group" width="206" height="53"><strong>Built to repeat.</strong></div>
-      </div>
-    </div>
+    <video id="opening-video" muted playsinline preload="none" poster="studio/media/hero.webp" aria-label="Fjäll building systems. Engineered components. Assembled on site. Built to repeat.">
+      <source src="studio/media/opening-film.mp4" type="video/mp4">
+    </video>
     <div class="film-controls">
       <div id="opening-progress" aria-hidden="true"></div>
       <button class="outline" id="film-pause" type="button">Pause</button>
