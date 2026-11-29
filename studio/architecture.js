@@ -205,11 +205,44 @@ export function createArchitecture(canvas, frame) {
   let visible = true;
   let exploded = true;
   let layer = 'walls';
+  let cameraFrame = 0;
   const views = new Map();
   const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; });
   observer.observe(frame);
   const size = new ResizeObserver(() => engine?.resize());
   size.observe(frame);
+
+  function cancelCamera() {
+    if (cameraFrame) cancelAnimationFrame(cameraFrame);
+    cameraFrame = 0;
+  }
+
+  function moveCamera(eye, target, duration) {
+    cancelCamera();
+    if (!active) return;
+    const view = active;
+    const toEye = new B.Vector3(...eye);
+    const toTarget = new B.Vector3(...target);
+    if (!duration || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setCamera(B, view.camera, eye, target);
+      return;
+    }
+    const fromEye = view.camera.position.clone();
+    const fromTarget = view.camera.target.clone();
+    const start = performance.now();
+    const frame = now => {
+      if (active !== view) return;
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = progress * progress * (3 - 2 * progress);
+      const pose = B.Vector3.Lerp(fromEye, toEye, eased);
+      const look = B.Vector3.Lerp(fromTarget, toTarget, eased);
+      setCamera(B, view.camera, pose.asArray(), look.asArray());
+      if (progress < 1) cameraFrame = requestAnimationFrame(frame);
+      else cameraFrame = 0;
+    };
+    cameraFrame = requestAnimationFrame(frame);
+  }
+  canvas.addEventListener('pointerdown', cancelCamera);
 
   function styleShell(view, snap = false) {
     const offsets = {base:0, frame:1.25, walls:2.32, roof:3.48};
@@ -246,6 +279,7 @@ export function createArchitecture(canvas, frame) {
       let view;
       try { view = await views.get(next); }
       catch (error) { views.delete(next); throw error; }
+      cancelCamera();
       active?.camera.detachControl();
       active = view;
       kind = next;
@@ -258,21 +292,24 @@ export function createArchitecture(canvas, frame) {
       return true;
     },
     pause() {
+      cancelCamera();
       active?.camera.detachControl();
       active = undefined;
       canvas.hidden = true;
     },
-    camera(id) {
+    camera(id, duration = 0) {
       if (kind !== 'forest' || !active) return;
       const stop = cameraStops.find(item => item.id === id);
-      if (stop) setCamera(B, active.camera, stop.eye, stop.target);
+      if (stop) moveCamera(stop.eye, stop.target, duration);
     },
+    stopCamera: cancelCamera,
     shell(state) {
       exploded = state.exploded;
       layer = state.layer;
       if (kind === 'assembly' && active) styleShell(active);
     },
     reset() {
+      cancelCamera();
       if (!active) return;
       if (kind === 'forest') setCamera(B, active.camera, cameraStops[0].eye, cameraStops[0].target);
       else setCamera(B, active.camera, [12, 8, 13], [0, 1.45, 0]);

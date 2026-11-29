@@ -54,6 +54,8 @@ const viewerPoster = $('#viewer-poster');
 const loadScene = $('#load-scene');
 const status = $('#viewer-status');
 const resetCamera = $('#reset-camera');
+const cameraTour = $('#camera-tour');
+const canvas = $('#architecture');
 const sceneTabs = $$('[data-scene]', $('#scene-tabs'));
 let sceneName = 'forest';
 let sceneReady = false;
@@ -79,9 +81,41 @@ $('#explode').addEventListener('click', () => {
   arch.shell({ layer: layerId, exploded });
 });
 
+let tourTimer;
+function stopTour() {
+  if (tourTimer) clearTimeout(tourTimer);
+  tourTimer = undefined;
+  arch.stopCamera();
+  pressed(cameraTour, false);
+  cameraTour.textContent = 'Play camera tour';
+}
 const selectStop = choices($('#camera-stops'), cameraStops, id => {
+  stopTour();
   selectStop(id);
   arch.camera(id);
+});
+cameraTour.disabled = true;
+cameraTour.addEventListener('click', () => {
+  if (tourTimer) { stopTour(); return; }
+  const sequence = ['overview', 'arrival', 'courtyard'];
+  pressed(cameraTour, true);
+  cameraTour.textContent = 'Pause camera tour';
+  const advance = i => {
+    if (i >= sequence.length) { stopTour(); return; }
+    const id = sequence[i];
+    selectStop(id);
+    // The camera goes straight to the selected stop with reduced motion.
+    arch.camera(id, motion.matches ? 0 : (i === 2 ? 0 : 2000));
+    tourTimer = setTimeout(() => advance(i + 1), 4100);
+  };
+  advance(0);
+});
+canvas.addEventListener('pointerdown', stopTour);
+new IntersectionObserver(([entry]) => {
+  if (!entry.isIntersecting) stopTour();
+}, {threshold:.15}).observe($('#viewer'));
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) stopTour();
 });
 selectStop('arrival');
 $$('button', $('#camera-stops')).forEach(button => { button.disabled = true; });
@@ -99,7 +133,10 @@ async function showScene() {
     resetCamera.hidden = false;
     sceneReady = true;
     status.textContent = labels[sceneName];
-    $$('button', $('#camera-stops')).forEach(button => { button.disabled = false; });
+    if (sceneName === 'forest') {
+      cameraTour.disabled = false;
+      $$('button', $('#camera-stops')).forEach(button => { button.disabled = false; });
+    }
   } catch (error) {
     arch.pause();
     console.warn('Fjäll 3D viewer:', error.message);
@@ -114,6 +151,9 @@ async function showScene() {
 
 function switchScene(name) {
   if (sceneName === name || sceneLoading) return;
+  stopTour();
+  cameraTour.disabled = true;
+  $$('button', $('#camera-stops')).forEach(button => { button.disabled = true; });
   sceneName = name;
   sceneTabs.forEach(button => pressed(button, button.dataset.scene === name));
   $('#forest-info').hidden = name !== 'forest';
@@ -132,6 +172,7 @@ function switchScene(name) {
 sceneTabs.forEach(button => button.addEventListener('click', () => switchScene(button.dataset.scene)));
 loadScene.addEventListener('click', showScene);
 resetCamera.addEventListener('click', () => {
+  stopTour();
   arch.reset();
   if (sceneName === 'forest') selectStop('arrival');
 });
@@ -139,15 +180,62 @@ viewerPoster.addEventListener('error', () => {
   if (!viewerPoster.src.endsWith('/studio/media/housing.webp')) viewerPoster.src = media('housing');
 });
 
+const filmUrl = 'https://www.fjallgroup.com/assets/hero.mp4';
 const film = $('#film');
 const filmDialog = $('#film-dialog');
+const openingFilm = $('#opening-film');
+const motionButton = $('#opening-motion');
+let openingVisible = false;
+let openingPaused = false;
+function setMotionButton(paused) {
+  pressed(motionButton, paused);
+  motionButton.textContent = paused ? 'Play background film' : 'Pause background film';
+}
+function updateOpeningFilm() {
+  if (motion.matches || navigator.connection?.saveData) {
+    openingFilm.pause();
+    openingFilm.hidden = true;
+    motionButton.hidden = true;
+    return;
+  }
+  if (!openingVisible || document.hidden || openingPaused || filmDialog.open) {
+    openingFilm.pause();
+    return;
+  }
+  if (!openingFilm.getAttribute('src')) openingFilm.src = filmUrl;
+  openingFilm.play().then(() => {
+    if (!openingVisible || document.hidden || openingPaused || filmDialog.open || motion.matches) {
+      openingFilm.pause();
+      return;
+    }
+    openingFilm.hidden = false;
+    motionButton.hidden = false;
+  }).catch(() => {});
+}
+new IntersectionObserver(([entry]) => {
+  openingVisible = entry.isIntersecting;
+  updateOpeningFilm();
+}, {threshold:.3}).observe($('.opening'));
+motion.addEventListener('change', updateOpeningFilm);
+document.addEventListener('visibilitychange', updateOpeningFilm);
+motionButton.addEventListener('click', () => {
+  openingPaused = !openingPaused;
+  setMotionButton(openingPaused);
+  updateOpeningFilm();
+});
+openingFilm.addEventListener('error', () => {
+  openingFilm.hidden = true;
+  motionButton.hidden = true;
+});
 $('#watch-film').addEventListener('click', () => {
-  if (!film.getAttribute('src')) film.src = 'https://www.fjallgroup.com/assets/hero.mp4';
+  if (!film.getAttribute('src')) film.src = filmUrl;
   filmDialog.showModal();
+  updateOpeningFilm();
   film.play().catch(() => {});
 });
 filmDialog.addEventListener('close', () => {
   film.pause();
+  updateOpeningFilm();
   $('#watch-film').focus();
 });
 
@@ -299,7 +387,7 @@ for (const result of scenarios) {
 selectScenario('base');
 
 const chapters = [
-  ['briefing', 'Investment case'], ['systems', 'Design and building systems'], ['portfolio', 'Project evidence'],
+  ['briefing', 'Investment case'], ['portfolio', 'Project evidence'], ['systems', 'Design and building systems'],
   ['economics', 'Unit economics'], ['pipeline', 'Opportunity pipeline'], ['scenarios', 'Scenarios'],
   ['execution', 'Operating plan'], ['data-room', 'Data room'],
 ];

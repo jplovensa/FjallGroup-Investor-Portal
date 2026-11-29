@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#142b26">
+  <meta name="theme-color" content="#0f211c">
   <meta name="description" content="The Fjäll investment memo. Explore the design systems, projects and economics behind a repeatable building business.">
   <title>Fjäll Investor Studio | Investment Memo</title>
   <link rel="preload" href="studio/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -16,44 +16,42 @@
     <a class="brand" href="#top" aria-label="Fjäll Investor Studio home"><img src="studio/media/logo.png" alt="Fjäll Group" width="128" height="33"></a>
     <button class="menu" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
     <nav id="main-nav" aria-label="Investor briefing">
-      <a href="#briefing">Thesis</a><a href="#systems">Design studio</a><a href="#portfolio">Portfolio</a><a href="#economics">Economics</a><a href="#scenarios">Growth</a><a href="#data-room">Diligence</a>
+      <a href="#briefing">Case</a><a href="#portfolio">Projects</a><a href="#systems">Design studio</a><a href="#economics">Economics</a><a href="#scenarios">Downside</a><a href="#data-room">Diligence</a>
     </nav>
     <button class="outline top-guide" type="button" data-guide>Present</button>
   </header>
   <main id="top">
-    <section class="memo-cover" aria-labelledby="hero-title">
-      <div class="wrap">
-        <div class="edition"><span>Fjäll Group / Investment memo</span><span>Indonesia · November 2026</span></div>
-        <div class="cover-layout">
-          <div>
-            <p class="eyebrow">The investment thesis</p>
-            <h1 id="hero-title">From bespoke builds to <em>repeat orders.</em></h1>
-            <p class="cover-deck">Fjäll makes engineered building systems that developers can specify, price and order again.</p>
-            <p class="cover-copy">Design, materials, fabrication and site delivery come together in a defined scope. The growth opportunity is to apply what Fjäll has learned from complex projects to packages that can be built repeatedly.</p>
-            <div class="actions"><button class="primary" type="button" data-guide>Start guided briefing</button><button class="outline" type="button" id="watch-film">Watch Fjäll film</button></div>
-          </div>
-          <aside class="memo-index" aria-labelledby="index-title">
-            <p class="eyebrow" id="index-title">In this memo</p>
-            <ol>
-              <li><a href="#briefing">The investment case</a></li><li><a href="#systems">Design and building systems</a></li>
-              <li><a href="#portfolio">Project evidence</a></li><li><a href="#economics">Unit economics</a></li>
-              <li><a href="#pipeline">Market opportunities</a></li><li><a href="#scenarios">Growth and downside</a></li>
-              <li><a href="#execution">Operating plan and team</a></li><li><a href="#data-room">Investor diligence</a></li>
-            </ol>
-            <a class="text-link" href="#data-room">Request the illustrated memo</a>
-          </aside>
-        </div>
+    <section class="opening" aria-labelledby="hero-title">
+      <div class="opening-media" aria-hidden="true">
+        <img src="studio/media/hero.webp" width="1280" height="720" alt="" fetchpriority="high">
+        <video id="opening-film" muted loop playsinline preload="none" hidden></video>
       </div>
-      <figure class="cover-visual"><img src="studio/media/hero.webp" width="1280" height="720" alt="Fjäll coastal architecture concept with curved buildings above the sea" fetchpriority="high"><figcaption>Fjäll architectural concept</figcaption></figure>
+      <div class="opening-inner wrap">
+        <p class="eyebrow">Fjäll Group · Investor briefing</p>
+        <h1 id="hero-title">Designed for the site.<br><em>Engineered to repeat.</em></h1>
+        <p>Fjäll delivers engineered building systems from Indonesia. Its opportunity is to turn the materials and methods behind complex projects into packages developers can buy again.</p>
+        <div class="actions"><a class="primary" href="#briefing">Explore the investment case</a><button class="outline" type="button" id="watch-film">Watch Fjäll film</button></div>
+        <div class="opening-caption"><span>Fjäll architectural concept</span><button type="button" id="opening-motion" aria-pressed="false" hidden>Pause background film</button></div>
+      </div>
     </section>
+    <div class="reading-index">
+      <div class="wrap">
+        <p class="eyebrow" id="index-title">In this briefing</p>
+        <nav aria-labelledby="index-title"><a href="#briefing">Investment case</a><a href="#portfolio">Project evidence</a><a href="#systems">3D design studio</a><a href="#economics">One shell, one cash cycle</a><a href="#pipeline">Opportunities</a><a href="#scenarios">Downside</a><a href="#execution">Operating plan</a><a href="#data-room">Diligence</a></nav>
+      </div>
+    </div>
     <section id="briefing" class="section">
-      <div class="section-head"><p class="eyebrow">Investment case</p><h2>One system. Three ways to sell.</h2><p>Buy the components, engage Fjäll for the installed shell, or agree a broader scope. Each order starts with a clear split between what the customer needs and what Fjäll will deliver.</p></div>
+      <div class="section-head"><p class="eyebrow">Investment case</p><h2>The next order should build on the last.</h2><p>Complex projects demonstrate what Fjäll’s systems can do. Repeat orders are the growth case. Standard scopes let the team reuse drawings, bills of materials and fabrication methods while engineering each build for its site.</p></div>
       <div class="offer-grid"><article><h3>Materials</h3><p>Specified panels and profiles for a client-led project.</p></article><article><h3>Installed shell</h3><p>Structure, envelope and agreed installation as a coordinated package.</p></article><article><h3>Selected turnkey</h3><p>A wider contracted scope where delivery capacity supports it.</p></article></div>
       <dl class="metrics"><div><dt>Modelled price / shell</dt><dd>Rp300M</dd></div><div><dt>Modelled gross margin</dt><dd>30%</dd></div><div><dt>Indonesian opportunity pipeline</dt><dd>Rp31B</dd></div></dl>
       <p class="fine">The reference shell is 50 m². The opportunity pipeline is a management estimate as at 27 November 2026.</p>
     </section>
+    <section id="portfolio" class="section">
+      <div class="section-head"><p class="eyebrow">Project evidence</p><h2>Proof in the buildings.</h2><p>See where Fjäll contributed materials or installed scope, from Nuanu’s complex forms to the Garuda Spark interior retrofit.</p></div>
+      <div id="projects" class="project-grid"></div>
+    </section>
     <section id="systems" class="section dark">
-      <div class="section-head"><p class="eyebrow">Design studio</p><h2>Walk through the idea. Then see how it goes together.</h2><p>Explore the Forest Sanctuary design in Babylon.js, or switch to a modular shell concept to see where roof, wall and frame systems fit.</p></div>
+      <div class="section-head"><p class="eyebrow">Design studio</p><h2>See the finished idea. Open up the system.</h2><p>Take a camera tour through Forest Sanctuary or switch to the modular shell to see how the roof, frame and wall layers fit together.</p></div>
       <div class="scene-tabs segmented" id="scene-tabs" aria-label="3D view"><button type="button" data-scene="forest" aria-pressed="true">Forest Sanctuary</button><button type="button" data-scene="assembly" aria-pressed="false">Modular shell</button></div>
       <div class="system-grid">
         <div class="viewer" id="viewer">
@@ -63,14 +61,10 @@
           <p id="viewer-status" role="status">Forest Sanctuary · Design study</p>
         </div>
         <div class="system-control">
-          <div id="forest-info"><p class="eyebrow">Design study</p><h3>Forest Sanctuary</h3><p>Five pavilions open around a courtyard beneath a shared canopy. The model shows how the volumes, glazing and roof relate to the landscape.</p><div id="camera-stops" class="segmented" aria-label="Forest Sanctuary camera views"></div><p class="fine">Drag to orbit. Pinch to zoom on touch devices. Use the camera views for a closer look.</p></div>
+          <div id="forest-info"><p class="eyebrow">Design study</p><h3>Forest Sanctuary</h3><p>Five pavilions open around a courtyard beneath a shared canopy. The model shows how the volumes, glazing and roof relate to the landscape.</p><div id="camera-stops" class="segmented" aria-label="Forest Sanctuary camera views"></div><button class="outline tour-control" id="camera-tour" type="button" aria-pressed="false">Play camera tour</button><p class="fine">Drag to orbit. Pinch to zoom on touch devices. Use the camera views for a closer look.</p></div>
           <div id="assembly-info" hidden><div class="segmented" id="layers" aria-label="Select a building layer"></div><button class="outline explode" type="button" id="explode" aria-pressed="true">Exploded view</button><div id="layer-detail" class="layer-detail" aria-live="polite"></div><p class="fine">Concept illustration. Structural connections and dimensions are specified per project.</p></div>
         </div>
       </div>
-    </section>
-    <section id="portfolio" class="section">
-      <div class="section-head"><p class="eyebrow">Project evidence</p><h2>Where Fjäll’s systems have been used.</h2><p>Open each project to see Fjäll’s scope across complex geometry, hospitality and retrofit.</p></div>
-      <div id="projects" class="project-grid"></div>
     </section>
     <section id="economics" class="section tinted">
       <div class="section-head"><p class="eyebrow">Unit economics · Modelled</p><h2>Follow the cash on one shell.</h2><p>A 50 m² reference package sells for Rp300 million before VAT. Step through the receipts and supplier payments to see when cash is tied up.</p></div>
@@ -89,9 +83,10 @@
       <div class="section-head"><p class="eyebrow">18-month modular programme · Modelled</p><h2>Can growth fund the next order?</h2><p>Compare handovers, operating earnings and the lowest cash balance against the modelled Rp500M reserve.</p></div>
       <div class="scenarios-grid"><div class="scenario-compare"><h3>Lowest month-end cash</h3><div class="scenario-bars" id="scenario-bars"></div><div class="reserve-key"><span></span>Rp500M reserve</div></div><div class="scenario-detail"><div id="scenario-controls" class="segmented" aria-label="Operating scenario"></div><dl id="scenario-detail" class="ledger" aria-live="polite"></dl><p id="scenario-note" class="fine"></p></div></div>
       <p class="fine">All cases assume Rp4B of opening programme funding. Programme EBITDA is before central overhead. The scenarios exclude company overhead, capex, debt service, tax and VAT and are separate from the project pipeline.</p>
+      <div class="risk-grid"><article><h3>Payment timing</h3><p>Check deposits and milestone dates against supplier commitments before starting a batch.</p></article><article><h3>Production capacity</h3><p>Confirm crew availability and fabrication slots before accepting overlapping orders.</p></article><article><h3>Margin at delivery</h3><p>Verify direct costs and the contracted scope. Track actual margin as orders complete.</p></article></div>
     </section>
     <section id="execution" class="section">
-      <div class="section-head"><p class="eyebrow">Operating plan</p><h2>Prove the first batch before adding capacity.</h2><p>Start with signed scopes, costed materials and cleared deposits. Add crews and fabrication slots as early orders demonstrate reliable margin and collections.</p></div>
+      <div class="section-head"><p class="eyebrow">What capital unlocks</p><h2>Fund the next batch when the work is ready.</h2><p>Working capital bridges supplier payments and customer receipts. More fabrication slots and crews follow once signed orders, realised margins and collections justify the added capacity.</p></div>
       <div class="execution-grid"><article><h3>Confirm paid demand</h3><p>Verify scope, milestone dates and who has the right to collect.</p></article><article><h3>Measure each batch</h3><p>Track direct cost, delivery dates and cash received against the plan.</p></article><article><h3>Add capacity in steps</h3><p>Commit crews and slots as signed orders and cash support the next batch.</p></article></div>
       <dl class="team"><div><dt>Christian Daley</dt><dd>Group CEO · Project delivery</dd></div><div><dt>Josephine Petra Lovensa</dt><dd>CBO · Indonesian commercial growth</dd></div><div><dt>Anthony Garbelotto</dt><dd>CSO · Strategic partnerships</dd></div><div><dt>I Made Suarsana</dt><dd>COO · Materials and production</dd></div></dl>
     </section>
