@@ -1,3 +1,4 @@
+import { mountInvestment } from './investment.js?v=investment-1';
 import { scenarios, reserve, shell } from './model.js';
 import { mountEditorial } from './editorial.js?v=team-logos-1';
 import { createArchitecture, cameraStops, forestPoster } from './architecture.js?v=briefing-3';
@@ -316,7 +317,7 @@ selectScenario('base');
 const marketVolume = $('#volume');
 marketVolume.addEventListener('change', () => {
   const revenue = Number(marketVolume.value) * shell.price / 1000;
-  $('#volume-result').textContent = `${b(revenue)} revenue at handover`;
+  $('#volume-result').textContent = `${b(revenue)} illustrative annual sales`;
 });
 
 const trackSlides = [
@@ -371,13 +372,14 @@ function motionSequence(name, slides, label) {
   document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
 }
 mountEditorial();
+mountInvestment();
 motionSequence('track',trackSlides,'project');
 
 const chapters = [
-  ['briefing', 'The conviction'], ['vision', 'The promised land'], ['pipeline', 'Market and starting point'],
+  ['briefing', 'The problem'], ['pipeline', 'Market size and starting point'], ['vision', 'The promised land'],
   ['product', 'The Fjäll shell'], ['systems', 'The design studio'], ['materials', 'Package menu and materials'],
   ['economics', 'Unit economics'], ['scenarios', 'Path to growth'], ['execution', 'Team and credentials'],
-  ['portfolio', 'Origins and track record'], ['data-room', 'The capital'],
+  ['portfolio', 'Origins and track record'], ['investment-simulator', 'Investment simulator'], ['data-room', 'Capital and diligence'],
 ];
 const guide = $('#guide');
 let guideIndex = 0;
