@@ -1,3 +1,4 @@
+import { mountPitchMotion } from './pitch-motion.js?v=motion-1';
 import { mountFuture } from './future.js?v=future-1';
 import { mountInvestment } from './investment.js?v=investment-1';
 import { scenarios, reserve, shell } from './model.js';
@@ -220,44 +221,7 @@ viewerPoster.addEventListener('error', () => {
   if (!new URL(viewerPoster.src).pathname.endsWith('/studio/media/housing.webp')) viewerPoster.src = media('housing');
 });
 
-const film = $('#film');
-const filmDialog = $('#film-dialog');
-const replayFilm = $('#watch-film');
-const pauseFilm = $('#film-pause');
-let filmDeadline;
-let filmStarted;
-function clearFilmDeadline() {
-  if (filmDeadline) clearTimeout(filmDeadline);
-  filmDeadline = undefined;
-}
-async function openFilm(userInitiated) {
-  if (filmDialog.open) return;
-  filmStarted = false;
-  filmDialog.showModal();
-  pauseFilm.textContent = 'Pause';
-  if (!film.getAttribute('src')) film.src = 'https://www.fjallgroup.com/assets/hero.mp4';
-  filmDeadline = setTimeout(() => { if (!filmStarted && filmDialog.open) filmDialog.close(); }, userInitiated ? 8500 : 3800);
-  try { await film.play(); } catch { if (filmDialog.open) filmDialog.close(); }
-}
-film.addEventListener('playing', () => { filmStarted = true; clearFilmDeadline(); });
-for (const event of ['ended','error']) film.addEventListener(event, () => { if (filmDialog.open) filmDialog.close(); });
-pauseFilm.addEventListener('click', () => {
-  if (film.paused) {
-    film.play().catch(() => filmDialog.close());
-    pauseFilm.textContent = 'Pause';
-  } else {
-    film.pause();
-    clearFilmDeadline();
-    pauseFilm.textContent = 'Resume';
-  }
-});
-replayFilm.addEventListener('click', () => openFilm(true));
-filmDialog.addEventListener('close', () => {
-  clearFilmDeadline();
-  film.pause();
-  film.currentTime = 0;
-});
-if (!location.hash && !motion.matches && !navigator.connection?.saveData) void openFilm(false);
+mountPitchMotion(motion);
 
 const projects = [
   { title: 'Nuanu Creative City', place: 'Bali', img: 'nuanu', status: 'Project portfolio', scope: 'GX-100 panels and BEMMELS reinforcement formed part of the system behind the dome and cave-club programme.', link: 'Wall and frame systems' },

@@ -12,7 +12,8 @@
   <link rel="stylesheet" href="studio/investment.css?v=investment-1">
   <link rel="stylesheet" href="studio/studio-design.css?v=design-3">
   <link rel="stylesheet" href="studio/future.css?v=future-1">
-  <script type="module" src="studio/studio.js?v=future-2"></script>
+  <link rel="stylesheet" href="studio/pitch-motion.css?v=motion-1">
+  <script type="module" src="studio/studio.js?v=motion-1"></script>
 </head>
 <body>
   <a class="skip" href="#briefing">Skip to the investment memo</a>
@@ -81,9 +82,27 @@
       <div class="market-model glass"><div><h3>What Fjäll could serve in a year</h3><p class="fine">A capacity illustration at Rp300M per shell before VAT. Select a volume to see the implied sales value.</p></div><div><label for="volume">Completed shells in one year</label><select id="volume"><option value="36">36 shells</option><option value="60" selected>60 shells</option><option value="84">84 shells</option></select><output id="volume-result" for="volume" aria-live="polite">Rp18.00B illustrative annual sales</output></div></div>
     </section>
     <section id="vision" class="section tinted vision-editorial">
-      <div class="section-head"><p class="eyebrow">03 / The promised land</p><h2>A developer can order the next site with a scope it already knows.</h2><p>Picture a resort operator moving from one site to several. It starts with a priced shell, a component schedule and a known sequence for delivery. Its architect tailors the design to each site, while Fjäll reuses the fabrication and installation work that carries over.</p></div>
-      <figure class="feature-figure glass"><img src="studio/media/housing.webp" alt="Illustrative Fjäll housing development concept" width="900" height="450" loading="lazy"><figcaption>Illustrative Fjäll housing study. Site plans and specifications are agreed per project.</figcaption></figure>
-      <p class="case-bridge vision-close"><strong>What has to go right.</strong> Repeat orders have to hold their margins, milestone payments have to clear on time, and added manufacturing capacity has to follow signed demand. Meeting those conditions is what makes the same approach viable for larger batches and exports.</p>
+      <div class="section-head"><p class="eyebrow">03 / The promised land</p><h2>From the first site to the next.</h2><p>Follow a Fjäll shell from the first design through fabrication and delivery, then see what carries over when the developer places a repeat order.</p></div>
+      <div class="vision-film">
+        <div id="vision-stage" class="vision-stage" aria-labelledby="vision-shot-title">
+          <img src="studio/media/future-forest.webp" alt="" width="1170" height="780" loading="lazy">
+          <div class="vision-shot-copy">
+            <p id="vision-shot-caption" class="eyebrow">Forest Sanctuary · Design study</p>
+            <h3 id="vision-shot-title">Price the first shell.</h3>
+            <p id="vision-shot-detail">Agree the drawings, building scope and component list before committing to production.</p>
+          </div>
+        </div>
+        <div class="vision-controls">
+          <button id="vision-play" class="primary" type="button" aria-pressed="false">Play sequence</button>
+          <div class="vision-beats" role="group" aria-label="Choose a step in the building sequence">
+            <button type="button" aria-pressed="true">Specify</button>
+            <button type="button" aria-pressed="false">Prepare</button>
+            <button type="button" aria-pressed="false">Deliver</button>
+            <button type="button" aria-pressed="false">Repeat</button>
+          </div>
+        </div>
+      </div>
+      <p class="case-bridge vision-close"><strong>What has to go right.</strong> Repeat orders need to hold their margins, milestone payments need to clear on time, and added manufacturing capacity needs to follow signed demand.</p>
     </section>
     <section id="product" class="section">
       <div class="section-head"><p class="eyebrow">04 / The Fjäll shell</p><h2>One customer order, a defined scope.</h2><p>A shell is the structure and exterior enclosure, with walls and roof specified for the project. Fjäll confirms drawings and scope, prepares the components in Bali, then delivers and assembles the contracted system on site.</p></div>
@@ -320,6 +339,27 @@
         </div>
   </dialog>
   <dialog id="project-dialog"><div id="project-detail"></div><form method="dialog"><button class="outline" type="submit" autofocus>Close project</button></form></dialog>
-  <dialog id="film-dialog" aria-label="Fjäll opening film"><video id="film" muted playsinline preload="none" poster="studio/media/hero.webp"></video><div class="film-controls"><span>Fjäll architectural concept</span><button class="outline" id="film-pause" type="button">Pause</button><form method="dialog"><button class="primary" type="submit" autofocus>Skip film</button></form></div></dialog>
+  <dialog id="film-dialog" aria-label="Fjäll opening film">
+    <div class="opening-stage" id="opening-stage">
+      <div class="opening-shot">
+        <img src="studio/media/gx100-detail.webp" alt="" loading="lazy" decoding="async">
+        <div class="opening-copy"><p>01 / Materials</p><strong>Engineered<br>building components.</strong></div>
+      </div>
+      <div class="opening-shot" hidden>
+        <img src="studio/media/nuanu.webp" alt="" loading="lazy" decoding="async">
+        <div class="opening-copy"><p>02 / Building systems</p><strong>Prepared in Bali.<br>Assembled on site.</strong></div>
+      </div>
+      <div class="opening-shot" hidden>
+        <img src="studio/media/hero.webp" alt="" loading="lazy" decoding="async">
+        <span class="opening-caption">Architectural concept</span>
+        <div class="opening-copy"><img class="opening-logo" src="studio/media/logo.png" alt="Fjäll Group" width="206" height="53"><strong>Built to repeat.</strong></div>
+      </div>
+    </div>
+    <div class="film-controls">
+      <div id="opening-progress" aria-hidden="true"></div>
+      <button class="outline" id="film-pause" type="button">Pause</button>
+      <form method="dialog"><button class="primary" type="submit" autofocus>Skip film</button></form>
+    </div>
+  </dialog>
 </body>
 </html>
