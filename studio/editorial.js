@@ -16,7 +16,7 @@ const leaders = [
     backdrop: 'garuda', bio: 'Josephine Petra Lovensa came to Fjäll as a proptech founder. She leads commercial growth in Indonesia and built GreenShift, Fjäll’s digital and design arm, to help clients review designs and material requirements before committing to a build.',
     credits: [
       { name: 'GreenShift', detail: 'Built Fjäll’s digital and design arm' },
-      { name: 'Forbes India / D Globalist', detail: 'Proptech venture selected for DGEMS Select 200 · 2024', logo: 'credit-forbes.webp', link: 'https://images.news18.com/ms/prod/forbesindia/Secha_Home_517672aee6.pdf' },
+      { name: 'Forbes India / D Globalist', detail: 'Select 200 list · 2024', logo: 'credit-forbes.webp', link: 'https://images.news18.com/ms/prod/forbesindia/Secha_Home_517672aee6.pdf' },
       { name: 'APAC Insider', detail: 'PropTech CEO of the Year · South East Asia, 2026', link: 'https://apacinsider.digital/winners/secha/' },
     ],
   },

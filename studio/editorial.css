@@ -35,7 +35,9 @@ a.leader-credit:hover strong{text-decoration:underline;text-underline-offset:3px
 .leader-credit strong,.leader-credit span{display:block}
 .leader-credit strong{font-size:.89rem}
 .leader-credit span span{font-size:.8rem;color:var(--studio-muted);margin-top:.12rem}
-.credential-logo{display:block;object-fit:contain;width:66px;height:34px;padding:.21rem;background:#f1f5ea;border-radius:5px;flex:0 0 auto}
+.credential-logo{display:block;object-fit:contain;width:66px;height:34px;flex:0 0 auto}
+/* The white Forbes wordmark comes from a black-backed source. */
+.credential-logo[src$="credit-forbes.webp"]{mix-blend-mode:screen}
 .film-deck{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1rem;padding:.85rem clamp(1rem,2.7vw,2rem);border-top:1px solid var(--studio-edge)}
 .film-deck output{font-variant-numeric:tabular-nums;font-size:.81rem;color:var(--studio-muted);justify-self:end}
 .film-play,#cash-play{background:#d1f3de;color:#113326!important;border:1px solid #bde3cd;padding:.62rem .85rem;border-radius:7px;font-weight:680!important;font-size:.91rem!important;min-height:44px}
