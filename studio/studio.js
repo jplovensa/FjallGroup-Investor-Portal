@@ -1,9 +1,9 @@
 import { cashSchedule, scenarios, reserve, shell } from './model.js';
-import { createArchitecture, cameraStops, forestPoster } from './architecture.js?v=cinema-2';
+import { createArchitecture, cameraStops, forestPoster } from './architecture.js?v=briefing-3';
 
 const $ = (selector, scope = document) => scope.querySelector(selector);
 const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
-const media = name => `studio/media/${name}.webp`;
+const media = name => `studio/media/${name}.webp?v=briefing-3`;
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const m = value => `${value < 0 ? '−' : ''}Rp${Math.abs(value).toLocaleString('en-GB')}M`;
 const b = value => `Rp${value.toFixed(2)}B`;
@@ -46,22 +46,22 @@ function focusSection(element) {
 const materials = [
   {
     id: 'gx100', label: 'GX-100 walls', type: 'Wall system', name: 'GX-100',
-    image: 'gx100-detail', alt: 'Illustrated wall panel cross-section with a white bead core and thin mineral faces',
-    caption: 'Material illustration · GX-100 cross-section',
+    image: 'gx100-detail', alt: 'Full-frame GX-100 wall sample showing the white bead core and thin mineral faces',
+    caption: 'Illustrative GX-100 sample',
     copy: 'A composite wall panel built around an expanded polystyrene core. The core is faced on both sides, and the finish is selected for the project.',
     facts: [['Face', 'Specified finish and Kalci board'], ['Reinforcement and bond', 'Fibreglass mesh and PU adhesive'], ['Core', 'Expanded polystyrene (EPS)']],
   },
   {
     id: 'bemmels', label: 'BEMMELS profiles', type: 'Structural profiles', name: 'BEMMELS',
-    image: 'bemmels', alt: 'Basalt composite profiles, workshop preparation and an illustrative structural application',
-    caption: 'Material and application study · BEMMELS',
+    image: 'bemmels', alt: 'Full-frame open braided basalt profile on a limestone surface',
+    caption: 'Illustrative BEMMELS profile sample',
     copy: 'Braided basalt composite profiles for selected structural interfaces. The engineer determines the loads, connections and role of each profile.',
     facts: [['Material', 'Braided basalt composite'], ['Used at', 'Selected structural interfaces'], ['Example', 'Nuanu Creative City']],
   },
   {
     id: 'ror', label: 'RoR roofing', type: 'Roofing system', name: 'RoR',
-    image: 'ror', alt: 'Roofing material swatches, a membrane application study and overlapping shingles',
-    caption: 'Material and application study · RoR roofing',
+    image: 'ror', alt: 'Full-frame roofing sample with overlapping charcoal shingles',
+    caption: 'Illustrative RoR shingle sample',
     copy: 'A roof system that can use a reinforced rubber membrane or overlapping shingles, depending on the project. The assembly is specified with its drainage and edges.',
     facts: [['Surface', 'Membrane or overlapping shingles'], ['Coordinated with', 'Substrate, edges and drainage'], ['Final build-up', 'Agreed project specification']],
   },
@@ -84,7 +84,7 @@ showMaterial('gx100');
 const layers = [
   { id: 'roof', label: 'Roof', title: 'RoR roofing', img: 'ror', copy: 'Roof systems are coordinated with the deck, edges and drainage. Fixings and the final build-up are set for the project.' },
   { id: 'frame', label: 'Frame', title: 'BEMMELS profiles', img: 'bemmels', copy: 'Braided basalt composite profiles can be used at selected interfaces. The illustrative frame shows the location of a supporting system.' },
-  { id: 'walls', label: 'Walls', title: 'GX-100 wall system', img: 'gx100', copy: 'An EPS-core panel with specified facings and finishes. The team coordinates glazing, cladding and junctions before manufacture.' },
+  { id: 'walls', label: 'Walls', title: 'GX-100 wall system', img: 'gx100-detail', copy: 'An EPS-core panel with specified facings and finishes. The team coordinates glazing, cladding and junctions before manufacture.' },
   { id: 'base', label: 'Shell scope', title: 'A coordinated building shell', img: 'housing', copy: 'The contracted scope sets out the structure, envelope and agreed installation. Foundations and fit-out are scoped per project.' },
 ];
 const arch = createArchitecture($('#architecture'), $('#viewer'));
@@ -100,7 +100,7 @@ let sceneReady = false;
 let sceneLoading = false;
 let layerId = 'walls';
 let exploded = true;
-const stills = { forest: forestPoster, assembly: media('gx100') };
+const stills = { forest: forestPoster, assembly: media('gx100-detail') };
 const labels = { forest: 'Forest Sanctuary · Design study', assembly: 'Modular shell · Illustrative assembly' };
 
 const layerSet = choices($('#layers'), layers, setLayer);
@@ -218,64 +218,44 @@ viewerPoster.addEventListener('error', () => {
   if (!viewerPoster.src.endsWith('/studio/media/housing.webp')) viewerPoster.src = media('housing');
 });
 
-const filmUrl = 'https://www.fjallgroup.com/assets/hero.mp4';
 const film = $('#film');
 const filmDialog = $('#film-dialog');
-const openingFilm = $('#opening-film');
-const motionButton = $('#opening-motion');
-let openingVisible = false;
-let openingPaused = false;
-function setMotionButton(paused) {
-  pressed(motionButton, paused);
-  motionButton.textContent = paused ? 'Play background film' : 'Pause background film';
+const replayFilm = $('#watch-film');
+const pauseFilm = $('#film-pause');
+let filmDeadline;
+let filmStarted;
+function clearFilmDeadline() {
+  if (filmDeadline) clearTimeout(filmDeadline);
+  filmDeadline = undefined;
 }
-function updateOpeningFilm() {
-  if (motion.matches || navigator.connection?.saveData) {
-    openingFilm.pause();
-    openingFilm.hidden = true;
-    motionButton.hidden = true;
-    return;
-  }
-  if (!openingVisible || document.hidden || openingPaused || filmDialog.open) {
-    openingFilm.pause();
-    return;
-  }
-  if (!openingFilm.getAttribute('src')) openingFilm.src = filmUrl;
-  openingFilm.play().then(() => {
-    if (!openingVisible || document.hidden || openingPaused || filmDialog.open || motion.matches) {
-      openingFilm.pause();
-      return;
-    }
-    openingFilm.hidden = false;
-    motionButton.hidden = false;
-  }).catch(() => {});
-}
-new IntersectionObserver(([entry]) => {
-  openingVisible = entry.isIntersecting;
-  updateOpeningFilm();
-}, {threshold:.3}).observe($('.opening'));
-motion.addEventListener('change', updateOpeningFilm);
-document.addEventListener('visibilitychange', updateOpeningFilm);
-motionButton.addEventListener('click', () => {
-  openingPaused = !openingPaused;
-  setMotionButton(openingPaused);
-  updateOpeningFilm();
-});
-openingFilm.addEventListener('error', () => {
-  openingFilm.hidden = true;
-  motionButton.hidden = true;
-});
-$('#watch-film').addEventListener('click', () => {
-  if (!film.getAttribute('src')) film.src = filmUrl;
+async function openFilm(userInitiated) {
+  if (filmDialog.open) return;
+  filmStarted = false;
   filmDialog.showModal();
-  updateOpeningFilm();
-  film.play().catch(() => {});
+  pauseFilm.textContent = 'Pause';
+  if (!film.getAttribute('src')) film.src = 'https://www.fjallgroup.com/assets/hero.mp4';
+  filmDeadline = setTimeout(() => { if (!filmStarted && filmDialog.open) filmDialog.close(); }, userInitiated ? 8500 : 3800);
+  try { await film.play(); } catch { if (filmDialog.open) filmDialog.close(); }
+}
+film.addEventListener('playing', () => { filmStarted = true; clearFilmDeadline(); });
+for (const event of ['ended','error']) film.addEventListener(event, () => { if (filmDialog.open) filmDialog.close(); });
+pauseFilm.addEventListener('click', () => {
+  if (film.paused) {
+    film.play().catch(() => filmDialog.close());
+    pauseFilm.textContent = 'Pause';
+  } else {
+    film.pause();
+    clearFilmDeadline();
+    pauseFilm.textContent = 'Resume';
+  }
 });
+replayFilm.addEventListener('click', () => openFilm(true));
 filmDialog.addEventListener('close', () => {
+  clearFilmDeadline();
   film.pause();
-  updateOpeningFilm();
-  $('#watch-film').focus();
+  film.currentTime = 0;
 });
+if (!location.hash && !motion.matches && !navigator.connection?.saveData) void openFilm(false);
 
 const projects = [
   { title: 'Nuanu Creative City', place: 'Bali', img: 'nuanu', status: 'Project portfolio', scope: 'GX-100 panels and BEMMELS reinforcement formed part of the system behind the dome and cave-club programme.', link: 'Wall and frame systems' },
@@ -424,10 +404,81 @@ for (const result of scenarios) {
 }
 selectScenario('base');
 
+const marketVolume = $('#volume');
+marketVolume.addEventListener('change', () => {
+  const revenue = Number(marketVolume.value) * shell.price / 1000;
+  $('#volume-result').textContent = `${b(revenue)} revenue at handover`;
+});
+
+const teamSlides = [
+  {image:'team-christian', title:'Christian Daley · Group CEO'},
+  {image:'team-josephine', title:'Josephine Petra Lovensa · Chief Business Officer'},
+  {image:'team-anthony', title:'Anthony Garbelotto · Chief Strategy Officer'},
+  {image:'team-made', title:'I Made Suarsana · Chief Operating Officer'},
+];
+const trackSlides = [
+  {image:'nuanu',title:'Nuanu Creative City · Bali · Complex building systems'},
+  {image:'ulaman',title:'Ulaman Eco Resort · Bali · Bamboo architecture interfaces'},
+  {image:'garuda',title:'Garuda Spark Innovation Hub · Malang · Interior retrofit'},
+];
+
+function motionSequence(name, slides, label) {
+  const button = $(`[data-motion="${name}"]`);
+  const image = $(`#${name}-image`);
+  const caption = $(`#${name}-caption`);
+  const container = $(`#${name}-show`);
+  const stills = name === 'team' ? $('#team-portrait-grid') : null;
+  const stage = name === 'team' ? $('#team-motion-stage') : null;
+  let timer;
+  let animation;
+  let index = 0;
+  function render(i, animate) {
+    const slide = slides[i];
+    image.alt = slide.title;
+    image.src = media(slide.image);
+    caption.textContent = slide.title;
+    animation?.cancel();
+    if (animate && !motion.matches) {
+      // Animate the framing of the existing photograph while keeping its identity intact.
+      animation = image.animate(
+        [{opacity:.76,transform:'scale(1)'},{opacity:1,transform:'scale(1.035)'}],
+        {duration:3400,easing:'ease-out',fill:'none'}
+      );
+    }
+  }
+  function stop() {
+    if (!timer) return;
+    clearInterval(timer);
+    timer = undefined;
+    animation?.cancel();
+    pressed(button,false);
+    button.textContent = `Play ${label} sequence`;
+    if (stills) { stills.hidden = false; stage.hidden = true; }
+  }
+  button.addEventListener('click', () => {
+    if (timer) { stop(); return; }
+    index = 0;
+    if (stills) { stills.hidden = true; stage.hidden = false; }
+    render(index,true);
+    pressed(button,true);
+    button.textContent = `Stop ${label} sequence`;
+    timer = setInterval(() => {
+      index += 1;
+      if (index >= slides.length) { stop(); return; }
+      render(index,true);
+    }, 3600);
+  });
+  new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) stop(); }).observe(container);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+}
+motionSequence('team',teamSlides,'team');
+motionSequence('track',trackSlides,'project');
+
 const chapters = [
-  ['briefing', 'What Fjäll does'], ['portfolio', 'Project evidence'], ['materials', 'Materials'], ['systems', 'Design and building systems'],
-  ['economics', 'Unit economics'], ['pipeline', 'Opportunity pipeline'], ['scenarios', 'Scenarios'],
-  ['execution', 'Operating plan'], ['data-room', 'Data room'],
+  ['briefing', 'The conviction'], ['vision', 'The promised land'], ['pipeline', 'Market and starting point'],
+  ['product', 'The Fjäll shell'], ['systems', 'The design studio'], ['materials', 'Package menu and materials'],
+  ['economics', 'Unit economics'], ['scenarios', 'Path to growth'], ['execution', 'Team and credentials'],
+  ['portfolio', 'Origins and track record'], ['data-room', 'The capital'],
 ];
 const guide = $('#guide');
 let guideIndex = 0;
