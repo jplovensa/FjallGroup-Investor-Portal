@@ -1,5 +1,5 @@
 import { cashSchedule, scenarios, reserve, shell } from './model.js';
-import { createArchitecture, cameraStops, forestPoster } from './architecture.js?v=cinema-1';
+import { createArchitecture, cameraStops, forestPoster } from './architecture.js?v=cinema-2';
 
 const $ = (selector, scope = document) => scope.querySelector(selector);
 const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
@@ -42,6 +42,44 @@ function focusSection(element) {
   element.focus({ preventScroll: true });
   element.scrollIntoView({ behavior: motion.matches ? 'instant' : 'smooth', block: 'start' });
 }
+
+const materials = [
+  {
+    id: 'gx100', label: 'GX-100 walls', type: 'Wall system', name: 'GX-100',
+    image: 'gx100-detail', alt: 'Illustrated wall panel cross-section with a white bead core and thin mineral faces',
+    caption: 'Material illustration · GX-100 cross-section',
+    copy: 'A composite wall panel built around an expanded polystyrene core. The core is faced on both sides, and the finish is selected for the project.',
+    facts: [['Face', 'Specified finish and Kalci board'], ['Reinforcement and bond', 'Fibreglass mesh and PU adhesive'], ['Core', 'Expanded polystyrene (EPS)']],
+  },
+  {
+    id: 'bemmels', label: 'BEMMELS profiles', type: 'Structural profiles', name: 'BEMMELS',
+    image: 'bemmels', alt: 'Basalt composite profiles, workshop preparation and an illustrative structural application',
+    caption: 'Material and application study · BEMMELS',
+    copy: 'Braided basalt composite profiles for selected structural interfaces. The engineer determines the loads, connections and role of each profile.',
+    facts: [['Material', 'Braided basalt composite'], ['Used at', 'Selected structural interfaces'], ['Example', 'Nuanu Creative City']],
+  },
+  {
+    id: 'ror', label: 'RoR roofing', type: 'Roofing system', name: 'RoR',
+    image: 'ror', alt: 'Roofing material swatches, a membrane application study and overlapping shingles',
+    caption: 'Material and application study · RoR roofing',
+    copy: 'A roof system that can use a reinforced rubber membrane or overlapping shingles, depending on the project. The assembly is specified with its drainage and edges.',
+    facts: [['Surface', 'Membrane or overlapping shingles'], ['Coordinated with', 'Substrate, edges and drainage'], ['Final build-up', 'Agreed project specification']],
+  },
+];
+const atlasSelect = choices($('#atlas-tabs'), materials, showMaterial);
+function showMaterial(id) {
+  const item = materials.find(material => material.id === id);
+  atlasSelect(id);
+  const image = $('#atlas-photo');
+  image.alt = item.alt;
+  image.src = media(item.image);
+  $('#atlas-caption').textContent = item.caption;
+  $('#atlas-type').textContent = item.type;
+  $('#atlas-title').textContent = item.name;
+  $('#atlas-copy').textContent = item.copy;
+  ledger($('#atlas-facts'), item.facts);
+}
+showMaterial('gx100');
 
 const layers = [
   { id: 'roof', label: 'Roof', title: 'RoR roofing', img: 'ror', copy: 'Roof systems are coordinated with the deck, edges and drainage. Fixings and the final build-up are set for the project.' },
@@ -387,7 +425,7 @@ for (const result of scenarios) {
 selectScenario('base');
 
 const chapters = [
-  ['briefing', 'Investment case'], ['portfolio', 'Project evidence'], ['systems', 'Design and building systems'],
+  ['briefing', 'What Fjäll does'], ['portfolio', 'Project evidence'], ['materials', 'Materials'], ['systems', 'Design and building systems'],
   ['economics', 'Unit economics'], ['pipeline', 'Opportunity pipeline'], ['scenarios', 'Scenarios'],
   ['execution', 'Operating plan'], ['data-room', 'Data room'],
 ];

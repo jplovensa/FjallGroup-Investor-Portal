@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0f211c">
-  <meta name="description" content="The Fjäll investment memo. Explore the design systems, projects and economics behind a repeatable building business.">
+  <meta name="description" content="Meet Fjäll, an Indonesian building-systems and construction company. Explore what we make, where we have built and how one order earns money.">
   <title>Fjäll Investor Studio | Investment Memo</title>
   <link rel="preload" href="studio/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="studio/studio.css?v=cinema-1">
-  <script type="module" src="studio/studio.js?v=cinema-1"></script>
+  <link rel="stylesheet" href="studio/studio.css?v=cinema-2">
+  <script type="module" src="studio/studio.js?v=cinema-2"></script>
 </head>
 <body>
   <a class="skip" href="#briefing">Skip to the investment memo</a>
@@ -28,8 +28,8 @@
       </div>
       <div class="opening-inner wrap">
         <p class="eyebrow">Fjäll Group · Investor briefing</p>
-        <h1 id="hero-title">Designed for the site.<br><em>Engineered to repeat.</em></h1>
-        <p>Fjäll delivers engineered building systems from Indonesia. Its opportunity is to turn the materials and methods behind complex projects into packages developers can buy again.</p>
+        <h1 id="hero-title">Modular building systems,<br><em>made in Indonesia.</em></h1>
+        <p>Fjäll supplies building components and installs building shells. We prepare the parts in Bali, then work with developers, architects and contractors to put them together on site.</p>
         <div class="actions"><a class="primary" href="#briefing">Explore the investment case</a><button class="outline" type="button" id="watch-film">Watch Fjäll film</button></div>
         <div class="opening-caption"><span>Fjäll architectural concept</span><button type="button" id="opening-motion" aria-pressed="false" hidden>Pause background film</button></div>
       </div>
@@ -37,18 +37,28 @@
     <div class="reading-index">
       <div class="wrap">
         <p class="eyebrow" id="index-title">In this briefing</p>
-        <nav aria-labelledby="index-title"><a href="#briefing">Investment case</a><a href="#portfolio">Project evidence</a><a href="#systems">3D design studio</a><a href="#economics">One shell, one cash cycle</a><a href="#pipeline">Opportunities</a><a href="#scenarios">Downside</a><a href="#execution">Operating plan</a><a href="#data-room">Diligence</a></nav>
+        <nav aria-labelledby="index-title"><a href="#briefing">What Fjäll does</a><a href="#portfolio">Project evidence</a><a href="#materials">Materials</a><a href="#systems">3D design studio</a><a href="#economics">One shell, one cash cycle</a><a href="#pipeline">Opportunities</a><a href="#scenarios">Downside</a><a href="#execution">Operating plan</a><a href="#data-room">Diligence</a></nav>
       </div>
     </div>
     <section id="briefing" class="section">
-      <div class="section-head"><p class="eyebrow">Investment case</p><h2>The next order should build on the last.</h2><p>Complex projects demonstrate what Fjäll’s systems can do. Repeat orders are the growth case. Standard scopes let the team reuse drawings, bills of materials and fabrication methods while engineering each build for its site.</p></div>
-      <div class="offer-grid"><article><h3>Materials</h3><p>Specified panels and profiles for a client-led project.</p></article><article><h3>Installed shell</h3><p>Structure, envelope and agreed installation as a coordinated package.</p></article><article><h3>Selected turnkey</h3><p>A wider contracted scope where delivery capacity supports it.</p></article></div>
+      <div class="section-head"><p class="eyebrow">What Fjäll does</p><h2>From a wall panel to a building shell.</h2><p>Fjäll makes components for homes, resorts and retrofits. A developer can buy the parts, ask Fjäll to install the building shell, or contract a wider package. A shell is the structure and exterior enclosure, with walls and roof specified for the project.</p></div>
+      <div class="offer-grid"><article><h3>Materials supply</h3><p>Architects and contractors specify wall panels, structural profiles and roofing for projects they lead.</p></article><article><h3>Installed shell</h3><p>Developers can buy the components and have Fjäll coordinate the agreed structure and exterior installation.</p></article><article><h3>Selected turnkey</h3><p>On selected projects, clients can contract a broader scope that includes agreed finishes or services.</p></article></div>
+      <p class="case-bridge"><strong>Why it can scale.</strong> Once a package has been priced and built, Fjäll can reuse drawings, material lists and fabrication methods on similar orders. Each site still gets its own engineering and scope.</p>
       <dl class="metrics"><div><dt>Modelled price / shell</dt><dd>Rp300M</dd></div><div><dt>Modelled gross margin</dt><dd>30%</dd></div><div><dt>Indonesian opportunity pipeline</dt><dd>Rp31B</dd></div></dl>
       <p class="fine">The reference shell is 50 m². The opportunity pipeline is a management estimate as at 27 November 2026.</p>
     </section>
     <section id="portfolio" class="section">
       <div class="section-head"><p class="eyebrow">Project evidence</p><h2>Proof in the buildings.</h2><p>See where Fjäll contributed materials or installed scope, from Nuanu’s complex forms to the Garuda Spark interior retrofit.</p></div>
       <div id="projects" class="project-grid"></div>
+    </section>
+    <section id="materials" class="section atlas">
+      <div class="section-head"><p class="eyebrow">Materials</p><h2>What’s inside a Fjäll build.</h2><p>Explore the wall, frame and roof systems. The materials are specified as part of the building, so openings, connections and water drainage can be resolved together.</p></div>
+      <div class="atlas-tabs segmented" id="atlas-tabs" aria-label="Choose a material"></div>
+      <div class="atlas-layout" id="atlas-panel" aria-live="polite">
+        <figure class="atlas-art"><img id="atlas-photo" src="studio/media/gx100-detail.webp" width="1400" height="860" loading="lazy" alt="Illustrated close-up of the GX-100 wall panel cross-section"><figcaption id="atlas-caption">Material illustration · GX-100 cross-section</figcaption></figure>
+        <article class="atlas-detail"><p class="eyebrow" id="atlas-type">Wall system</p><h3 id="atlas-title">GX-100</h3><p id="atlas-copy"></p><dl id="atlas-facts" class="atlas-facts"></dl></article>
+      </div>
+      <a class="outline atlas-link" href="#systems">Explore the 3D assembly</a>
     </section>
     <section id="systems" class="section dark">
       <div class="section-head"><p class="eyebrow">Design studio</p><h2>See the finished idea. Open up the system.</h2><p>Take a camera tour through Forest Sanctuary or switch to the modular shell to see how the roof, frame and wall layers fit together.</p></div>
