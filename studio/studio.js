@@ -1,11 +1,11 @@
-import { cashSchedule, scenarios, reserve, shell } from './model.js';
+import { scenarios, reserve, shell } from './model.js';
+import { mountEditorial } from './editorial.js?v=editorial-1';
 import { createArchitecture, cameraStops, forestPoster } from './architecture.js?v=briefing-3';
 
 const $ = (selector, scope = document) => scope.querySelector(selector);
 const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
 const media = name => `studio/media/${name}.webp?v=briefing-3`;
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
-const m = value => `${value < 0 ? '−' : ''}Rp${Math.abs(value).toLocaleString('en-GB')}M`;
 const b = value => `Rp${value.toFixed(2)}B`;
 
 function pressed(node, active) {
@@ -281,97 +281,6 @@ projects.forEach(project => {
 });
 projectDialog.addEventListener('close', () => lastProject?.focus());
 
-let late = false;
-let selection = 'fabrication';
-const cashCanvas = $('#cash-chart');
-const cashCtx = cashCanvas.getContext('2d');
-
-function plotCash(steps) {
-  if (!cashCtx) return;
-  const mobile = matchMedia('(max-width: 540px)').matches;
-  const W = cashCanvas.width = mobile ? 540 : 830;
-  const H = cashCanvas.height = mobile ? 370 : 350;
-  const c = cashCtx;
-  const inset = mobile ? 52 : 61;
-  const dx = (W - 2 * inset) / (steps.length - 1);
-  const yy = value => 42 + (100 - value) * (H - 93) / 200;
-  c.clearRect(0, 0, W, H);
-  c.font = `600 ${mobile ? 20 : 19}px Inter, sans-serif`;
-  for (const level of [100, 50, 0, -50, -100]) {
-    c.beginPath();
-    c.strokeStyle = level === 0 ? '#6b8273' : '#c3d0c4';
-    c.lineWidth = level === 0 ? 1.9 : 1;
-    c.moveTo(inset - 9, yy(level));
-    c.lineTo(W - inset + 9, yy(level));
-    c.stroke();
-    if (level === 0) {
-      c.fillStyle = '#425b4d'; c.textAlign = 'right'; c.fillText('0', inset - 16, yy(level) + 6);
-    }
-  }
-  c.beginPath();
-  steps.forEach((step, i) => {
-    const x = inset + dx * i;
-    if (!i) {
-      c.moveTo(x, yy(step.balance));
-    } else {
-      c.lineTo(x, yy(steps[i - 1].balance));
-      c.lineTo(x, yy(step.balance));
-    }
-  });
-  c.strokeStyle = '#216750';
-  c.lineWidth = 4.5;
-  c.stroke();
-  steps.forEach((step, i) => {
-    const x = inset + dx * i;
-    const y = yy(step.balance);
-    const active = step.id === selection;
-    c.beginPath(); c.arc(x, y, active ? 10 : 6, 0, 2 * Math.PI);
-    c.fillStyle = step.balance < 0 ? '#a94e32' : '#216750';
-    c.fill();
-    if (active) {
-      c.lineWidth = 2; c.strokeStyle = '#f6f8ef'; c.stroke();
-    }
-    c.textAlign = 'center';
-    if (active || !mobile) c.fillText(m(step.balance), x, y - 15);
-    c.fillStyle = '#43574d';
-    c.font = `600 ${mobile ? 16 : 17}px Inter, sans-serif`;
-    c.fillText(step.label, x, H - 15);
-    c.font = `600 ${mobile ? 20 : 19}px Inter, sans-serif`;
-  });
-}
-
-function updateCash(steps, id) {
-  selection = id;
-  $$('button', $('#milestones')).forEach(button => pressed(button, button.dataset.id === id));
-  const step = steps.find(item => item.id === id);
-  const gap = Math.min(0, ...steps.map(item => item.balance));
-  $('#milestone-name').textContent = step.name;
-  ledger($('#milestone-detail'), [
-    ['Customer cash in', m(step.received)], ['Supplier cash out', m(step.paid)],
-    ['Running balance', m(step.balance)], ['Peak cash tied up', m(-gap)], ['Gross profit at handover', m(shell.price - shell.cost)],
-  ]);
-  $('#cash-note').textContent = late
-    ? 'The second receipt arrives after handover. Cash stays negative for longer, while gross profit stays the same.'
-    : 'In the base case, cash turns positive after the production payment in month +2.';
-  plotCash(steps);
-}
-
-function resetCash() {
-  const steps = cashSchedule(late);
-  if (!steps.some(step => step.id === selection)) selection = 'handover';
-  $('#milestones').replaceChildren();
-  choices($('#milestones'), steps, id => updateCash(steps, id));
-  updateCash(steps, selection);
-}
-$('#late').addEventListener('click', () => {
-  late = !late;
-  pressed($('#late'), late);
-  selection = late ? 'handover' : 'production';
-  resetCash();
-});
-matchMedia('(max-width: 540px)').addEventListener('change', () => plotCash(cashSchedule(late)));
-resetCash();
-
 const markets = [
   { id: 'indonesia', label: 'Indonesia', value: 'Rp31B', heading: 'Indonesian project opportunities', copy: 'Wavegarden is ongoing. The remaining opportunities require project awards, confirmed scope and payment dates.', items: [['Wavegarden · Bali', 'Rp5B'], ['Karangasem · Bali', 'Rp10B'], ['Candidasa · Bali', 'Rp6B'], ['Sapo · Lombok', 'Rp10B']] },
   { id: 'australia', label: 'Australia', value: 'Rp10B+', heading: 'Australian export prospects', copy: 'Multiple potential projects. Progress depends on purchase orders, available fabrication slots and confirmed payment rights.', items: [['Multiple project prospects', 'Rp10B+']] },
@@ -410,12 +319,6 @@ marketVolume.addEventListener('change', () => {
   $('#volume-result').textContent = `${b(revenue)} revenue at handover`;
 });
 
-const teamSlides = [
-  {image:'team-christian', title:'Christian Daley · Group CEO'},
-  {image:'team-josephine', title:'Josephine Petra Lovensa · Chief Business Officer'},
-  {image:'team-anthony', title:'Anthony Garbelotto · Chief Strategy Officer'},
-  {image:'team-made', title:'I Made Suarsana · Chief Operating Officer'},
-];
 const trackSlides = [
   {image:'nuanu',title:'Nuanu Creative City · Bali · Complex building systems'},
   {image:'ulaman',title:'Ulaman Eco Resort · Bali · Bamboo architecture interfaces'},
@@ -427,8 +330,6 @@ function motionSequence(name, slides, label) {
   const image = $(`#${name}-image`);
   const caption = $(`#${name}-caption`);
   const container = $(`#${name}-show`);
-  const stills = name === 'team' ? $('#team-portrait-grid') : null;
-  const stage = name === 'team' ? $('#team-motion-stage') : null;
   let timer;
   let animation;
   let index = 0;
@@ -453,12 +354,10 @@ function motionSequence(name, slides, label) {
     animation?.cancel();
     pressed(button,false);
     button.textContent = `Play ${label} sequence`;
-    if (stills) { stills.hidden = false; stage.hidden = true; }
   }
   button.addEventListener('click', () => {
     if (timer) { stop(); return; }
     index = 0;
-    if (stills) { stills.hidden = true; stage.hidden = false; }
     render(index,true);
     pressed(button,true);
     button.textContent = `Stop ${label} sequence`;
@@ -471,7 +370,7 @@ function motionSequence(name, slides, label) {
   new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) stop(); }).observe(container);
   document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
 }
-motionSequence('team',teamSlides,'team');
+mountEditorial();
 motionSequence('track',trackSlides,'project');
 
 const chapters = [

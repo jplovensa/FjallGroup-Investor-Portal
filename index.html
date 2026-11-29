@@ -8,7 +8,8 @@
   <title>Fjäll Investor Studio | Investment Memo</title>
   <link rel="preload" href="studio/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="studio/studio.css?v=briefing-3">
-  <script type="module" src="studio/studio.js?v=briefing-3"></script>
+  <link rel="stylesheet" href="studio/editorial.css?v=editorial-1">
+  <script type="module" src="studio/studio.js?v=editorial-1"></script>
 </head>
 <body>
   <a class="skip" href="#briefing">Skip to the investment memo</a>
@@ -90,12 +91,43 @@
       <a class="outline atlas-link" href="#systems">Explore the 3D assembly</a>
     </section>
     <section id="economics" class="section tinted">
-      <div class="section-head"><p class="eyebrow">07 / Unit economics · Modelled</p><h2>Follow the cash on one shell.</h2><p>A 50 m² reference package sells for Rp300 million before VAT. Step through the receipts and supplier payments to see when cash is tied up.</p></div>
-      <div class="finance-grid">
-        <div class="finance-panel"><div class="panel-top"><h3>Cumulative project cash</h3><button id="late" class="toggle" type="button" aria-pressed="false">Customer pays late</button></div><div class="chart-wrap"><canvas id="cash-chart" width="830" height="350" role="img" aria-label="Cumulative cash by customer and supplier milestones"></canvas></div><div id="milestones" class="milestones" aria-label="Cash milestones"></div></div>
-        <div class="cash-detail"><p class="eyebrow">Selected milestone</p><h3 id="milestone-name"></h3><dl id="milestone-detail" class="ledger" aria-live="polite"></dl><p class="fine" id="cash-note"></p></div>
+      <div class="section-head"><p class="eyebrow">07 / Unit economics · Modelled</p><h2>Follow the cash on one shell.</h2><p>See how much cash a 50 m² order earns, when suppliers need paying and what changes if the customer pays late.</p></div>
+      <div class="cash-studio">
+        <div class="cash-head">
+          <div><p class="eyebrow">50 m² reference shell</p><h3>Project cash flow</h3></div>
+          <div class="cash-modes" role="group" aria-label="Payment timing">
+            <button id="cash-base" type="button" aria-pressed="true">On time</button>
+            <button id="cash-late" type="button" aria-pressed="false">Payment delayed</button>
+          </div>
+        </div>
+        <dl class="cash-metrics">
+          <div><dt>Sale price</dt><dd id="cash-price">Rp300M</dd></div>
+          <div><dt>Direct cost</dt><dd id="cash-cost">Rp210M</dd></div>
+          <div><dt>Gross profit</dt><dd id="cash-profit">Rp90M <small>30% margin</small></dd></div>
+          <div><dt>Peak cash needed</dt><dd id="cash-gap">Rp88.5M</dd></div>
+        </dl>
+        <div class="cash-workspace">
+          <div class="cash-plot">
+            <div class="cash-legend"><span><i class="key-in"></i>Customer receipts</span><span><i class="key-out"></i>Supplier payments</span><span><i class="key-line"></i>Running balance</span><label><input id="cash-compare" type="checkbox"> Compare timing</label><span id="cash-alternate" hidden><i class="key-alternate"></i><span></span></span></div>
+            <div class="cash-chart"><canvas id="cash-chart" width="770" height="310" aria-hidden="true"></canvas></div>
+            <div id="milestones" class="cash-milestones" role="group" aria-label="Cash milestones"></div>
+          </div>
+          <aside class="cash-readout" aria-labelledby="milestone-name">
+            <p class="eyebrow" id="cash-step"></p>
+            <h4 id="milestone-name"></h4>
+            <dl class="cash-transfers">
+              <div><dt>Opening balance</dt><dd id="cash-opening"></dd></div>
+              <div><dt>Customer cash in</dt><dd id="cash-receipt"></dd></div>
+              <div><dt>Supplier cash out</dt><dd id="cash-payment"></dd></div>
+              <div class="cash-close"><dt>Closing balance</dt><dd id="cash-closing"></dd></div>
+            </dl>
+            <p id="cash-event-copy"></p>
+          </aside>
+        </div>
+        <div class="cash-controls"><button id="cash-play" type="button" aria-pressed="false">▶ Play cash cycle</button><p id="cash-note"></p></div>
+        <details class="cash-details"><summary>View the cash schedule</summary><div class="cash-table-wrap"><table><caption id="cash-table-caption"></caption><thead><tr><th scope="col">Milestone</th><th scope="col">Receipts</th><th scope="col">Payments</th><th scope="col">Balance</th></tr></thead><tbody id="cash-table"></tbody></table></div></details>
       </div>
-      <p class="fine">Illustration excludes central overhead, financing, tax and VAT. The toggle moves the production receipt to month +4 and keeps other payments on schedule.</p>
+      <p class="fine">Modelled shell before VAT. Figures exclude central overhead, financing and tax. The delayed case moves the Rp120M production receipt from month 2 to month 4.</p>
     </section>
     <section id="scenarios" class="section dark">
       <div class="section-head"><p class="eyebrow">08 / Path to growth · Modelled</p><h2>Can growth fund the next order?</h2><p>Compare handovers, operating earnings and the lowest cash balance against the modelled Rp500M reserve.</p></div>
@@ -105,8 +137,24 @@
     </section>
     <section id="execution" class="section">
       <div class="section-head"><p class="eyebrow">09 / Team and credentials</p><h2>Who delivers the next batch.</h2><p>Fjäll’s leadership covers delivery, Indonesian commercial growth, international partnerships and production.</p></div>
-      <div id="team-show" class="media-chapter glass"><div class="media-chapter-head"><h3>Leadership</h3><button class="outline motion-toggle" type="button" data-motion="team" aria-pressed="false">Play team sequence</button></div><div id="team-portrait-grid" class="team-portrait-grid"><figure><img src="studio/media/team-christian.webp" alt="Christian Daley" width="580" height="725" loading="lazy"><figcaption>Christian Daley · CEO</figcaption></figure><figure><img src="studio/media/team-josephine.webp" alt="Josephine Petra Lovensa" width="580" height="725" loading="lazy"><figcaption>Josephine Petra Lovensa · CBO</figcaption></figure><figure><img src="studio/media/team-anthony.webp" alt="Anthony Garbelotto" width="580" height="725" loading="lazy"><figcaption>Anthony Garbelotto · CSO</figcaption></figure><figure><img src="studio/media/team-made.webp" alt="I Made Suarsana" width="580" height="725" loading="lazy"><figcaption>I Made Suarsana · COO</figcaption></figure></div><figure id="team-motion-stage" class="team-motion-stage" hidden><img id="team-image" alt="" width="580" height="725"><figcaption id="team-caption"></figcaption></figure></div>
-      <dl class="team"><div><dt>Christian Daley</dt><dd>Group CEO · Construction delivery across Asia Pacific</dd></div><div><dt>Josephine Petra Lovensa</dt><dd>CBO · Indonesian growth, SECHA HOME and GreenShift</dd></div><div><dt>Anthony Garbelotto</dt><dd>CSO · International strategic partnerships</dd></div><div><dt>I Made Suarsana</dt><dd>COO · Materials engineering, production and delivery</dd></div></dl>
+      <div id="team-show" class="leadership-studio">
+        <div class="leadership-stage" id="leadership-stage" data-shot="0">
+          <div class="leadership-backdrop" aria-hidden="true"></div>
+          <div class="leadership-image"><img id="leader-image" src="studio/media/team-christian.webp" width="580" height="725" loading="lazy" alt="Christian Daley"></div>
+          <article class="leadership-copy" id="leadership-copy" aria-labelledby="leader-name">
+            <p class="eyebrow" id="leader-role">Group Chief Executive Officer</p>
+            <h3 id="leader-name">Christian Daley</h3>
+            <p id="leader-bio">Christian led Fjäll’s acquisition and expansion in 2025. His construction delivery experience spans bespoke homes and hospitality projects across Asia Pacific.</p>
+            <ul id="leader-credits" class="leader-credits"></ul>
+          </article>
+        </div>
+        <div class="film-deck">
+          <button class="film-play" id="leader-play" type="button" aria-pressed="false">▶ Play team film</button>
+          <div id="leader-chapters" class="leader-chapters" role="group" aria-label="Choose a leadership profile"></div>
+          <output id="leader-time" aria-label="Film time" aria-live="off">0:00 / 0:36</output>
+        </div>
+        <noscript><p>Fjäll’s leadership includes Christian Daley, Group CEO, Josephine Petra Lovensa, CBO, Anthony Garbelotto, CSO, and I Made Suarsana, COO.</p></noscript>
+      </div>
     </section>
     <section id="portfolio" class="section">
       <div class="section-head"><p class="eyebrow">10 / Origins and track record</p><h2>Proof in the buildings.</h2><p>See where Fjäll contributed materials or installed scope, from Nuanu’s complex forms to the Garuda Spark interior retrofit.</p></div>
