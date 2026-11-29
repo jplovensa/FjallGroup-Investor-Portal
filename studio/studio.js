@@ -1,4 +1,5 @@
 import { cashSchedule, scenarios, reserve, shell } from './model.js';
+import { createArchitecture, cameraStops, forestPoster } from './architecture.js';
 
 const $ = (selector, scope = document) => scope.querySelector(selector);
 const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
@@ -42,116 +43,113 @@ function focusSection(element) {
   element.scrollIntoView({ behavior: motion.matches ? 'instant' : 'smooth', block: 'start' });
 }
 
-// Layer selection also works on a touch screen and from the keyboard.
 const layers = [
-  { id: 'roof', label: 'Roof', title: 'RoR roofing', img: 'ror', copy: 'The roof build-up is coordinated with the deck, edges and drainage. Roof material and fixing details are confirmed for each project.' },
-  { id: 'frame', label: 'Frame', title: 'BEMMELS profiles', img: 'bemmels', copy: 'Braided basalt composite profiles can be used at selected structural interfaces, subject to project engineering and approved connections.' },
-  { id: 'walls', label: 'Walls', title: 'GX-100 wall systems', img: 'gx100', copy: 'An EPS-core composite panel with specified facings and finishes. Openings, cladding, junctions and interfaces are coordinated before manufacture.' },
-  { id: 'base', label: 'Shell scope', title: 'A coordinated building shell', img: 'housing', copy: 'The agreement defines inclusions for the structure and envelope and, where specified, installation. Foundations, site works and finishes follow the contracted scope.' },
+  { id: 'roof', label: 'Roof', title: 'RoR roofing', img: 'ror', copy: 'Roof systems are coordinated with the deck, edges and drainage. Fixings and the final build-up are set for the project.' },
+  { id: 'frame', label: 'Frame', title: 'BEMMELS profiles', img: 'bemmels', copy: 'Braided basalt composite profiles can be used at selected interfaces. The illustrative frame shows the location of a supporting system.' },
+  { id: 'walls', label: 'Walls', title: 'GX-100 wall system', img: 'gx100', copy: 'An EPS-core panel with specified facings and finishes. The team coordinates glazing, cladding and junctions before manufacture.' },
+  { id: 'base', label: 'Shell scope', title: 'A coordinated building shell', img: 'housing', copy: 'The contracted scope sets out the structure, envelope and agreed installation. Foundations and fit-out are scoped per project.' },
 ];
-
-const assembly = $('#assembly');
-const ctx = assembly.getContext('2d');
+const arch = createArchitecture($('#architecture'), $('#viewer'));
+const viewerPoster = $('#viewer-poster');
+const loadScene = $('#load-scene');
+const status = $('#viewer-status');
+const resetCamera = $('#reset-camera');
+const sceneTabs = $$('[data-scene]', $('#scene-tabs'));
+let sceneName = 'forest';
+let sceneReady = false;
+let sceneLoading = false;
 let layerId = 'walls';
 let exploded = true;
-let expansion = 1;
-let animation;
+const stills = { forest: forestPoster, assembly: media('gx100') };
+const labels = { forest: 'Forest Sanctuary · Design study', assembly: 'Modular shell · Illustrative assembly' };
 
 const layerSet = choices($('#layers'), layers, setLayer);
-
 function setLayer(id) {
   layerId = id;
   layerSet(id);
-  const layer = layers.find(entry => entry.id === id);
+  const layer = layers.find(item => item.id === id);
   $('#layer-detail').innerHTML = `<img src="${media(layer.img)}" alt="" loading="lazy"><h3>${layer.title}</h3><p>${layer.copy}</p>`;
-  drawAssembly(expansion);
+  arch.shell({ layer: id, exploded });
 }
-
-function drawAssembly(amount) {
-  if (!ctx) return;
-  ctx.clearRect(0, 0, assembly.width, assembly.height);
-  const origin = { x: 345, y: 388 };
-  const project = ([x, y, z]) => [origin.x + 45 * x - 45 * y, origin.y + 17 * x + 17 * y - z];
-  const poly = (vertices, fill, stroke = '#6b8d7b', width = 1.5) => {
-    ctx.beginPath();
-    vertices.map(project).forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
-    if (vertices.length > 2) ctx.closePath();
-    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
-    ctx.strokeStyle = stroke;
-    ctx.lineWidth = width;
-    ctx.stroke();
-  };
-  const accent = '#b2ebcc';
-  const neutral = '#7b9c88';
-  const zBase = 9;
-  const zWall = 20 + amount * 38;
-  const zFrame = 20 + amount * 103;
-  const zRoof = 126 + amount * 125;
-  const high = 104;
-  poly([[-1, -.7, -8], [8, -.7, -8], [8, 4.5, -8], [-1, 4.5, -8]], '#11251f', '#46695a');
-  for (let x = -1; x <= 8; x++) poly([[x, -.7, -8], [x, 4.5, -8]], null, '#2b5245', 1);
-  for (let y = 0; y < 5; y++) poly([[-1, y, -8], [8, y, -8]], null, '#2b5245', 1);
-
-  const edge = id => layerId === id ? accent : neutral;
-  const highlight = id => layerId === id ? 2.7 : 1.25;
-  const xMax = 7;
-  const yMax = 3.7;
-  poly([[0, 0, zBase], [xMax, 0, zBase], [xMax, yMax, zBase], [0, yMax, zBase]], '#6b8173', edge('base'), highlight('base'));
-  poly([[0, yMax, zBase], [xMax, yMax, zBase], [xMax, yMax, 0], [0, yMax, 0]], '#3b5547', edge('base'));
-  poly([[xMax, 0, zBase], [xMax, yMax, zBase], [xMax, yMax, 0], [xMax, 0, 0]], '#547062', edge('base'));
-
-  for (const y of [0, yMax]) {
-    for (const x of [0, 2.3, 4.6, xMax]) {
-      poly([[x, y, zFrame], [x, y, zFrame + high]], null, edge('frame'), layerId === 'frame' ? 4 : 2);
-    }
-    poly([[0, y, zFrame + high], [xMax, y, zFrame + high]], null, edge('frame'), highlight('frame') + 1);
-  }
-  for (const x of [0, 2.3, 4.6, xMax]) {
-    poly([[x, 0, zFrame + high], [x, yMax, zFrame + high]], null, edge('frame'), highlight('frame'));
-  }
-
-  for (let i = 0; i < 6; i++) {
-    const x = i * xMax / 6;
-    const x2 = (i + 1) * xMax / 6;
-    if (i === 3 || i === 4) {
-      poly([[x, yMax, zWall], [x2, yMax, zWall], [x2, yMax, zWall + high * .8], [x, yMax, zWall + high * .8]], '#305f55', edge('walls'), highlight('walls'));
-      poly([[x, yMax, zWall + high * .8], [x2, yMax, zWall + high * .8], [x2, yMax, zWall + high], [x, yMax, zWall + high]], '#c7cfad', edge('walls'));
-    } else {
-      poly([[x, yMax, zWall], [x2, yMax, zWall], [x2, yMax, zWall + high], [x, yMax, zWall + high]], '#a9b79c', edge('walls'), highlight('walls'));
-    }
-  }
-  for (let i = 0; i < 3; i++) {
-    const y = i * yMax / 3;
-    const y2 = (i + 1) * yMax / 3;
-    poly([[xMax, y, zWall], [xMax, y2, zWall], [xMax, y2, zWall + high], [xMax, y, zWall + high]], i === 1 ? '#376a5e' : '#879f86', edge('walls'), highlight('walls'));
-  }
-  const ridge = yMax / 2;
-  const lift = 28;
-  poly([[-.2, -.2, zRoof], [7.2, -.2, zRoof], [7.2, ridge, zRoof + lift], [-.2, ridge, zRoof + lift]], '#679180', edge('roof'), highlight('roof'));
-  poly([[-.2, ridge, zRoof + lift], [7.2, ridge, zRoof + lift], [7.2, yMax + .2, zRoof], [-.2, yMax + .2, zRoof]], '#9cc7a8', edge('roof'), highlight('roof'));
-  for (let x = .25; x < xMax; x += .55) {
-    poly([[x, ridge, zRoof + lift], [x, yMax + .18, zRoof]], null, '#6b9e83', 1);
-  }
-}
-
-function expand() {
+setLayer('walls');
+$('#explode').addEventListener('click', () => {
   exploded = !exploded;
   pressed($('#explode'), exploded);
   $('#explode').textContent = exploded ? 'Exploded view' : 'Assembled view';
-  cancelAnimationFrame(animation);
-  const start = performance.now();
-  const from = expansion;
-  const target = exploded ? 1 : 0;
-  function frame(now) {
-    const t = motion.matches ? 1 : Math.min(1, (now - start) / 420);
-    expansion = from + (target - from) * (1 - (1 - t) ** 3);
-    drawAssembly(expansion);
-    if (t < 1) animation = requestAnimationFrame(frame);
+  arch.shell({ layer: layerId, exploded });
+});
+
+const selectStop = choices($('#camera-stops'), cameraStops, id => {
+  selectStop(id);
+  arch.camera(id);
+});
+selectStop('arrival');
+$$('button', $('#camera-stops')).forEach(button => { button.disabled = true; });
+
+async function showScene() {
+  if (sceneLoading) return;
+  sceneLoading = true;
+  loadScene.disabled = true;
+  sceneTabs.forEach(button => { button.disabled = true; });
+  status.textContent = 'Loading Babylon.js scene…';
+  try {
+    await arch.open(sceneName);
+    viewerPoster.hidden = true;
+    loadScene.hidden = true;
+    resetCamera.hidden = false;
+    sceneReady = true;
+    status.textContent = labels[sceneName];
+    $$('button', $('#camera-stops')).forEach(button => { button.disabled = false; });
+  } catch (error) {
+    arch.pause();
+    console.warn('Fjäll 3D viewer:', error.message);
+    status.textContent = 'Interactive 3D is unavailable. The design preview is still available.';
+    loadScene.textContent = 'Retry 3D';
+  } finally {
+    sceneLoading = false;
+    loadScene.disabled = false;
+    sceneTabs.forEach(button => { button.disabled = false; });
   }
-  animation = requestAnimationFrame(frame);
 }
-$('#explode').addEventListener('click', expand);
-setLayer('walls');
+
+function switchScene(name) {
+  if (sceneName === name || sceneLoading) return;
+  sceneName = name;
+  sceneTabs.forEach(button => pressed(button, button.dataset.scene === name));
+  $('#forest-info').hidden = name !== 'forest';
+  $('#assembly-info').hidden = name !== 'assembly';
+  arch.pause();
+  viewerPoster.src = stills[name];
+  viewerPoster.alt = name === 'forest' ? 'Forest Sanctuary design study' : 'Fjäll GX-100 wall system material study';
+  viewerPoster.hidden = false;
+  resetCamera.hidden = true;
+  loadScene.hidden = false;
+  loadScene.textContent = 'Load 3D model';
+  status.textContent = labels[name];
+  if (name === 'forest') selectStop('arrival');
+  if (sceneReady) void showScene();
+}
+sceneTabs.forEach(button => button.addEventListener('click', () => switchScene(button.dataset.scene)));
+loadScene.addEventListener('click', showScene);
+resetCamera.addEventListener('click', () => {
+  arch.reset();
+  if (sceneName === 'forest') selectStop('arrival');
+});
+viewerPoster.addEventListener('error', () => {
+  if (!viewerPoster.src.endsWith('/studio/media/housing.webp')) viewerPoster.src = media('housing');
+});
+
+const film = $('#film');
+const filmDialog = $('#film-dialog');
+$('#watch-film').addEventListener('click', () => {
+  if (!film.getAttribute('src')) film.src = 'https://www.fjallgroup.com/assets/hero.mp4';
+  filmDialog.showModal();
+  film.play().catch(() => {});
+});
+filmDialog.addEventListener('close', () => {
+  film.pause();
+  $('#watch-film').focus();
+});
 
 const projects = [
   { title: 'Nuanu Creative City', place: 'Bali', img: 'nuanu', status: 'Project portfolio', scope: 'GX-100 panels and BEMMELS reinforcement formed part of the system behind the dome and cave-club programme.', link: 'Wall and frame systems' },
@@ -192,7 +190,7 @@ function plotCash(steps) {
   const dx = (W - 2 * inset) / (steps.length - 1);
   const yy = value => 42 + (100 - value) * (H - 93) / 200;
   c.clearRect(0, 0, W, H);
-  c.font = `600 ${mobile ? 20 : 19}px system-ui`;
+  c.font = `600 ${mobile ? 20 : 19}px Inter, sans-serif`;
   for (const level of [100, 50, 0, -50, -100]) {
     c.beginPath();
     c.strokeStyle = level === 0 ? '#6b8273' : '#c3d0c4';
@@ -230,9 +228,9 @@ function plotCash(steps) {
     c.textAlign = 'center';
     if (active || !mobile) c.fillText(m(step.balance), x, y - 15);
     c.fillStyle = '#43574d';
-    c.font = `600 ${mobile ? 16 : 17}px system-ui`;
+    c.font = `600 ${mobile ? 16 : 17}px Inter, sans-serif`;
     c.fillText(step.label, x, H - 15);
-    c.font = `600 ${mobile ? 20 : 19}px system-ui`;
+    c.font = `600 ${mobile ? 20 : 19}px Inter, sans-serif`;
   });
 }
 
@@ -301,7 +299,7 @@ for (const result of scenarios) {
 selectScenario('base');
 
 const chapters = [
-  ['briefing', 'Investment case'], ['systems', 'Building systems'], ['portfolio', 'Project evidence'],
+  ['briefing', 'Investment case'], ['systems', 'Design and building systems'], ['portfolio', 'Project evidence'],
   ['economics', 'Unit economics'], ['pipeline', 'Opportunity pipeline'], ['scenarios', 'Scenarios'],
   ['execution', 'Operating plan'], ['data-room', 'Data room'],
 ];
@@ -336,6 +334,18 @@ document.addEventListener('keydown', event => {
     showChapter(guideIndex + (event.key === 'ArrowRight' ? 1 : -1));
   }
 });
+const navLinks = $$('#main-nav a');
+const navObserver = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    for (const link of navLinks) {
+      if (link.hash === `#${entry.target.id}`) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+}, { rootMargin: '-19% 0px -55% 0px' });
+for (const link of navLinks) navObserver.observe(document.querySelector(link.hash));
+
 const menu = $('.menu');
 const nav = $('#main-nav');
 menu.addEventListener('click', () => {

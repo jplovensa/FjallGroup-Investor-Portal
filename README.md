@@ -1,13 +1,14 @@
 # Fjäll Investor Studio
 
-This repository serves Fjäll's public investor briefing through GitHub Pages. The
-briefing includes a guided tour, an isometric assembly, project scopes, a
-modular-shell cash model, opportunity estimates and operating scenarios.
+Fjäll’s interactive investor memo on GitHub Pages. It includes a chapter index,
+project evidence, a Babylon.js design studio and a cash and growth model.
 
-To preview locally, run `python3 -m http.server 8000` from the repository root
-and open `http://localhost:8000`. There is no build step.
+Run `python3 -m http.server 8000` from the repository root to preview. No
+build step is required. The 3D viewer loads Babylon.js on request and uses the
+public Forest Sanctuary GLB from Fjäll’s design repository. It also has an
+illustrative modular-shell assembly generated at runtime. Inter is self-hosted
+under the included Open Font License.
 
-The timing model and operating cases are in `studio/model.js`. Market
-opportunities and project scope summaries are in `studio/studio.js`. Preserve
-their evidence labels and as-of date when changing figures. Asset requests open
-an email to Fjäll. Store diligence documents outside this public repository.
+Operating model data lives in `studio/model.js`. The public interface labels
+design studies, project evidence and scenarios. Diligence document requests open
+an email to Fjäll.
