@@ -62,6 +62,8 @@ function mountLeadership() {
   const chapterLength = 9000;
   const runtime = leaders.length * chapterLength;
   const stage = byId('leadership-stage');
+  const dialog = byId('leader-dialog');
+  const open = byId('open-leader-film');
   const image = byId('leader-image');
   const play = byId('leader-play');
   const time = byId('leader-time');
@@ -140,19 +142,32 @@ function mountLeadership() {
     frame = requestAnimationFrame(tick);
   }
 
-  play.addEventListener('click', () => {
-    if (frame !== undefined) { pause(); return; }
+  function start() {
     if (elapsed === runtime) seek(0);
     startedAt = performance.now() - elapsed;
     edit.forEach(animation => animation.play());
     pressed(play, true);
     play.textContent = 'Ⅱ Pause team film';
     frame = requestAnimationFrame(tick);
-  });
+  }
 
-  new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) pause(); }).observe(stage);
+  play.addEventListener('click', () => {
+    if (frame === undefined) start();
+    else pause();
+  });
+  open.addEventListener('click', () => {
+    dialog.showModal();
+    dialog.scrollTop = 0;
+    seek(0);
+    start();
+  });
+  dialog.addEventListener('close', () => {
+    pause();
+    edit.forEach(animation => animation.cancel());
+    index = -1;
+    open.focus({ preventScroll: true });
+  });
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
-  seek(0);
 }
 
 const stepCopy = {

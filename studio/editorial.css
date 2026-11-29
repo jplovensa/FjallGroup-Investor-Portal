@@ -116,3 +116,31 @@ a.leader-credit:hover strong{text-decoration:underline;text-underline-offset:3px
 .leadership-stage[data-shot="1"] .leadership-backdrop{background-position:center 54%}
 .leadership-stage[data-shot="2"] .leadership-backdrop{background-position:center 38%}
 .leadership-stage[data-shot="3"] .leadership-backdrop{background-position:right 56%}
+
+#leader-dialog{
+  width:min(96vw,1120px);
+  max-width:none;
+  max-height:94svh;
+  padding:0;
+  overflow:auto;
+  overscroll-behavior:contain;
+}
+#leader-dialog::backdrop{background:#081711e8;backdrop-filter:blur(10px)}
+.leader-dialog-head{
+  position:sticky;top:0;z-index:2;
+  display:flex;justify-content:space-between;align-items:center;gap:.6rem;
+  padding:.55rem clamp(1rem,2.7vw,2rem);
+  background:#11251efa;border-bottom:1px solid var(--studio-edge);
+}
+.leader-dialog-head h2{font-size:1rem;line-height:1.2;letter-spacing:normal;margin:0}
+.leader-dialog-head form{margin:0}
+.leader-dialog-head button{
+  background:transparent;border:1px solid var(--studio-edge);
+  border-radius:6px;min-height:44px;padding:.42rem .72rem;white-space:nowrap;
+}
+#leader-dialog img{margin:0}
+#leader-dialog .leadership-stage{min-height:min(56vh,455px)}
+#leader-dialog .leadership-image{width:min(100%,340px)}
+@media(max-width:620px){
+  #leader-dialog .leadership-image{width:min(100%,230px)}
+}

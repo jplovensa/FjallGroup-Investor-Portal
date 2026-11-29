@@ -1,5 +1,5 @@
 import { scenarios, reserve, shell } from './model.js';
-import { mountEditorial } from './editorial.js?v=editorial-1';
+import { mountEditorial } from './editorial.js?v=team-cover-1';
 import { createArchitecture, cameraStops, forestPoster } from './architecture.js?v=briefing-3';
 
 const $ = (selector, scope = document) => scope.querySelector(selector);

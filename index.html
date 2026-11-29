@@ -8,8 +8,8 @@
   <title>Fjäll Investor Studio | Investment Memo</title>
   <link rel="preload" href="studio/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="studio/studio.css?v=briefing-3">
-  <link rel="stylesheet" href="studio/editorial.css?v=editorial-1">
-  <script type="module" src="studio/studio.js?v=editorial-1"></script>
+  <link rel="stylesheet" href="studio/editorial.css?v=team-cover-1">
+  <script type="module" src="studio/studio.js?v=team-cover-1"></script>
 </head>
 <body>
   <a class="skip" href="#briefing">Skip to the investment memo</a>
@@ -137,7 +137,42 @@
     </section>
     <section id="execution" class="section">
       <div class="section-head"><p class="eyebrow">09 / Team and credentials</p><h2>Who delivers the next batch.</h2><p>Fjäll’s leadership covers delivery, Indonesian commercial growth, international partnerships and production.</p></div>
-      <div id="team-show" class="leadership-studio">
+      <div id="team-show" class="media-chapter glass">
+        <div class="media-chapter-head">
+          <h3>Leadership</h3>
+          <button id="open-leader-film" class="outline motion-toggle" type="button" aria-haspopup="dialog" aria-controls="leader-dialog">▶ Play team film</button>
+        </div>
+        <div id="team-portrait-grid" class="team-portrait-grid">
+          <figure><img src="studio/media/team-christian.webp" alt="Christian Daley" width="580" height="725" loading="lazy"><figcaption>Christian Daley · CEO</figcaption></figure>
+          <figure><img src="studio/media/team-josephine.webp" alt="Josephine Petra Lovensa" width="580" height="725" loading="lazy"><figcaption>Josephine Petra Lovensa · CBO</figcaption></figure>
+          <figure><img src="studio/media/team-anthony.webp" alt="Anthony Garbelotto" width="580" height="725" loading="lazy"><figcaption>Anthony Garbelotto · CSO</figcaption></figure>
+          <figure><img src="studio/media/team-made.webp" alt="I Made Suarsana" width="580" height="725" loading="lazy"><figcaption>I Made Suarsana · COO</figcaption></figure>
+        </div>
+      </div>
+      <dl class="team">
+        <div><dt>Christian Daley</dt><dd>Group CEO · Construction delivery across Asia Pacific</dd></div>
+        <div><dt>Josephine Petra Lovensa</dt><dd>CBO · Indonesian growth, SECHA HOME and GreenShift</dd></div>
+        <div><dt>Anthony Garbelotto</dt><dd>CSO · International strategic partnerships</dd></div>
+        <div><dt>I Made Suarsana</dt><dd>COO · Materials engineering, production and delivery</dd></div>
+      </dl>
+    </section>
+    <section id="portfolio" class="section">
+      <div class="section-head"><p class="eyebrow">10 / Origins and track record</p><h2>Proof in the buildings.</h2><p>See where Fjäll contributed materials or installed scope, from Nuanu’s complex forms to the Garuda Spark interior retrofit.</p></div>
+      <div id="track-show" class="media-chapter glass"><div class="media-chapter-head"><h3>Selected project work</h3><button class="outline motion-toggle" type="button" data-motion="track" aria-pressed="false">Play project sequence</button></div><figure><img id="track-image" src="studio/media/nuanu.webp" alt="Nuanu Creative City in Bali" width="1400" height="800" loading="lazy"><figcaption id="track-caption">Nuanu Creative City · Bali · Complex building systems</figcaption></figure></div>
+      <div id="projects" class="project-grid"></div>
+    </section>
+    <section id="data-room" class="section dark data-room">
+      <div><p class="eyebrow">11 / The capital</p><h2>Fund the next batch when the work is ready.</h2><p>Working capital bridges supplier payments and customer receipts. Add crews and fabrication slots as signed orders, realised margins and collections justify more capacity. Request the illustrated memo or the evidence behind any assumption.</p><div class="faq"><details><summary>How should I read the pipeline?</summary><p>It is management’s estimate of opportunities. Confirm awards, scope and expected collections during diligence.</p></details><details><summary>How does the downside case change?</summary><p>It combines a lower selling price, lower gross margin and later customer payments. The resulting month-end minimum is Rp220M.</p></details></div></div>
+      <form id="access-form"><label for="document">Which material would you like to review?</label><select id="document" name="document"><option>General investment memo</option><option>Operating model and assumptions</option><option>Project and contract documentation</option><option>Investor call and deal materials</option></select><button class="primary" type="submit">Open access request email</button><p class="fine">Josephine Petra Lovensa · Chief Business Officer</p></form>
+    </section>
+  </main>
+  <footer><img src="studio/media/logo.png" alt="Fjäll Group" width="120" height="31"><a href="https://www.fjallgroup.com/">Fjäll Group website</a><a href="mailto:jlovensa@fjallgroup.com">Investor enquiries</a></footer>
+  <div id="guide" class="guide" hidden><button type="button" id="guide-prev">Previous</button><p id="guide-status" aria-live="polite"></p><button type="button" id="guide-next">Next</button><button type="button" id="guide-close" aria-label="Exit guided briefing">Close</button></div>
+  <dialog id="leader-dialog" class="leadership-studio" aria-labelledby="leader-dialog-title">
+        <div class="leader-dialog-head">
+          <h2 id="leader-dialog-title">Fjäll leadership film</h2>
+          <form method="dialog"><button type="submit" autofocus>Close film</button></form>
+        </div>
         <div class="leadership-stage" id="leadership-stage" data-shot="0">
           <div class="leadership-backdrop" aria-hidden="true"></div>
           <div class="leadership-image"><img id="leader-image" src="studio/media/team-christian.webp" width="580" height="725" loading="lazy" alt="Christian Daley"></div>
@@ -153,21 +188,7 @@
           <div id="leader-chapters" class="leader-chapters" role="group" aria-label="Choose a leadership profile"></div>
           <output id="leader-time" aria-label="Film time" aria-live="off">0:00 / 0:36</output>
         </div>
-        <noscript><p>Fjäll’s leadership includes Christian Daley, Group CEO, Josephine Petra Lovensa, CBO, Anthony Garbelotto, CSO, and I Made Suarsana, COO.</p></noscript>
-      </div>
-    </section>
-    <section id="portfolio" class="section">
-      <div class="section-head"><p class="eyebrow">10 / Origins and track record</p><h2>Proof in the buildings.</h2><p>See where Fjäll contributed materials or installed scope, from Nuanu’s complex forms to the Garuda Spark interior retrofit.</p></div>
-      <div id="track-show" class="media-chapter glass"><div class="media-chapter-head"><h3>Selected project work</h3><button class="outline motion-toggle" type="button" data-motion="track" aria-pressed="false">Play project sequence</button></div><figure><img id="track-image" src="studio/media/nuanu.webp" alt="Nuanu Creative City in Bali" width="1400" height="800" loading="lazy"><figcaption id="track-caption">Nuanu Creative City · Bali · Complex building systems</figcaption></figure></div>
-      <div id="projects" class="project-grid"></div>
-    </section>
-    <section id="data-room" class="section dark data-room">
-      <div><p class="eyebrow">11 / The capital</p><h2>Fund the next batch when the work is ready.</h2><p>Working capital bridges supplier payments and customer receipts. Add crews and fabrication slots as signed orders, realised margins and collections justify more capacity. Request the illustrated memo or the evidence behind any assumption.</p><div class="faq"><details><summary>How should I read the pipeline?</summary><p>It is management’s estimate of opportunities. Confirm awards, scope and expected collections during diligence.</p></details><details><summary>How does the downside case change?</summary><p>It combines a lower selling price, lower gross margin and later customer payments. The resulting month-end minimum is Rp220M.</p></details></div></div>
-      <form id="access-form"><label for="document">Which material would you like to review?</label><select id="document" name="document"><option>General investment memo</option><option>Operating model and assumptions</option><option>Project and contract documentation</option><option>Investor call and deal materials</option></select><button class="primary" type="submit">Open access request email</button><p class="fine">Josephine Petra Lovensa · Chief Business Officer</p></form>
-    </section>
-  </main>
-  <footer><img src="studio/media/logo.png" alt="Fjäll Group" width="120" height="31"><a href="https://www.fjallgroup.com/">Fjäll Group website</a><a href="mailto:jlovensa@fjallgroup.com">Investor enquiries</a></footer>
-  <div id="guide" class="guide" hidden><button type="button" id="guide-prev">Previous</button><p id="guide-status" aria-live="polite"></p><button type="button" id="guide-next">Next</button><button type="button" id="guide-close" aria-label="Exit guided briefing">Close</button></div>
+  </dialog>
   <dialog id="project-dialog"><div id="project-detail"></div><form method="dialog"><button class="outline" type="submit" autofocus>Close project</button></form></dialog>
   <dialog id="film-dialog" aria-label="Fjäll opening film"><video id="film" muted playsinline preload="none" poster="studio/media/hero.webp"></video><div class="film-controls"><span>Fjäll architectural concept</span><button class="outline" id="film-pause" type="button">Pause</button><form method="dialog"><button class="primary" type="submit" autofocus>Skip film</button></form></div></dialog>
 </body>
