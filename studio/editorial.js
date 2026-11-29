@@ -8,21 +8,21 @@ const pressed = (node, value) => node.setAttribute('aria-pressed', String(value)
 const leaders = [
   {
     name: 'Christian Daley', short: 'Christian', role: 'Group Chief Executive Officer', portrait: 'christian',
-    backdrop: 'nuanu', bio: 'Christian led Fjäll’s acquisition and expansion in 2025. His construction delivery experience spans bespoke homes and hospitality across Asia Pacific.',
+    backdrop: 'nuanu', bio: 'Christian Daley led Fjäll’s acquisition and expansion in 2025. Having delivered bespoke homes and hospitality projects across Asia Pacific, he now leads the work of turning one-off builds into packages developers can order again.',
     credits: [{ name: 'Fjäll Group', detail: 'Led acquisition and expansion · 2025', logo: 'logo.png' }, { name: 'Construction delivery', detail: 'Bespoke residential and hospitality' }],
   },
   {
     name: 'Josephine Petra Lovensa', short: 'Josephine', role: 'Chief Business Officer', portrait: 'josephine',
-    backdrop: 'garuda', bio: 'Josephine founded SECHA HOME, leads Fjäll’s commercial work in Indonesia and built GreenShift, the group’s digital and design arm.',
+    backdrop: 'garuda', bio: 'Josephine Petra Lovensa came to Fjäll as a proptech founder. She leads commercial growth in Indonesia and built GreenShift, Fjäll’s digital and design arm, to help clients review designs and material requirements before committing to a build.',
     credits: [
-      { name: 'SECHA HOME', detail: 'Founder & CEO', logo: 'credit-secha.webp' },
-      { name: 'Forbes India / D Globalist', detail: 'SECHA HOME · DGEMS Select 200, 2024', logo: 'credit-forbes.webp', link: 'https://images.news18.com/ms/prod/forbesindia/Secha_Home_517672aee6.pdf' },
+      { name: 'GreenShift', detail: 'Built Fjäll’s digital and design arm' },
+      { name: 'Forbes India / D Globalist', detail: 'Proptech venture selected for DGEMS Select 200 · 2024', logo: 'credit-forbes.webp', link: 'https://images.news18.com/ms/prod/forbesindia/Secha_Home_517672aee6.pdf' },
       { name: 'APAC Insider', detail: 'PropTech CEO of the Year · South East Asia, 2026', link: 'https://apacinsider.digital/winners/secha/' },
     ],
   },
   {
     name: 'Anthony Garbelotto', short: 'Anthony', role: 'Chief Strategy Officer', portrait: 'anthony',
-    backdrop: 'ulaman', bio: 'Anthony has led strategic partnerships at Fjäll since 2024. He previously served as head coach of Great Britain’s men’s national basketball team.',
+    backdrop: 'ulaman', bio: 'Before leading strategic partnerships at Fjäll, Anthony Garbelotto coached Great Britain’s men’s national basketball team. His role today is to build the relationships Fjäll needs to enter new markets, from local delivery partners to international customers.',
     credits: [
       { name: 'Great Britain Basketball', detail: 'Former men’s national team head coach', link: 'https://www.fiba.basketball/en/news/basketballworldcup-2019-european-qualifiers-news-great-britain-appoint-garbelotto-to-lead-the-national-team-program-into-the-qualifiers' },
       { name: 'Indonesian Basketball League', detail: 'Coach of the Year · 2025', logo: 'credit-ibl.webp', link: 'https://iblindonesia.com/news/anthony-garbelotto-jadi-pelatih-terbaik-di-ibl-gopay-2025' },
@@ -30,7 +30,7 @@ const leaders = [
   },
   {
     name: 'I Made Suarsana', short: 'I Made', role: 'Chief Operating Officer', portrait: 'made',
-    backdrop: 'gx100-detail', bio: 'I Made connects architectural design with fabrication and site delivery. His work covers wall panels, basalt profiles and roof assemblies.',
+    backdrop: 'gx100-detail', bio: 'I Made Suarsana works where architectural drawings meet fabrication and the building site. He oversees how wall panels, basalt profiles and roofing are prepared and installed, helping Fjäll carry the same specifications from one order to the next.',
     credits: [{ name: 'Fjäll Group', detail: 'Materials engineering, production and installation', logo: 'logo.png' }, { name: 'Building systems', detail: 'GX-100 · BEMMELS · RoR' }],
   },
 ];
