@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#102120">
+  <meta name="theme-color" content="#1d201b">
   <meta name="description" content="Meet Fjäll, an Indonesian building-systems and construction company. Explore what we make, where we have built and how one order earns money.">
   <title>Fjäll Investor Studio | Investment Memo</title>
   <link rel="preload" href="studio/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="studio/future.css?v=future-1">
   <link rel="stylesheet" href="studio/pitch-motion.css?v=assembly-1">
   <link rel="stylesheet" href="studio/glass-interface.css?v=glass-1">
+  <link rel="stylesheet" href="studio/monograph.css?v=monograph-1">
   <script type="module" src="studio/studio.js?v=glass-1"></script>
 </head>
 <body>
@@ -45,23 +46,29 @@
     </a>
   </nav>
   <main id="top">
-    <section class="memo-opening studio-cover" aria-labelledby="hero-title">
-      <img class="studio-cover-image" src="studio/media/hero.webp" width="1280" height="720" alt="" fetchpriority="high">
-      <div class="wrap studio-cover-inner">
-        <div class="studio-cover-copy">
-          <p class="eyebrow">Fjäll Group · Investor briefing</p>
-          <h1 id="hero-title">The second build<br><em>should be easier.</em></h1>
-          <p>Fjäll prepares building components in Bali and coordinates site assembly. The investment case rests on reusing that work across a developer’s next sites.</p>
-          <div class="actions">
-            <button type="button" class="primary" data-journey="systems">Start the guided pitch <span class="studio-arrow studio-arrow-down" aria-hidden="true"></span></button>
-            <a class="outline" href="#briefing">Read the memo</a>
-            <a class="outline" href="#investment-simulator">Model your return</a>
-            <button type="button" class="cover-film" id="watch-film"><span class="studio-play-icon" aria-hidden="true"></span> Watch opening film</button>
-          </div>
+    <section class="monograph-cover" aria-labelledby="hero-title">
+      <div class="monograph-copy">
+        <p class="eyebrow">Fjäll Group / Investor briefing</p>
+        <h1 id="hero-title">Beyond<br>the build<span>.</span></h1>
+        <p class="monograph-intro">Fjäll prepares building components in Bali and assembles shells on site. Developers can carry the same system into their next project.</p>
+        <div class="monograph-actions">
+          <button type="button" class="primary" data-journey="systems">Start the guided pitch <span class="studio-arrow studio-arrow-down" aria-hidden="true"></span></button>
+          <a href="#briefing">Read the memo</a>
         </div>
-        <p class="cover-caption">Fjäll architectural concept</p>
       </div>
+      <figure class="monograph-image">
+        <img src="studio/media/hero.webp" width="1280" height="720" alt="Fjäll coastal architectural concept overlooking the sea" fetchpriority="high">
+        <figcaption>
+          <span>Fjäll architectural concept</span>
+          <button type="button" id="watch-film"><span class="studio-play-icon" aria-hidden="true"></span> Watch opening film</button>
+        </figcaption>
+      </figure>
     </section>
+    <div class="cover-facts">
+      <div><strong>Rp31B</strong><span>Identified Indonesian opportunities</span></div>
+      <div><strong>30%</strong><span>Illustrative shell gross margin</span></div>
+      <a href="#investment-simulator">Model your return <span class="studio-arrow studio-arrow-up" aria-hidden="true"></span></a>
+    </div>
     <aside class="studio-index" aria-labelledby="index-title">
       <div class="wrap studio-index-inner">
         <div>
@@ -78,7 +85,7 @@
       </div>
     </aside>
     <section id="briefing" class="section">
-      <div class="section-head"><p class="eyebrow">01 / The problem</p><h2>Every new site can mean starting over.</h2><p>A hospitality developer can know what it wants to build and still have to rework the scope, reprice the parts and find a crew for every site. That makes it harder to commit to the next opening and plan how much cash to put to work.</p></div>
+      <div class="section-head"><p class="eyebrow">01 / The problem</p><h2>Why does every site start from scratch?</h2><p>A hospitality developer can know what it wants to build and still have to rework the scope, reprice the parts and find a crew for every site. That makes it harder to commit to the next opening and plan how much cash to put to work.</p></div>
       <div class="case-problems">
         <article class="glass"><h3>Scope gets rebuilt</h3><p>Drawings, openings and connections have to be reconciled before the walls, roof and structure can be ordered.</p></article>
         <article class="glass"><h3>Delivery gets fragmented</h3><p>Suppliers, fabricators and site crews have to fit the same schedule, even when each is quoting a different piece of the build.</p></article>
@@ -87,7 +94,7 @@
       <p class="case-bridge"><strong>Where Fjäll starts.</strong> Agree the shell scope, prepare the parts in Bali and coordinate site assembly. Reuse the drawings, costed materials list and fabrication sequence where the next site allows.</p>
     </section>
     <section id="pipeline" class="section">
-      <div class="section-head"><p class="eyebrow">02 / Market size and starting point</p><h2>Start with hospitality and developers in Indonesia.</h2><p>Fjäll’s initial market is the work it can price and deliver today in Bali and Lombok. Australia and India represent potential export orders as manufacturing and delivery capacity expands.</p></div>
+      <div class="section-head"><p class="eyebrow">02 / Market size and starting point</p><h2>The market starts in Bali and Lombok.</h2><p>Fjäll’s initial market is the work it can price and deliver today in Bali and Lombok. Australia and India represent potential export orders as manufacturing and delivery capacity expands.</p></div>
       <div class="market-size">
         <article><h3>National construction context</h3><strong>9.83%</strong><p>Construction’s share of Indonesia’s GDP in 2025.</p><a href="https://www.bps.go.id/en/publication/2026/03/31/f03b39cd9c6caf1bde7b7887/construction-indicators--4th-quarter-2025.html">BPS Construction Indicators</a></article>
         <article><h3>Bali hospitality footprint</h3><strong>61,094</strong><p>Existing rooms in classified hotels in 2024.</p><a href="https://bali.bps.go.id/en/statistics-table/2/MjIzIzI%3D/number-of-rooms-available-of-classified-by-class-and-regency-municipality-in-bali-province-hotels.html">BPS Bali hotel survey</a></article>
@@ -124,7 +131,7 @@
       <div class="workflow glass"><div><strong>Agree scope</strong><span>Drawings, site interfaces and price</span></div><div><strong>Prepare components</strong><span>Costed materials and fabrication</span></div><div><strong>Assemble on site</strong><span>Agreed installation and checks</span></div><div><strong>Handover</strong><span>Review the scope and collect the balance</span></div></div>
     </section>
     <section id="systems" class="section dark">
-      <div class="section-head"><p class="eyebrow">05 / The future portfolio</p><h2>Step inside what Fjäll could build next.</h2><p>Walk through four design concepts. Each shows how a different customer could use Fjäll’s building system.</p></div>
+      <div class="section-head"><p class="eyebrow">05 / The future portfolio</p><h2>Walk through what comes next.</h2><p>Walk through four design concepts. Each shows how a different customer could use Fjäll’s building system.</p></div>
       <div class="future-studio">
         <div id="future-stage" class="future-stage">
           <img id="future-image" src="studio/media/future-forest.webp" alt="" width="1200" height="675" loading="lazy">
@@ -164,7 +171,7 @@
       </details>
     </section>
     <section id="materials" class="section atlas">
-      <div class="section-head"><p class="eyebrow">06 / Package menu and materials</p><h2>What’s inside a Fjäll build.</h2><p>Explore the wall, frame and roof systems. The materials are specified as part of the building, so openings, connections and water drainage can be resolved together.</p></div>
+      <div class="section-head"><p class="eyebrow">06 / Package menu and materials</p><h2>The materials behind the architecture.</h2><p>Explore the wall, frame and roof systems. The materials are specified as part of the building, so openings, connections and water drainage can be resolved together.</p></div>
       <div class="offer-grid"><article><h3>Materials supply</h3><p>Architects and contractors specify wall panels, structural profiles and roofing for projects they lead.</p></article><article><h3>Installed shell</h3><p>Developers can buy the components and have Fjäll coordinate the agreed structure and exterior installation.</p></article><article><h3>Selected turnkey</h3><p>On selected projects, clients can contract a broader scope that includes agreed finishes or services.</p></article></div>
       <div class="atlas-tabs segmented" id="atlas-tabs" aria-label="Choose a material"></div>
       <div class="atlas-layout" id="atlas-panel" aria-live="polite">
