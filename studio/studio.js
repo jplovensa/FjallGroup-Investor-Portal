@@ -262,7 +262,6 @@ const projects = [
   { title: 'Nuanu Creative City', place: 'Bali', img: 'nuanu', status: 'Project portfolio', scope: 'GX-100 panels and BEMMELS reinforcement formed part of the system behind the dome and cave-club programme.', link: 'Wall and frame systems' },
   { title: 'Ulaman Eco Resort', place: 'Bali', img: 'ulaman', status: 'Project portfolio', scope: 'Insulated building systems and envelope interfaces were integrated into Inspiral’s bamboo architecture.', link: 'Envelope interfaces' },
   { title: 'Garuda Spark Innovation Hub', place: 'Malang', img: 'garuda', status: 'Project portfolio', scope: 'Fjäll’s EPS / GX-100 partitions and interior works supported the retrofit at Malang Creative Center.', link: 'Interior retrofit' },
-  { title: 'Wavegarden', place: 'Bali', status: 'Ongoing scope', scope: 'Fjäll’s documented scope is roof and railing works. Contract and billing documents are available on request for diligence.', link: 'Roof and railing' },
 ];
 const projectDialog = $('#project-dialog');
 let lastProject;
@@ -271,7 +270,7 @@ projects.forEach(project => {
   button.type = 'button';
   button.className = `project-card${project.img ? '' : ' no-photo'}`;
   button.setAttribute('aria-haspopup', 'dialog');
-  button.innerHTML = `${project.img ? `<img src="${media(project.img)}" alt="" loading="lazy">` : ''}<span class="card-text"><small>${project.place} · ${project.status}</small><strong>${project.title}</strong><span class="card-link">View scope</span></span>`;
+  button.innerHTML = `${project.img ? `<img src="${media(project.img)}" alt="" loading="lazy">` : ''}<span class="card-text"><small>${project.place} · ${project.status}</small><strong>${project.title}</strong><span class="card-link">View scope <span aria-hidden="true">↗</span></span></span>`;
   button.addEventListener('click', () => {
     lastProject = button;
     $('#project-detail').innerHTML = `${project.img ? `<img src="${media(project.img)}" alt="${project.title}">` : ''}<p class="eyebrow">${project.place} · ${project.status}</p><h2 id="dialog-title">${project.title}</h2><p>${project.scope}</p><p class="fine">${project.link}</p>`;
@@ -283,7 +282,7 @@ projects.forEach(project => {
 projectDialog.addEventListener('close', () => lastProject?.focus());
 
 const markets = [
-  { id: 'indonesia', label: 'Indonesia', value: 'Rp31B', heading: 'Indonesian project opportunities', copy: 'Wavegarden is ongoing. The remaining opportunities require project awards, confirmed scope and payment dates.', items: [['Wavegarden · Bali', 'Rp5B'], ['Karangasem · Bali', 'Rp10B'], ['Candidasa · Bali', 'Rp6B'], ['Sapo · Lombok', 'Rp10B']] },
+  { id: 'indonesia', label: 'Indonesia', value: 'Rp26B', heading: 'Indonesian project opportunities', copy: 'Three opportunities across Bali and Lombok, subject to project awards, confirmed scope and payment dates.', items: [['Karangasem · Bali', 'Rp10B'], ['Candidasa · Bali', 'Rp6B'], ['Sapo · Lombok', 'Rp10B']] },
   { id: 'australia', label: 'Australia', value: 'Rp10B+', heading: 'Australian export prospects', copy: 'Multiple potential projects. Progress depends on purchase orders, available fabrication slots and confirmed payment rights.', items: [['Multiple project prospects', 'Rp10B+']] },
   { id: 'india', label: 'India', value: 'Rp30B+', heading: 'Indian Drop Pod prospects', copy: 'A repeatable export opportunity. Batch sizes, deposits, purchase orders and delivery capacity remain subject to confirmation.', items: [['Drop Pods', 'Rp30B+']] },
 ];
@@ -412,17 +411,31 @@ document.addEventListener('keydown', event => {
     showChapter(guideIndex + (event.key === 'ArrowRight' ? 1 : -1));
   }
 });
-const navLinks = $$('#main-nav a');
-const navObserver = new IntersectionObserver(entries => {
-  for (const entry of entries) {
-    if (!entry.isIntersecting) continue;
-    for (const link of navLinks) {
-      if (link.hash === `#${entry.target.id}`) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    }
+const readingProgress = $('#reading-progress');
+const chapterLinks = [...$$('#main-nav a'), ...$$('.studio-index a')];
+const chapterSections = chapters.map(([id]) => document.getElementById(id));
+let scrollFrame;
+let currentChapter;
+function trackReading() {
+  scrollFrame = undefined;
+  const range = document.documentElement.scrollHeight - window.innerHeight;
+  readingProgress.style.setProperty('--progress', String(range > 0 ? Math.min(1, Math.max(0, scrollY / range)) : 0));
+  const scanline = Math.min(window.innerHeight * .38, 290);
+  const active = chapterSections.findLast(section => section.getBoundingClientRect().top <= scanline)?.id;
+  if (active === currentChapter) return;
+  currentChapter = active;
+  for (const link of chapterLinks) {
+    if (link.hash === `#${active}`) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
   }
-}, { rootMargin: '-19% 0px -55% 0px' });
-for (const link of navLinks) navObserver.observe(document.querySelector(link.hash));
+}
+function queueReadingUpdate() {
+  if (scrollFrame === undefined) scrollFrame = requestAnimationFrame(trackReading);
+}
+window.addEventListener('scroll', queueReadingUpdate, { passive: true });
+window.addEventListener('resize', queueReadingUpdate);
+new ResizeObserver(queueReadingUpdate).observe(document.body);
+trackReading();
 
 const menu = $('.menu');
 const nav = $('#main-nav');

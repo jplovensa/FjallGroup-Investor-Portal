@@ -10,7 +10,8 @@
   <link rel="stylesheet" href="studio/studio.css?v=briefing-3">
   <link rel="stylesheet" href="studio/editorial.css?v=team-logos-1">
   <link rel="stylesheet" href="studio/investment.css?v=investment-1">
-  <script type="module" src="studio/studio.js?v=investment-1"></script>
+  <link rel="stylesheet" href="studio/studio-design.css?v=design-1">
+  <script type="module" src="studio/studio.js?v=design-1"></script>
 </head>
 <body>
   <a class="skip" href="#briefing">Skip to the investment memo</a>
@@ -21,30 +22,41 @@
       <a href="#briefing">Thesis</a><a href="#pipeline">Market</a><a href="#systems">Studio</a><a href="#economics">Economics</a><a href="#execution">Team</a><a href="#investment-simulator">Simulate</a>
     </nav>
     <button class="outline top-guide" type="button" data-guide>Present</button>
+    <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   </header>
   <main id="top">
-    <section class="memo-opening" aria-labelledby="hero-title">
-      <div class="memo-grid wrap">
-        <div class="memo-copy glass">
+    <section class="memo-opening studio-cover" aria-labelledby="hero-title">
+      <img class="studio-cover-image" src="studio/media/hero.webp" width="1280" height="720" alt="" fetchpriority="high">
+      <div class="wrap studio-cover-inner">
+        <div class="studio-cover-copy">
           <p class="eyebrow">Fjäll Group · Investor briefing</p>
-          <h1 id="hero-title">The second build should <em>be easier.</em></h1>
-          <p class="memo-deck">Developers still price, source and coordinate much of each new shell from scratch.</p>
-          <p>Fjäll specifies the shell, prepares components in Bali and coordinates site assembly. The investment case rests on using that work again as developers build their next site.</p>
-          <div class="actions"><a class="primary" href="#briefing">Read the investment case</a><button class="outline" type="button" id="watch-film">Replay opening film</button></div>
+          <h1 id="hero-title">The second build<br><em>should be easier.</em></h1>
+          <p>Fjäll prepares building components in Bali and coordinates site assembly. The investment case rests on reusing that work across a developer’s next sites.</p>
+          <div class="actions">
+            <a class="primary" href="#briefing">Read the investment case <span aria-hidden="true">↘</span></a>
+            <a class="outline" href="#investment-simulator">Model your return</a>
+            <button type="button" class="cover-film" id="watch-film"><span aria-hidden="true">▶</span> Watch opening film</button>
+          </div>
         </div>
-        <aside class="memo-index glass" aria-labelledby="index-title">
-          <p class="eyebrow" id="index-title">In this memo</p>
-          <ol>
-            <li><a href="#briefing">The problem</a></li><li><a href="#pipeline">Market size and starting point</a></li>
-            <li><a href="#vision">The promised land</a></li><li><a href="#product">The Fjäll shell</a></li>
-            <li><a href="#systems">The design studio</a></li><li><a href="#materials">Package menu and materials</a></li>
-            <li><a href="#economics">Unit economics</a></li><li><a href="#scenarios">Path to growth</a></li>
-            <li><a href="#execution">Team and credentials</a></li><li><a href="#portfolio">Origins and track record</a></li>
-            <li><a href="#investment-simulator">Investment simulator</a></li><li><a href="#data-room">Capital and diligence</a></li>
-          </ol>
-        </aside>
+        <p class="cover-caption">Fjäll architectural concept</p>
       </div>
     </section>
+    <aside class="studio-index" aria-labelledby="index-title">
+      <div class="wrap studio-index-inner">
+        <div>
+          <p class="eyebrow">The briefing</p>
+          <h2 id="index-title">Contents</h2>
+        </div>
+        <ol>
+          <li><a href="#briefing">The problem</a></li><li><a href="#pipeline">Market size and starting point</a></li>
+          <li><a href="#vision">The promised land</a></li><li><a href="#product">The Fjäll shell</a></li>
+          <li><a href="#systems">The design studio</a></li><li><a href="#materials">Package menu and materials</a></li>
+          <li><a href="#economics">Unit economics</a></li><li><a href="#scenarios">Path to growth</a></li>
+          <li><a href="#execution">Team and credentials</a></li><li><a href="#portfolio">Origins and track record</a></li>
+          <li><a href="#investment-simulator">Investment simulator</a></li><li><a href="#data-room">Capital and diligence</a></li>
+        </ol>
+      </div>
+    </aside>
     <section id="briefing" class="section">
       <div class="section-head"><p class="eyebrow">01 / The problem</p><h2>Every new site can mean starting over.</h2><p>A hospitality developer can know what it wants to build and still have to rework the scope, reprice the parts and find a crew for every site. That makes it harder to commit to the next opening and plan how much cash to put to work.</p></div>
       <div class="case-problems">
@@ -59,14 +71,14 @@
       <div class="market-size">
         <article><h3>National construction context</h3><strong>9.83%</strong><p>Construction’s share of Indonesia’s GDP in 2025.</p><a href="https://www.bps.go.id/en/publication/2026/03/31/f03b39cd9c6caf1bde7b7887/construction-indicators--4th-quarter-2025.html">BPS Construction Indicators</a></article>
         <article><h3>Bali hospitality footprint</h3><strong>61,094</strong><p>Existing rooms in classified hotels in 2024.</p><a href="https://bali.bps.go.id/en/statistics-table/2/MjIzIzI%3D/number-of-rooms-available-of-classified-by-class-and-regency-municipality-in-bali-province-hotels.html">BPS Bali hotel survey</a></article>
-        <article><h3>Identified Indonesian opportunities</h3><strong>Rp31B</strong><p>Wavegarden and three further Bali and Lombok opportunities.</p><span>Management estimate · 27 November 2026</span></article>
+        <article><h3>Identified Indonesian opportunities</h3><strong>Rp26B</strong><p>Three identified opportunities across Bali and Lombok.</p><span>Management estimate · 27 November 2026</span></article>
       </div>
       <p class="fine market-size-note">The BPS figures describe sector activity and installed hotel stock. The pipeline is a project estimate. Available market revenue depends on awards, scopes and delivery capacity.</p>
       <div class="market-grid"><div id="markets" class="market-select" aria-label="Market selection"></div><article class="market-panel" id="market-detail" aria-live="polite"></article></div>
       <p class="fine">Management opportunity estimates as at 27 November 2026. Awards, scope and payment terms remain subject to confirmation.</p>
       <div class="market-model glass"><div><h3>What Fjäll could serve in a year</h3><p class="fine">A capacity illustration at Rp300M per shell before VAT. Select a volume to see the implied sales value.</p></div><div><label for="volume">Completed shells in one year</label><select id="volume"><option value="36">36 shells</option><option value="60" selected>60 shells</option><option value="84">84 shells</option></select><output id="volume-result" for="volume" aria-live="polite">Rp18.00B illustrative annual sales</output></div></div>
     </section>
-    <section id="vision" class="section tinted">
+    <section id="vision" class="section tinted vision-editorial">
       <div class="section-head"><p class="eyebrow">03 / The promised land</p><h2>A developer can order the next site with a scope it already knows.</h2><p>Picture a resort operator moving from one site to several. It starts with a priced shell, a component schedule and a known sequence for delivery. Its architect tailors the design to each site, while Fjäll reuses the fabrication and installation work that carries over.</p></div>
       <figure class="feature-figure glass"><img src="studio/media/housing.webp" alt="Illustrative Fjäll housing development concept" width="900" height="450" loading="lazy"><figcaption>Illustrative Fjäll housing study. Site plans and specifications are agreed per project.</figcaption></figure>
       <p class="case-bridge vision-close"><strong>What has to go right.</strong> Repeat orders have to hold their margins, milestone payments have to clear on time, and added manufacturing capacity has to follow signed demand. Meeting those conditions is what makes the same approach viable for larger batches and exports.</p>
@@ -167,7 +179,7 @@
         <div><dt>I Made Suarsana</dt><dd>COO · Materials engineering, fabrication and site delivery</dd></div>
       </dl>
     </section>
-    <section id="portfolio" class="section">
+    <section id="portfolio" class="section portfolio-editorial">
       <div class="section-head"><p class="eyebrow">10 / Origins and track record</p><h2>Proof in the buildings.</h2><p>See where Fjäll contributed materials or installed scope, from Nuanu’s complex forms to the Garuda Spark interior retrofit.</p></div>
       <div id="track-show" class="media-chapter glass"><div class="media-chapter-head"><h3>Selected project work</h3><button class="outline motion-toggle" type="button" data-motion="track" aria-pressed="false">Play project sequence</button></div><figure><img id="track-image" src="studio/media/nuanu.webp" alt="Nuanu Creative City in Bali" width="1400" height="800" loading="lazy"><figcaption id="track-caption">Nuanu Creative City · Bali · Complex building systems</figcaption></figure></div>
       <div id="projects" class="project-grid"></div>
