@@ -398,6 +398,7 @@ function closeGuide() {
 }
 $$('[data-guide]').forEach(button => button.addEventListener('click', () => {
   guideTrigger = button;
+  presentedChapters = chapters;
   guide.hidden = false;
   showChapter(0);
 }));
@@ -430,6 +431,8 @@ document.querySelector('#build-review').addEventListener('toggle', event => {
     stopTour();
     arch.pause();
     sceneReady = false;
+    cameraTour.disabled = true;
+    $$('button', $('#camera-stops')).forEach(button => { button.disabled = true; });
     viewerPoster.hidden = false;
     loadScene.hidden = false;
     resetCamera.hidden = true;
