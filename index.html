@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#1d201b">
+  <meta name="theme-color" content="#090e11">
   <meta name="description" content="Meet Fjäll, an Indonesian building-systems and construction company. Explore what we make, where we have built and how one order earns money.">
   <title>Fjäll Investor Studio | Investment Memo</title>
   <link rel="preload" href="studio/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -14,8 +14,8 @@
   <link rel="stylesheet" href="studio/future.css?v=future-1">
   <link rel="stylesheet" href="studio/pitch-motion.css?v=assembly-1">
   <link rel="stylesheet" href="studio/glass-interface.css?v=glass-1">
-  <link rel="stylesheet" href="studio/monograph.css?v=monograph-1">
-  <script type="module" src="studio/studio.js?v=glass-1"></script>
+  <link rel="stylesheet" href="studio/spatial.css?v=spatial-1">
+  <script type="module" src="studio/studio.js?v=spatial-1"></script>
 </head>
 <body>
   <a class="skip" href="#briefing">Skip to the investment memo</a>
@@ -46,28 +46,32 @@
     </a>
   </nav>
   <main id="top">
-    <section class="monograph-cover" aria-labelledby="hero-title">
-      <div class="monograph-copy">
-        <p class="eyebrow">Fjäll Group / Investor briefing</p>
-        <h1 id="hero-title">Beyond<br>the build<span>.</span></h1>
-        <p class="monograph-intro">Fjäll prepares building components in Bali and assembles shells on site. Developers can carry the same system into their next project.</p>
-        <div class="monograph-actions">
-          <button type="button" class="primary" data-journey="systems">Start the guided pitch <span class="studio-arrow studio-arrow-down" aria-hidden="true"></span></button>
-          <a href="#briefing">Read the memo</a>
+    <section class="spatial-cover" aria-labelledby="hero-title">
+      <img class="spatial-cover-image" src="studio/media/hero.webp" width="1280" height="720" alt="" fetchpriority="high">
+      <div class="wrap spatial-cover-inner">
+        <div class="spatial-pitch">
+          <p class="eyebrow">Fjäll Group · Investor Studio</p>
+          <h1 id="hero-title">Beyond<br>the build.</h1>
+          <p>Building systems made in Bali. Explore the shell, see what it makes possible and model the economics of the next build.</p>
+          <div class="actions">
+            <button class="primary" type="button" data-open-model="assembly">Explore the shell in 3D</button>
+            <button class="outline" type="button" id="watch-film"><span class="studio-play-icon" aria-hidden="true"></span> Watch the film</button>
+          </div>
+          <button class="spatial-guide" type="button" data-journey="systems">Start the guided pitch <span aria-hidden="true">↓</span></button>
         </div>
+        <figure class="spatial-object">
+          <button type="button" data-open-model="assembly" aria-label="Open the modular shell in the 3D studio">
+            <img src="studio/media/assembly-poster.webp" alt="" width="960" height="540">
+            <span><strong>The modular shell</strong><small>Interactive assembly</small></span>
+          </button>
+        </figure>
       </div>
-      <figure class="monograph-image">
-        <img src="studio/media/hero.webp" width="1280" height="720" alt="Fjäll coastal architectural concept overlooking the sea" fetchpriority="high">
-        <figcaption>
-          <span>Fjäll architectural concept</span>
-          <button type="button" id="watch-film"><span class="studio-play-icon" aria-hidden="true"></span> Watch opening film</button>
-        </figcaption>
-      </figure>
+      <p class="spatial-cover-credit">Fjäll architectural concept</p>
     </section>
-    <div class="cover-facts">
-      <div><strong>Rp31B</strong><span>Identified Indonesian opportunities</span></div>
-      <div><strong>30%</strong><span>Illustrative shell gross margin</span></div>
-      <a href="#investment-simulator">Model your return <span class="studio-arrow studio-arrow-up" aria-hidden="true"></span></a>
+    <div class="wrap spatial-reel" aria-label="Start exploring">
+      <button type="button" data-open-model="forest"><img src="studio/media/future-forest.webp" alt="" loading="lazy"><span><small>Walkthrough</small><strong>Forest Sanctuary</strong></span></button>
+      <a href="#materials"><img src="studio/media/gx100-detail.webp" alt="" loading="lazy"><span><small>Material studies</small><strong>What it’s made of</strong></span></a>
+      <a href="#portfolio"><img src="studio/media/nuanu.webp" alt="" loading="lazy"><span><small>Built work</small><strong>See it on site</strong></span></a>
     </div>
     <aside class="studio-index" aria-labelledby="index-title">
       <div class="wrap studio-index-inner">
@@ -85,7 +89,7 @@
       </div>
     </aside>
     <section id="briefing" class="section">
-      <div class="section-head"><p class="eyebrow">01 / The problem</p><h2>Why does every site start from scratch?</h2><p>A hospitality developer can know what it wants to build and still have to rework the scope, reprice the parts and find a crew for every site. That makes it harder to commit to the next opening and plan how much cash to put to work.</p></div>
+      <div class="section-head"><p class="eyebrow">01 / The problem</p><h2>Every new site can mean starting over.</h2><p>A hospitality developer can know what it wants to build and still have to rework the scope, reprice the parts and find a crew for every site. That makes it harder to commit to the next opening and plan how much cash to put to work.</p></div>
       <div class="case-problems">
         <article class="glass"><h3>Scope gets rebuilt</h3><p>Drawings, openings and connections have to be reconciled before the walls, roof and structure can be ordered.</p></article>
         <article class="glass"><h3>Delivery gets fragmented</h3><p>Suppliers, fabricators and site crews have to fit the same schedule, even when each is quoting a different piece of the build.</p></article>
@@ -94,10 +98,10 @@
       <p class="case-bridge"><strong>Where Fjäll starts.</strong> Agree the shell scope, prepare the parts in Bali and coordinate site assembly. Reuse the drawings, costed materials list and fabrication sequence where the next site allows.</p>
     </section>
     <section id="pipeline" class="section">
-      <div class="section-head"><p class="eyebrow">02 / Market size and starting point</p><h2>The market starts in Bali and Lombok.</h2><p>Fjäll’s initial market is the work it can price and deliver today in Bali and Lombok. Australia and India represent potential export orders as manufacturing and delivery capacity expands.</p></div>
+      <div class="section-head"><p class="eyebrow">02 / Market size and starting point</p><h2>Start with hospitality and developers in Indonesia.</h2><p>Fjäll’s initial market is the work it can price and deliver today in Bali and Lombok. Australia and India represent potential export orders as manufacturing and delivery capacity expands.</p></div>
       <div class="market-size">
-        <article><h3>National construction context</h3><strong>9.83%</strong><p>Construction’s share of Indonesia’s GDP in 2025.</p><a href="https://www.bps.go.id/en/publication/2026/03/31/f03b39cd9c6caf1bde7b7887/construction-indicators--4th-quarter-2025.html">BPS Construction Indicators</a></article>
-        <article><h3>Bali hospitality footprint</h3><strong>61,094</strong><p>Existing rooms in classified hotels in 2024.</p><a href="https://bali.bps.go.id/en/statistics-table/2/MjIzIzI%3D/number-of-rooms-available-of-classified-by-class-and-regency-municipality-in-bali-province-hotels.html">BPS Bali hotel survey</a></article>
+        <article><h3>National construction context</h3><strong>9.83%</strong><p>Construction’s share of Indonesia’s GDP in 2025.</p><span>BPS Construction Indicators</span></article>
+        <article><h3>Bali hospitality footprint</h3><strong>61,094</strong><p>Existing rooms in classified hotels in 2024.</p><span>BPS Bali hotel survey</span></article>
         <article><h3>Identified Indonesian opportunities</h3><strong>Rp31B</strong><p>Wavegarden and three further opportunities across Bali and Lombok.</p><span>Management estimate · 27 November 2026</span></article>
       </div>
       <p class="fine market-size-note">The BPS figures describe sector activity and installed hotel stock. The pipeline is a project estimate. Available market revenue depends on awards, scopes and delivery capacity.</p>
@@ -131,23 +135,36 @@
       <div class="workflow glass"><div><strong>Agree scope</strong><span>Drawings, site interfaces and price</span></div><div><strong>Prepare components</strong><span>Costed materials and fabrication</span></div><div><strong>Assemble on site</strong><span>Agreed installation and checks</span></div><div><strong>Handover</strong><span>Review the scope and collect the balance</span></div></div>
     </section>
     <section id="systems" class="section dark">
-      <div class="section-head"><p class="eyebrow">05 / The future portfolio</p><h2>Walk through what comes next.</h2><p>Walk through four design concepts. Each shows how a different customer could use Fjäll’s building system.</p></div>
+      <div class="section-head"><p class="eyebrow">05 / The future portfolio</p><h2>Step inside the design.</h2><p>Orbit the shell, separate its layers or explore four architectural concepts in 3D.</p></div>
       <div class="future-studio">
         <div id="future-stage" class="future-stage">
           <img id="future-image" src="studio/media/future-forest.webp" alt="" width="1200" height="675" loading="lazy">
+          <canvas id="future-canvas" tabindex="0" aria-label="Interactive 3D architectural model" hidden></canvas>
+          <div id="native-controls" class="native-controls glass" hidden>
+            <button type="button" class="outline" id="native-reset">Reset view</button>
+            <button type="button" class="outline" id="native-walk" aria-pressed="false">Walk</button>
+            <button type="button" class="outline" id="native-explode" aria-pressed="false" hidden>Separate layers</button>
+            <button type="button" class="outline" id="native-close">Exit 3D</button>
+          </div>
+          <div id="native-steps" class="native-steps glass" role="group" aria-label="Walk controls" hidden>
+            <button type="button" data-step="left" aria-label="Step left">←</button><button type="button" data-step="forward" aria-label="Step forward">↑</button><button type="button" data-step="back" aria-label="Step back">↓</button><button type="button" data-step="right" aria-label="Step right">→</button>
+          </div>
           <div class="future-caption">
             <p id="future-type" class="eyebrow">Hospitality · Design concept</p>
             <h3 id="future-title">Forest Sanctuary</h3>
             <p id="future-description">Explore five pavilions and the central courtyard that connects them.</p>
-            <button id="future-enter" type="button" class="primary" aria-haspopup="dialog">Enter 3D walkthrough</button>
+            <button id="future-enter" type="button" class="primary">Enter 3D</button>
+            <p id="native-status" role="status"></p>
           </div>
         </div>
         <div class="future-nav" role="group" aria-label="Choose a portfolio concept">
+          <button type="button" data-future="assembly" aria-pressed="false"><img src="studio/media/assembly-poster.webp" alt="" loading="lazy"><span>Fjäll shell</span></button>
           <button type="button" data-future="forest" aria-pressed="true"><img src="studio/media/future-forest.webp" alt="" loading="lazy"><span>Forest Sanctuary</span></button>
           <button type="button" data-future="solara" aria-pressed="false"><img src="studio/media/future-solara.webp" alt="" loading="lazy"><span>Solara Tide</span></button>
           <button type="button" data-future="shelter" aria-pressed="false"><img src="studio/media/future-shelter.webp" alt="" loading="lazy"><span>Shelter of Sky</span></button>
           <button type="button" data-future="veil" aria-pressed="false"><img src="studio/media/future-veil.webp" alt="" loading="lazy"><span>Veil of Light</span></button>
         </div>
+        <div id="native-views" class="segmented native-views" role="group" aria-label="Camera positions" hidden></div>
         <div class="future-brief">
           <h3>What it demonstrates</h3>
           <p id="future-case">How a hospitality operator can repeat a pavilion format and adapt the layout to a new site.</p>
@@ -158,7 +175,7 @@
       <div class="scene-tabs segmented" id="scene-tabs" aria-label="3D view"><button type="button" data-scene="forest" aria-pressed="true">Forest Sanctuary</button><button type="button" data-scene="assembly" aria-pressed="false">Modular shell</button></div>
       <div class="system-grid">
         <div class="viewer" id="viewer">
-          <img id="viewer-poster" src="https://raw.githubusercontent.com/jplovensa/forest-sanctuary/990dac8dd1034224f019043fca7bea3019a24747/assets/arrival.webp" alt="Forest Sanctuary model study">
+          <img id="viewer-poster" src="studio/media/future-forest.webp" alt="Forest Sanctuary model study">
           <canvas id="architecture" aria-label="Interactive Babylon.js architecture model" tabindex="0" hidden></canvas>
           <div class="viewer-actions"><button class="primary" type="button" id="load-scene">Load 3D model</button><button class="outline" type="button" id="reset-camera" hidden>Reset view</button></div>
           <p id="viewer-status" role="status">Forest Sanctuary · Design study</p>
@@ -171,7 +188,7 @@
       </details>
     </section>
     <section id="materials" class="section atlas">
-      <div class="section-head"><p class="eyebrow">06 / Package menu and materials</p><h2>The materials behind the architecture.</h2><p>Explore the wall, frame and roof systems. The materials are specified as part of the building, so openings, connections and water drainage can be resolved together.</p></div>
+      <div class="section-head"><p class="eyebrow">06 / Package menu and materials</p><h2>What’s inside a Fjäll build.</h2><p>Explore the wall, frame and roof systems. The materials are specified as part of the building, so openings, connections and water drainage can be resolved together.</p></div>
       <div class="offer-grid"><article><h3>Materials supply</h3><p>Architects and contractors specify wall panels, structural profiles and roofing for projects they lead.</p></article><article><h3>Installed shell</h3><p>Developers can buy the components and have Fjäll coordinate the agreed structure and exterior installation.</p></article><article><h3>Selected turnkey</h3><p>On selected projects, clients can contract a broader scope that includes agreed finishes or services.</p></article></div>
       <div class="atlas-tabs segmented" id="atlas-tabs" aria-label="Choose a material"></div>
       <div class="atlas-layout" id="atlas-panel" aria-live="polite">
@@ -324,21 +341,11 @@
     </section>
     <section id="data-room" class="section dark data-room">
       <div><p class="eyebrow">12 / Capital and diligence</p><h2>Fund the next batch when the work is ready.</h2><p>Equity can fund the team, systems and manufacturing capability that support repeat orders. Project working capital bridges supplier payments and customer receipts on contracted work. Request the investment memo, operating model or supporting project documents for diligence.</p><div class="faq"><details><summary>How should I read the pipeline?</summary><p>It is management’s estimate of opportunities. Confirm awards, scope and expected collections during diligence.</p></details><details><summary>How does the downside case change?</summary><p>It combines a lower selling price, lower gross margin and later customer payments. The resulting month-end minimum is Rp220M.</p></details></div></div>
-      <form id="access-form"><label for="document">Which material would you like to review?</label><select id="document" name="document"><option>General investment memo</option><option>Operating model and assumptions</option><option>Project and contract documentation</option><option>Investor call and deal materials</option></select><button class="primary" type="submit">Open access request email</button><p class="fine">Josephine Petra Lovensa · Chief Business Officer</p></form>
+      <form id="access-form"><label for="document">Which material would you like to review?</label><select id="document" name="document"><option>General investment memo</option><option>Operating model and assumptions</option><option>Project and contract documentation</option><option>Investor call and deal materials</option></select><button class="primary" type="submit">Prepare request</button><p class="fine">Josephine Petra Lovensa · Chief Business Officer</p><label id="request-draft-label" for="request-draft" hidden>Request draft</label><textarea id="request-draft" rows="5" readonly hidden></textarea></form>
     </section>
   </main>
-  <footer><img src="studio/media/logo.png" alt="Fjäll Group" width="120" height="31"><a href="https://www.fjallgroup.com/">Fjäll Group website</a><a href="mailto:jlovensa@fjallgroup.com">Investor enquiries</a></footer>
+  <footer><img src="studio/media/logo.png" alt="Fjäll Group" width="120" height="31"><p>Investor enquiries · jlovensa@fjallgroup.com</p></footer>
   <div id="guide" class="guide" hidden><button type="button" id="guide-prev">Previous</button><p id="guide-status" aria-live="polite"></p><button type="button" id="guide-next">Next</button><button type="button" id="guide-close" aria-label="Exit guided briefing">Close</button></div>
-  <dialog id="future-dialog" aria-labelledby="future-dialog-title">
-    <header class="future-dialog-header">
-      <div><h2 id="future-dialog-title">3D walkthrough</h2><p>Choose Walk inside the viewer. Use WASD on desktop or the on-screen controls on mobile.</p></div>
-      <div class="future-dialog-actions">
-        <a id="future-external" class="outline" target="_blank" rel="noopener">Open in new tab</a>
-        <form method="dialog"><button class="primary" type="submit" autofocus>Back to pitch</button></form>
-      </div>
-    </header>
-    <div id="future-frame"></div>
-  </dialog>
   <dialog id="leader-dialog" class="leadership-studio" aria-labelledby="leader-dialog-title">
         <div class="leader-dialog-head">
           <h2 id="leader-dialog-title">Fjäll leadership film</h2>

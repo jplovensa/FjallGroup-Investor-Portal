@@ -1,9 +1,9 @@
 import { mountPitchMotion } from './pitch-motion.js?v=assembly-1';
-import { mountFuture } from './future.js?v=future-1';
+import { mountFuture } from './future.js?v=spatial-1';
 import { mountInvestment } from './investment.js?v=investment-1';
 import { scenarios, reserve, shell } from './model.js';
-import { mountEditorial } from './editorial.js?v=team-logos-1';
-import { createArchitecture, cameraStops, forestPoster } from './architecture.js?v=briefing-3';
+import { mountEditorial } from './editorial.js?v=spatial-1';
+import { createArchitecture, cameraStops, forestPoster } from './architecture.js?v=spatial-1';
 
 const $ = (selector, scope = document) => scope.querySelector(selector);
 const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
@@ -379,7 +379,7 @@ document.addEventListener('keydown', event => {
 });
 const journey = ['systems', 'briefing', 'pipeline', 'vision', 'product', 'materials', 'economics', 'scenarios', 'execution', 'portfolio', 'investment-simulator', 'data-room'];
 let presentedChapters = chapters;
-mountFuture({ beforeWalk: () => { stopTour(); arch.pause(); } });
+mountFuture({ beforeWalk: () => { $('#build-review').open = false; stopTour(); arch.pause(); } });
 $('#assembly-link').addEventListener('click', () => {
   $('#build-review').open = true;
   switchScene('assembly');
@@ -451,5 +451,10 @@ $('#access-form').addEventListener('submit', event => {
   event.preventDefault();
   const subject = 'Fjäll Investor Studio — material request';
   const body = `Hello Josephine,\n\nI would like to request access to: ${$('#document').value}.\n\nThank you.`;
-  location.href = `mailto:jlovensa@fjallgroup.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const draft = $('#request-draft');
+  draft.value = `To: jlovensa@fjallgroup.com\nSubject: ${subject}\n\n${body}`;
+  $('#request-draft-label').hidden = false;
+  draft.hidden = false;
+  draft.focus();
+  draft.select();
 });

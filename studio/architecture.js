@@ -1,11 +1,70 @@
 const release = '8.0.0';
 const forestRoot = 'https://raw.githubusercontent.com/jplovensa/forest-sanctuary/990dac8dd1034224f019043fca7bea3019a24747/assets/';
-export const forestPoster = forestRoot + 'arrival.webp';
+export const forestPoster = 'studio/media/future-forest.webp';
 export const cameraStops = [
   { id: 'arrival', label: 'Pool arrival', eye: [23.6, 6.9, 6.6], target: [13.35, 2.6, -9.2] },
   { id: 'courtyard', label: 'Courtyard', eye: [15.6, 2.45, -5.5], target: [12.86, 1.07, -6.78] },
   { id: 'overview', label: 'Overview', eye: [37, 18, 17], target: [13.4, 1.25, -8.6] },
 ];
+
+const raw = 'https://raw.githubusercontent.com/jplovensa/';
+export const nativeModels = {
+  forest: { stops: cameraStops, walk: 'courtyard' },
+  solara: {
+    url: 'https://jplovensa.github.io/solara-tide/assets/two-bedroom.glb?v=20261119-r6',
+    stops: [
+      { id:'overview', label:'Coast', eye:[26.4,20,32.2], target:[0,1.8,0] },
+      { id:'terrace', label:'Terrace', eye:[8.1,2.34,5.2], target:[6.5,1.1,6] },
+      { id:'living', label:'Living', eye:[7.8,2.34,-3], target:[4.9,1.3,-3.6] },
+      { id:'bedroom', label:'Bedroom', eye:[-9.3,2.34,1.6], target:[-7.6,1.2,1.1] },
+    ],
+    walk: 'terrace',
+  },
+  shelter: {
+    url: raw + 'shelter-of-sky/769db1bd4bf75946ba6c8772bb8ce7971159f80d/dist/assets/shelter.glb',
+    stops: [
+      { id:'overview', label:'Whole villa', eye:[15,9,23], target:[0,1,0] },
+      { id:'terrace', label:'Garden terrace', eye:[-1.5,1.65,6], target:[0,1,-1.5] },
+      { id:'living', label:'Living', eye:[.8,1.65,-.4], target:[-1.95,.75,1] },
+      { id:'bedroom', label:'West pavilion', eye:[-6.1,1.6,2.6], target:[-4.4,.85,.4] },
+    ],
+    walk: 'terrace',
+  },
+  veil: {
+    url: raw + 'veil-of-light/df3c23e09f44852bb29c505835aa3db4b588bbc9/dist/assets/optimized/villa-shell.glb',
+    stops: [
+      { id:'overview', label:'Whole villa', eye:[-26.5,5.8,13], target:[-41.5,2.7,-3.8] },
+      { id:'living', label:'Living', eye:[-42.25,1.72,-4.4], target:[-39.35,.98,-6.35] },
+      { id:'dining', label:'Dining', eye:[-41.65,1.65,-4.55], target:[-38.5,.98,-1.7] },
+    ],
+    walk: 'living',
+  },
+};
+
+async function buildVilla(B, engine, definition) {
+  const view = commonScene(B, engine, true);
+  const { scene, camera, shadow } = view;
+  const { eye, target } = definition.stops[0];
+  setCamera(B, camera, eye, target);
+  try {
+    const url = new URL(definition.url);
+    const folder = url.href.slice(0, url.href.lastIndexOf('/') + 1);
+    const name = url.pathname.split('/').pop() + url.search;
+    const result = await B.SceneLoader.ImportMeshAsync(null, folder, name, scene, undefined, '.glb');
+    if (result.meshes.length < 2) throw new Error('The villa model is unavailable.');
+    for (const mesh of result.meshes) {
+      if (!mesh.getTotalVertices?.()) continue;
+      mesh.receiveShadows = true;
+      if (!/water|glass|ocean/i.test(mesh.name)) shadow.addShadowCaster(mesh);
+    }
+    scene.render();
+    shadow.getShadowMap().refreshRate = B.RenderTargetTexture.REFRESHRATE_RENDER_ONCE;
+    return view;
+  } catch (error) {
+    scene.dispose();
+    throw error;
+  }
+}
 
 let runtime;
 function script(url) {
@@ -104,10 +163,18 @@ async function buildForest(B, engine) {
   }
 }
 
-function buildShell(B, engine) {
+function buildShell(B, engine, studio) {
   const view = commonScene(B, engine, false);
   const { scene, camera, shadow } = view;
   setCamera(B, camera, [12, 8, 13], [0, 1.45, 0]);
+  if (studio) {
+    scene.clearColor = new B.Color4(.045,.09,.10,1);
+    scene.lights[0].intensity = 1.22;
+    scene.lights[1].intensity = 2.05;
+    const rim = new B.DirectionalLight('Studio edge light', new B.Vector3(.4,-.5,.62), scene);
+    rim.diffuse = new B.Color3(.64,.84,1);
+    rim.intensity = .68;
+  }
 
   function finish(name, hex, roughness) {
     const material = new B.PBRMaterial(name, scene);
@@ -126,7 +193,7 @@ function buildShell(B, engine) {
   const glass = finish('Glazed openings', '#a4c5bb', .19);
   glass.alpha = .34;
   glass.backFaceCulling = false;
-  const landscape = finish('Gravel and ground cover', '#989e79', .98);
+  const landscape = finish('Gravel and ground cover', studio ? '#263a39' : '#989e79', .98);
   const fabric = finish('Linen upholstery', '#c3bba5', .92);
   const gravel = finish('Stone terrace', '#b8b3a0', .89);
   const leaf = finish('Native foliage', '#4d6e3a', .92);
@@ -180,7 +247,7 @@ function buildShell(B, engine) {
   for (const x of [-2.97,-1.99]) {
     for (const z of [1.25,1.69]) box('Table leg', [.07,.43,.07], [x,.59,z], timber, 'base');
   }
-  for (const [x,z,scale] of [[-7,-3.6,1.3],[-6.8,4.25,.78],[6.3,-3.1,1.1],[7.9,3.67,.82],[-3.6,-5.9,.92]]) {
+  if (!studio) for (const [x,z,scale] of [[-7,-3.6,1.3],[-6.8,4.25,.78],[6.3,-3.1,1.1],[7.9,3.67,.82],[-3.6,-5.9,.92]]) {
     box('Tree trunk', [.21,1.9*scale,.23], [x,.93*scale,z], timber);
     for (let i = 0; i < 4; i++) {
       const mesh = B.MeshBuilder.CreateIcoSphere('Leaf canopy', { radius: (1.0 + i*.055)*scale, subdivisions: 2 }, scene);
@@ -196,7 +263,7 @@ function buildShell(B, engine) {
   return view;
 }
 
-export function createArchitecture(canvas, frame) {
+export function createArchitecture(canvas, frame, { studio = false } = {}) {
   let engine;
   let B;
   let active;
@@ -206,6 +273,12 @@ export function createArchitecture(canvas, frame) {
   let exploded = true;
   let layer = 'walls';
   let cameraFrame = 0;
+
+  function stopWalking() {
+    if (!active) return;
+    active.walkCamera?.detachControl();
+    active.scene.activeCamera = active.camera;
+  }
   const views = new Map();
   const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; });
   observer.observe(frame);
@@ -275,11 +348,17 @@ export function createArchitecture(canvas, frame) {
         })().catch(error => { ready = undefined; throw error; });
       }
       await ready;
-      if (!views.has(next)) views.set(next, next === 'forest' ? buildForest(B, engine) : Promise.resolve(buildShell(B, engine)));
+      if (!views.has(next)) {
+        const pending = next === 'forest' ? buildForest(B, engine)
+          : next === 'assembly' ? Promise.resolve(buildShell(B, engine, studio))
+          : buildVilla(B, engine, nativeModels[next]);
+        views.set(next, pending);
+      }
       let view;
       try { view = await views.get(next); }
       catch (error) { views.delete(next); throw error; }
       cancelCamera();
+      stopWalking();
       active?.camera.detachControl();
       active = view;
       kind = next;
@@ -293,14 +372,56 @@ export function createArchitecture(canvas, frame) {
     },
     pause() {
       cancelCamera();
+      stopWalking();
       active?.camera.detachControl();
       active = undefined;
       canvas.hidden = true;
     },
     camera(id, duration = 0) {
-      if (kind !== 'forest' || !active) return;
-      const stop = cameraStops.find(item => item.id === id);
-      if (stop) moveCamera(stop.eye, stop.target, duration);
+      if (!active) return;
+      const stop = nativeModels[kind]?.stops.find(item => item.id === id);
+      if (!stop) return;
+      const walk = active.walkCamera;
+      if (walk && active.scene.activeCamera === walk) {
+        walk.position.set(...stop.eye);
+        walk.setTarget(new B.Vector3(...stop.target));
+      } else moveCamera(stop.eye, stop.target, duration);
+    },
+    walk(enabled) {
+      const model = nativeModels[kind];
+      if (!active || !model) return;
+      cancelCamera();
+      const { camera, scene } = active;
+      if (!enabled) {
+        stopWalking();
+        camera.attachControl(canvas, true);
+        return;
+      }
+      camera.detachControl();
+      if (!active.walkCamera) {
+        const walk = new B.UniversalCamera('Walk camera', B.Vector3.Zero(), scene);
+        walk.minZ = .04;
+        walk.speed = .65;
+        walk.keysUp = [38,87];
+        walk.keysDown = [40,83];
+        walk.keysLeft = [37,65];
+        walk.keysRight = [39,68];
+        active.walkCamera = walk;
+      }
+      scene.activeCamera = active.walkCamera;
+      active.walkCamera.attachControl(canvas, true);
+      this.camera(model.walk);
+    },
+    step(direction) {
+      const walk = active?.walkCamera;
+      if (!walk || active.scene.activeCamera !== walk) return;
+      const forward = walk.getForwardRay().direction;
+      forward.y = 0;
+      forward.normalize();
+      const right = B.Vector3.Cross(forward, B.Axis.Y);
+      const offset = direction === 'forward' ? forward : direction === 'back' ? forward.negate()
+        : direction === 'left' ? right.negate() : right;
+      walk.position.addInPlace(offset.scale(.45));
     },
     stopCamera: cancelCamera,
     shell(state) {
@@ -311,8 +432,10 @@ export function createArchitecture(canvas, frame) {
     reset() {
       cancelCamera();
       if (!active) return;
-      if (kind === 'forest') setCamera(B, active.camera, cameraStops[0].eye, cameraStops[0].target);
-      else setCamera(B, active.camera, [12, 8, 13], [0, 1.45, 0]);
+      if (nativeModels[kind]) {
+        const pose = nativeModels[kind].stops[0];
+        setCamera(B, active.camera, pose.eye, pose.target);
+      } else setCamera(B, active.camera, [12, 8, 13], [0, 1.45, 0]);
     },
   };
 }

@@ -16,16 +16,16 @@ const leaders = [
     backdrop: 'garuda', bio: 'Josephine Petra Lovensa came to Fjäll as a proptech founder. She leads commercial growth in Indonesia and built GreenShift, Fjäll’s digital and design arm, to help clients review designs and material requirements before committing to a build.',
     credits: [
       { name: 'GreenShift', detail: 'Built Fjäll’s digital and design arm' },
-      { name: 'Forbes India / D Globalist', detail: 'Select 200 list · 2024', logo: 'credit-forbes.webp', link: 'https://images.news18.com/ms/prod/forbesindia/Secha_Home_517672aee6.pdf' },
-      { name: 'APAC Insider', detail: 'PropTech CEO of the Year · South East Asia, 2026', link: 'https://apacinsider.digital/winners/secha/' },
+      { name: 'Forbes India / D Globalist', detail: 'Select 200 list · 2024', logo: 'credit-forbes.webp' },
+      { name: 'APAC Insider', detail: 'PropTech CEO of the Year · South East Asia, 2026' },
     ],
   },
   {
     name: 'Anthony Garbelotto', short: 'Anthony', role: 'Chief Strategy Officer', portrait: 'anthony',
     backdrop: 'ulaman', bio: 'Before leading strategic partnerships at Fjäll, Anthony Garbelotto coached Great Britain’s men’s national basketball team. His role today is to build the relationships Fjäll needs to enter new markets, from local delivery partners to international customers.',
     credits: [
-      { name: 'Great Britain Basketball', detail: 'Former men’s national team head coach', link: 'https://www.fiba.basketball/en/news/basketballworldcup-2019-european-qualifiers-news-great-britain-appoint-garbelotto-to-lead-the-national-team-program-into-the-qualifiers' },
-      { name: 'Indonesian Basketball League', detail: 'Coach of the Year · 2025', logo: 'credit-ibl.webp', link: 'https://iblindonesia.com/news/anthony-garbelotto-jadi-pelatih-terbaik-di-ibl-gopay-2025' },
+      { name: 'Great Britain Basketball', detail: 'Former men’s national team head coach' },
+      { name: 'Indonesian Basketball League', detail: 'Coach of the Year · 2025', logo: 'credit-ibl.webp' },
     ],
   },
   {
@@ -37,9 +37,8 @@ const leaders = [
 
 function creditItem(credit) {
   const item = document.createElement('li');
-  const content = document.createElement(credit.link ? 'a' : 'div');
+  const content = document.createElement('div');
   content.className = 'leader-credit';
-  if (credit.link) content.href = credit.link;
   if (credit.logo) {
     const logo = new Image();
     logo.src = `studio/media/${credit.logo}`;

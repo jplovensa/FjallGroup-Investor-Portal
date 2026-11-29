@@ -22,20 +22,6 @@
 .build-review>summary{cursor:pointer;font-weight:650;padding:.65rem 0}
 .build-review[open]{padding-bottom:1rem}
 .build-review .scene-tabs{margin:.45rem 0 .95rem}
-body:has(#future-dialog[open]){overflow:hidden}
-#future-dialog{
-  margin:auto;padding:0;overflow:hidden;max-width:none;max-height:none;width:min(97vw,1580px);height:94dvh;
-  background:#10231c;color:#f6f9f1;border:1px solid #9cc4ad85;border-radius:11px
-}
-#future-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
-#future-dialog::backdrop{background:#07150eeb;backdrop-filter:blur(12px)}
-.future-dialog-header{display:flex;justify-content:space-between;align-items:center;gap:.7rem;padding:.75rem 1rem}
-.future-dialog-header h2{font-size:1.22rem;letter-spacing:-.035em;margin:0}
-.future-dialog-header p{color:#c9ddcf;font-size:.8rem;margin:.2rem 0 0}
-.future-dialog-actions{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
-.future-dialog-actions form{margin:0}
-#future-frame{min-height:0;background:#12261e}
-#future-frame iframe{display:block;width:100%;height:100%;border:0;background:#12261e}
 .guide{width:max-content}
 .guide p{max-width:45vw}
 .studio-cover .actions button.primary{gap:.55rem}
@@ -44,9 +30,6 @@ body:has(#future-dialog[open]){overflow:hidden}
   .future-nav button{font-size:.78rem}
   .future-stage{min-height:360px}
   .future-brief{grid-template-columns:1fr;gap:.35rem}
-  #future-dialog{height:100dvh;width:100vw;border-radius:0}
-  .future-dialog-header{padding:.45rem .65rem;gap:.35rem;flex-wrap:wrap}
-  .future-dialog-actions :is(.primary,.outline){min-height:38px;font-size:.78rem;padding:.3rem .55rem}
   .guide{width:calc(100% - 18px);justify-content:space-between;gap:.2rem}
   .guide p{min-width:0;max-width:none}
 }
