@@ -1,5 +1,5 @@
 import { cashSchedule, scenarios, reserve, shell } from './model.js';
-import { createArchitecture, cameraStops, forestPoster } from './architecture.js';
+import { createArchitecture, cameraStops, forestPoster } from './architecture.js?v=cinema-1';
 
 const $ = (selector, scope = document) => scope.querySelector(selector);
 const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
