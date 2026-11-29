@@ -1,7 +1,7 @@
 # Fjäll Investor Demonstration
 
-A standalone prototype on the `private-demonstration` branch. It starts with
-Ulaman Eco Resort, moves through an interactive shell and a Nuanu project example,
+A standalone prototype on the `private-demonstration` branch. It opens at Nuanu Creative City,
+moves through an interactive shell and an Ulaman project example,
 and ends with an editable project cash-flow demonstration.
 
 Run `python3 -m http.server 8000` from the repository root. No build is required.

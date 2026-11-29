@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#10110f">
+  <meta name="theme-color" content="#0d0e10">
   <meta name="description" content="A private Fjäll Group investor demonstration, from building system to project cash flow.">
   <title>Beyond the Build · Fjäll Group</title>
   <link rel="preload" href="studio/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="demonstration/pitch.css">
-  <script type="module" src="demonstration/pitch.js"></script>
+  <link rel="stylesheet" href="demonstration/pitch.css?v=screening-room">
+  <script type="module" src="demonstration/pitch.js?v=screening-room"></script>
 </head>
 <body>
   <a class="skip" href="#build">Skip to the demonstration</a>
@@ -16,38 +16,40 @@
     <a class="wordmark" href="#opening" aria-label="Fjäll Group home"><img src="studio/media/logo.png" alt="Fjäll Group" width="112" height="40"></a>
     <nav aria-label="Demonstration chapters">
       <a href="#opening" aria-current="location">Opening</a>
-      <a href="#build">The build</a>
-      <a href="#cash">Project cash</a>
+      <a href="#build">Building system</a>
+      <a href="#cash">Project cash flow</a>
     </nav>
-    <button class="mast-film text-button" type="button" data-film>Watch assembly film</button>
+    <button class="mast-film text-button" type="button" data-film>Play film</button>
   </header>
 
   <main>
     <section class="opening" id="opening" aria-labelledby="opening-title">
-      <img class="opening-media" src="studio/media/ulaman.webp" alt="" fetchpriority="high">
       <div class="opening-copy">
-        <p class="kicker">Fjäll Group · Investor demonstration</p>
+        <p class="kicker">Investor presentation</p>
         <h1 id="opening-title">Beyond<br>the build.</h1>
-        <p>Fjäll makes modular building systems in Indonesia for villas, resorts and housing.</p>
-        <a class="primary" href="#build">See how it’s built</a>
+        <p>Modular building systems for villas, resorts and housing. Made in Indonesia.</p>
+        <a class="primary" href="#build">Explore the system</a>
       </div>
-      <p class="opening-credit">Ulaman Eco Resort · Bali<br><span>Fjäll scope: insulated building systems and envelope interfaces</span></p>
+      <figure class="opening-plate">
+        <img class="opening-media" src="studio/media/nuanu.webp" alt="A curved structural shell at Nuanu Creative City framed by the Bali landscape" fetchpriority="high">
+        <figcaption class="opening-credit"><strong>Nuanu Creative City</strong><span>Bali, Indonesia · GX-100 and BEMMELS scope</span></figcaption>
+      </figure>
     </section>
 
     <section class="build chapter" id="build" aria-labelledby="build-title">
       <div class="chapter-intro">
         <p class="kicker">The building system</p>
         <div>
-          <h2 id="build-title">A shell made<br>to go together.</h2>
-          <p>Fjäll agrees the shell scope, prepares the components in Indonesia and coordinates assembly on site. Explore the wall panel, frame, roof and base to see what the package includes.</p>
+          <h2 id="build-title">How the shell<br>goes together.</h2>
+          <p>Fjäll defines the shell with the project team, prepares the components in Indonesia and coordinates assembly on site.</p>
         </div>
       </div>
       <div class="build-layout">
         <div class="viewer" id="viewer">
           <img id="viewer-poster" src="studio/media/assembly-poster.webp" alt="Illustrative Fjäll modular shell with a glazed façade and standing seam roof" width="1600" height="900" loading="lazy">
           <canvas id="shell-canvas" tabindex="0" aria-label="Interactive diagram of the Fjäll modular shell. Drag to rotate or use the layer controls." hidden></canvas>
-          <div class="viewer-label"><span></span> Illustrative shell</div>
-          <div class="viewer-control">
+          <div class="viewer-label">Shell assembly · Study</div>
+          <div class="viewer-control"><button class="glass film-control" type="button" data-film><span aria-hidden="true">▶</span> Play assembly film</button>
             <button class="glass" id="view-toggle" type="button">Explore in 3D</button>
             <button class="glass" id="view-reset" type="button" hidden>Reset view</button>
           </div>
@@ -66,15 +68,15 @@
           </figure>
           <h3 id="layer-title">The insulated wall panel</h3>
           <p id="layer-description">The GX-100 composite panel uses an EPS core. Agreeing openings and connections before fabrication helps the installers follow a defined sequence on site.</p>
-          <button class="text-button layer-film" type="button" data-film>Watch the assembly film</button>
+
         </aside>
       </div>
       <figure class="project">
-        <img src="studio/media/nuanu.webp" alt="Nuanu Creative City in Bali seen from above the surrounding grounds" width="1400" height="800" loading="lazy">
+        <img src="studio/media/ulaman.webp" alt="Bamboo pavilions among the trees at Ulaman Eco Resort in Bali" width="1400" height="800" loading="lazy">
         <figcaption>
           <p class="kicker">On site · Bali</p>
-          <h3>Nuanu Creative City</h3>
-          <p>Fjäll’s GX-100 panels and BEMMELS reinforcement formed part of the building system for the dome and cave-club programme.</p>
+          <h3>Ulaman Eco Resort</h3>
+          <p>Fjäll’s scope covered insulated building systems and envelope interfaces for the resort’s bamboo architecture.</p>
         </figcaption>
       </figure>
     </section>
@@ -83,8 +85,8 @@
       <div class="chapter-intro">
         <p class="kicker">Project economics</p>
         <div>
-          <h2 id="cash-title">Follow one order.</h2>
-          <p>A representative <span id="project-area">50 m²</span> shell package. Follow the deposit, fabrication and handover, then move a customer payment to see how much extra cash the job needs.</p>
+          <h2 id="cash-title">The cash cycle.</h2>
+          <p>Follow a <span id="project-area">50 m²</span> shell package from deposit to handover and see what a late payment does to the funding gap.</p>
         </div>
       </div>
       <div class="cash-board">

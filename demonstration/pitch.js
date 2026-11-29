@@ -1,4 +1,4 @@
-import { createShell } from './shell.js';
+import { createShell } from './shell.js?v=screening-room';
 import { cashSchedule, shell } from '../studio/model.js';
 
 const byId = id => document.getElementById(id);
