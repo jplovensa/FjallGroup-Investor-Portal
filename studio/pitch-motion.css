@@ -27,3 +27,4 @@ body:has(#film-dialog[open]){overflow:hidden}
   #film-dialog .film-controls{bottom:max(16px,env(safe-area-inset-bottom))}
   #film-dialog .film-controls button{padding:.45rem .55rem;white-space:nowrap}
 }
+.vision-note{padding:.2rem .85rem .5rem;color:#bfdbca;font-size:.84rem}

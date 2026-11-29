@@ -1,4 +1,4 @@
-import { mountPitchMotion } from './pitch-motion.js?v=video-1';
+import { mountPitchMotion } from './pitch-motion.js?v=assembly-1';
 import { mountFuture } from './future.js?v=future-1';
 import { mountInvestment } from './investment.js?v=investment-1';
 import { scenarios, reserve, shell } from './model.js';

@@ -12,8 +12,8 @@
   <link rel="stylesheet" href="studio/investment.css?v=investment-1">
   <link rel="stylesheet" href="studio/studio-design.css?v=design-3">
   <link rel="stylesheet" href="studio/future.css?v=future-1">
-  <link rel="stylesheet" href="studio/pitch-motion.css?v=video-1">
-  <script type="module" src="studio/studio.js?v=video-1"></script>
+  <link rel="stylesheet" href="studio/pitch-motion.css?v=assembly-1">
+  <script type="module" src="studio/studio.js?v=assembly-1"></script>
 </head>
 <body>
   <a class="skip" href="#briefing">Skip to the investment memo</a>
@@ -82,19 +82,20 @@
       <div class="market-model glass"><div><h3>What Fjäll could serve in a year</h3><p class="fine">A capacity illustration at Rp300M per shell before VAT. Select a volume to see the implied sales value.</p></div><div><label for="volume">Completed shells in one year</label><select id="volume"><option value="36">36 shells</option><option value="60" selected>60 shells</option><option value="84">84 shells</option></select><output id="volume-result" for="volume" aria-live="polite">Rp18.00B illustrative annual sales</output></div></div>
     </section>
     <section id="vision" class="section tinted vision-editorial">
-      <div class="section-head"><p class="eyebrow">03 / The promised land</p><h2>From the first site to the next.</h2><p>Follow a Fjäll shell from the first design through fabrication and delivery, then see what carries over when the developer places a repeat order.</p></div>
+      <div class="section-head"><p class="eyebrow">03 / The promised land</p><h2>From the first site to the next.</h2><p>Watch a Fjäll shell take shape as the frame, panels, glazing and roof move into place. Then see how the system adapts to a second layout.</p></div>
       <div class="vision-film">
-        <video id="vision-film" controls muted playsinline preload="metadata" width="960" height="540" poster="studio/media/housing.webp" aria-label="The Promised Land, from the first site to the next">
-          <source src="studio/media/promised-land.mp4" type="video/mp4">
+        <video id="vision-film" controls muted playsinline preload="metadata" width="960" height="540" poster="studio/media/assembly-poster.webp" aria-label="The Promised Land, from the first site to the next">
+          <source src="studio/media/promised-land.mp4?v=assembly-1" type="video/mp4">
         </video>
         <div class="vision-controls">
           <div class="vision-beats" role="group" aria-label="Jump to a step in the film">
             <button type="button" data-time="0" aria-pressed="true">Specify</button>
-            <button type="button" data-time="4" aria-pressed="false">Prepare</button>
-            <button type="button" data-time="8" aria-pressed="false">Deliver</button>
-            <button type="button" data-time="12" aria-pressed="false">Repeat</button>
+            <button type="button" data-time="3.5" aria-pressed="false">Prepare</button>
+            <button type="button" data-time="7" aria-pressed="false">Deliver</button>
+            <button type="button" data-time="10.5" aria-pressed="false">Repeat</button>
           </div>
         </div>
+        <p class="vision-note">Illustrative assembly. Specifications and installation sequence vary by project.</p>
         <details class="vision-transcript"><summary>Read the four steps</summary>
           <ol><li>Agree the drawings, scope and component list.</li><li>Prepare the components in Bali to the agreed specification.</li><li>Coordinate crews, connections and the installation sequence on site.</li><li>Adapt the design to the next site and carry forward the specifications that still apply.</li></ol>
         </details>
@@ -337,8 +338,8 @@
   </dialog>
   <dialog id="project-dialog"><div id="project-detail"></div><form method="dialog"><button class="outline" type="submit" autofocus>Close project</button></form></dialog>
   <dialog id="film-dialog" aria-label="Fjäll opening film">
-    <video id="opening-video" muted playsinline preload="none" poster="studio/media/hero.webp" aria-label="Fjäll building systems. Engineered components. Assembled on site. Built to repeat.">
-      <source src="studio/media/opening-film.mp4" type="video/mp4">
+    <video id="opening-video" muted playsinline preload="none" poster="studio/media/assembly-poster.webp" aria-label="Fjäll building systems. Made in Bali. From panels to a shell. Built to repeat.">
+      <source src="studio/media/opening-film.mp4?v=assembly-1" type="video/mp4">
     </video>
     <div class="film-controls">
       <div id="opening-progress" aria-hidden="true"></div>
