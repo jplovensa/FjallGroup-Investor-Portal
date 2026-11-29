@@ -11,7 +11,8 @@
   <link rel="stylesheet" href="studio/editorial.css?v=team-logos-1">
   <link rel="stylesheet" href="studio/investment.css?v=investment-1">
   <link rel="stylesheet" href="studio/studio-design.css?v=design-3">
-  <script type="module" src="studio/studio.js?v=design-3"></script>
+  <link rel="stylesheet" href="studio/future.css?v=future-1">
+  <script type="module" src="studio/studio.js?v=future-1"></script>
 </head>
 <body>
   <a class="skip" href="#briefing">Skip to the investment memo</a>
@@ -33,7 +34,8 @@
           <h1 id="hero-title">The second build<br><em>should be easier.</em></h1>
           <p>Fjäll prepares building components in Bali and coordinates site assembly. The investment case rests on reusing that work across a developer’s next sites.</p>
           <div class="actions">
-            <a class="primary" href="#briefing">Read the investment case <span class="studio-arrow studio-arrow-down" aria-hidden="true"></span></a>
+            <button type="button" class="primary" data-journey="systems">Start the guided pitch <span class="studio-arrow studio-arrow-down" aria-hidden="true"></span></button>
+            <a class="outline" href="#briefing">Read the memo</a>
             <a class="outline" href="#investment-simulator">Model your return</a>
             <button type="button" class="cover-film" id="watch-film"><span class="studio-play-icon" aria-hidden="true"></span> Watch opening film</button>
           </div>
@@ -50,7 +52,7 @@
         <ol>
           <li><a href="#briefing">The problem</a></li><li><a href="#pipeline">Market size and starting point</a></li>
           <li><a href="#vision">The promised land</a></li><li><a href="#product">The Fjäll shell</a></li>
-          <li><a href="#systems">The design studio</a></li><li><a href="#materials">Package menu and materials</a></li>
+          <li><a href="#systems">The future portfolio</a></li><li><a href="#materials">Package menu and materials</a></li>
           <li><a href="#economics">Unit economics</a></li><li><a href="#scenarios">Path to growth</a></li>
           <li><a href="#execution">Team and credentials</a></li><li><a href="#portfolio">Origins and track record</a></li>
           <li><a href="#investment-simulator">Investment simulator</a></li><li><a href="#data-room">Capital and diligence</a></li>
@@ -88,7 +90,30 @@
       <div class="workflow glass"><div><strong>Agree scope</strong><span>Drawings, site interfaces and price</span></div><div><strong>Prepare components</strong><span>Costed materials and fabrication</span></div><div><strong>Assemble on site</strong><span>Agreed installation and checks</span></div><div><strong>Handover</strong><span>Review the scope and collect the balance</span></div></div>
     </section>
     <section id="systems" class="section dark">
-      <div class="section-head"><p class="eyebrow">05 / The design studio</p><h2>See the finished idea. Open up the system.</h2><p>Take a camera tour through Forest Sanctuary or switch to the modular shell to see how the roof, frame and wall layers fit together.</p></div>
+      <div class="section-head"><p class="eyebrow">05 / The future portfolio</p><h2>Step inside what Fjäll could build next.</h2><p>Walk through four design concepts. Each shows how a different customer could use Fjäll’s building system.</p></div>
+      <div class="future-studio">
+        <div id="future-stage" class="future-stage">
+          <img id="future-image" src="studio/media/future-forest.webp" alt="" width="1200" height="675" loading="lazy">
+          <div class="future-caption">
+            <p id="future-type" class="eyebrow">Hospitality · Design concept</p>
+            <h3 id="future-title">Forest Sanctuary</h3>
+            <p id="future-description">Explore five pavilions and the central courtyard that connects them.</p>
+            <button id="future-enter" type="button" class="primary" aria-haspopup="dialog">Enter 3D walkthrough</button>
+          </div>
+        </div>
+        <div class="future-nav" role="group" aria-label="Choose a portfolio concept">
+          <button type="button" data-future="forest" aria-pressed="true"><img src="studio/media/future-forest.webp" alt="" loading="lazy"><span>Forest Sanctuary</span></button>
+          <button type="button" data-future="solara" aria-pressed="false"><img src="studio/media/future-solara.webp" alt="" loading="lazy"><span>Solara Tide</span></button>
+          <button type="button" data-future="shelter" aria-pressed="false"><img src="studio/media/future-shelter.webp" alt="" loading="lazy"><span>Shelter of Sky</span></button>
+          <button type="button" data-future="veil" aria-pressed="false"><img src="studio/media/future-veil.webp" alt="" loading="lazy"><span>Veil of Light</span></button>
+        </div>
+        <div class="future-brief">
+          <h3>What it demonstrates</h3>
+          <p id="future-case">How a hospitality operator can repeat a pavilion format and adapt the layout to a new site.</p>
+        </div>
+      </div>
+      <details id="build-review" class="build-review">
+        <summary>Inspect the building system</summary>
       <div class="scene-tabs segmented" id="scene-tabs" aria-label="3D view"><button type="button" data-scene="forest" aria-pressed="true">Forest Sanctuary</button><button type="button" data-scene="assembly" aria-pressed="false">Modular shell</button></div>
       <div class="system-grid">
         <div class="viewer" id="viewer">
@@ -102,6 +127,7 @@
           <div id="assembly-info" hidden><div class="segmented" id="layers" aria-label="Select a building layer"></div><button class="outline explode" type="button" id="explode" aria-pressed="true">Exploded view</button><div id="layer-detail" class="layer-detail" aria-live="polite"></div><p class="fine">Concept illustration. Structural connections and dimensions are specified per project.</p></div>
         </div>
       </div>
+      </details>
     </section>
     <section id="materials" class="section atlas">
       <div class="section-head"><p class="eyebrow">06 / Package menu and materials</p><h2>What’s inside a Fjäll build.</h2><p>Explore the wall, frame and roof systems. The materials are specified as part of the building, so openings, connections and water drainage can be resolved together.</p></div>
@@ -111,7 +137,7 @@
         <figure class="atlas-art"><img id="atlas-photo" src="studio/media/gx100-detail.webp?v=briefing-3" width="1400" height="860" loading="lazy" alt="Illustrated close-up of the GX-100 wall panel cross-section"><figcaption id="atlas-caption">Illustrative GX-100 sample</figcaption></figure>
         <article class="atlas-detail"><p class="eyebrow" id="atlas-type">Wall system</p><h3 id="atlas-title">GX-100</h3><p id="atlas-copy"></p><dl id="atlas-facts" class="atlas-facts"></dl></article>
       </div>
-      <a class="outline atlas-link" href="#systems">Explore the 3D assembly</a>
+      <a class="outline atlas-link" href="#build-review" id="assembly-link">Explore the 3D assembly</a>
     </section>
     <section id="economics" class="section tinted">
       <div class="section-head"><p class="eyebrow">07 / Unit economics · Modelled</p><h2>Follow the cash on one shell.</h2><p>See how much cash a 50 m² order earns, when suppliers need paying and what changes if the customer pays late.</p></div>
@@ -262,6 +288,16 @@
   </main>
   <footer><img src="studio/media/logo.png" alt="Fjäll Group" width="120" height="31"><a href="https://www.fjallgroup.com/">Fjäll Group website</a><a href="mailto:jlovensa@fjallgroup.com">Investor enquiries</a></footer>
   <div id="guide" class="guide" hidden><button type="button" id="guide-prev">Previous</button><p id="guide-status" aria-live="polite"></p><button type="button" id="guide-next">Next</button><button type="button" id="guide-close" aria-label="Exit guided briefing">Close</button></div>
+  <dialog id="future-dialog" aria-labelledby="future-dialog-title">
+    <header class="future-dialog-header">
+      <div><h2 id="future-dialog-title">3D walkthrough</h2><p>Choose Walk inside the viewer. Use WASD on desktop or the on-screen controls on mobile.</p></div>
+      <div class="future-dialog-actions">
+        <a id="future-external" class="outline" target="_blank" rel="noopener">Open in new tab</a>
+        <form method="dialog"><button class="primary" type="submit" autofocus>Back to pitch</button></form>
+      </div>
+    </header>
+    <div id="future-frame"></div>
+  </dialog>
   <dialog id="leader-dialog" class="leadership-studio" aria-labelledby="leader-dialog-title">
         <div class="leader-dialog-head">
           <h2 id="leader-dialog-title">Fjäll leadership film</h2>

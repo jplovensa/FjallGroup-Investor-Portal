@@ -1,3 +1,4 @@
+import { mountFuture } from './future.js?v=future-1';
 import { mountInvestment } from './investment.js?v=investment-1';
 import { scenarios, reserve, shell } from './model.js';
 import { mountEditorial } from './editorial.js?v=team-logos-1';
@@ -216,7 +217,7 @@ resetCamera.addEventListener('click', () => {
   if (sceneName === 'forest') selectStop('arrival');
 });
 viewerPoster.addEventListener('error', () => {
-  if (!viewerPoster.src.endsWith('/studio/media/housing.webp')) viewerPoster.src = media('housing');
+  if (!new URL(viewerPoster.src).pathname.endsWith('/studio/media/housing.webp')) viewerPoster.src = media('housing');
 });
 
 const film = $('#film');
@@ -376,7 +377,7 @@ motionSequence('track',trackSlides,'project');
 
 const chapters = [
   ['briefing', 'The problem'], ['pipeline', 'Market size and starting point'], ['vision', 'The promised land'],
-  ['product', 'The Fjäll shell'], ['systems', 'The design studio'], ['materials', 'Package menu and materials'],
+  ['product', 'The Fjäll shell'], ['systems', 'The future portfolio'], ['materials', 'Package menu and materials'],
   ['economics', 'Unit economics'], ['scenarios', 'Path to growth'], ['execution', 'Team and credentials'],
   ['portfolio', 'Origins and track record'], ['investment-simulator', 'Investment simulator'], ['data-room', 'Capital and diligence'],
 ];
@@ -384,11 +385,11 @@ const guide = $('#guide');
 let guideIndex = 0;
 let guideTrigger;
 function showChapter(index) {
-  guideIndex = Math.min(chapters.length - 1, Math.max(0, index));
-  const [id, title] = chapters[guideIndex];
-  $('#guide-status').textContent = `${guideIndex + 1}/${chapters.length} · ${title}`;
+  guideIndex = Math.min(presentedChapters.length - 1, Math.max(0, index));
+  const [id, title] = presentedChapters[guideIndex];
+  $('#guide-status').textContent = `${guideIndex + 1}/${presentedChapters.length} · ${title}`;
   $('#guide-prev').disabled = guideIndex === 0;
-  $('#guide-next').textContent = guideIndex === chapters.length - 1 ? 'Finish' : 'Next';
+  $('#guide-next').textContent = guideIndex === presentedChapters.length - 1 ? 'Finish' : 'Next';
   focusSection(document.getElementById(id));
 }
 function closeGuide() {
@@ -401,16 +402,40 @@ $$('[data-guide]').forEach(button => button.addEventListener('click', () => {
   showChapter(0);
 }));
 $('#guide-prev').addEventListener('click', () => showChapter(guideIndex - 1));
-$('#guide-next').addEventListener('click', () => guideIndex === chapters.length - 1 ? closeGuide() : showChapter(guideIndex + 1));
+$('#guide-next').addEventListener('click', () => guideIndex === presentedChapters.length - 1 ? closeGuide() : showChapter(guideIndex + 1));
 $('#guide-close').addEventListener('click', closeGuide);
 document.addEventListener('keydown', event => {
-  if (guide.hidden || projectDialog.open || event.target.closest?.('button, select, a, input, textarea')) return;
+  if (guide.hidden || document.querySelector('dialog[open]') || event.target.closest?.('button, select, a, input, textarea')) return;
   if (event.key === 'Escape') closeGuide();
   if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
     event.preventDefault();
     showChapter(guideIndex + (event.key === 'ArrowRight' ? 1 : -1));
   }
 });
+const journey = ['systems', 'briefing', 'pipeline', 'vision', 'product', 'materials', 'economics', 'scenarios', 'execution', 'portfolio', 'investment-simulator', 'data-room'];
+let presentedChapters = chapters;
+mountFuture({ beforeWalk: () => { stopTour(); arch.pause(); } });
+$('#assembly-link').addEventListener('click', () => {
+  $('#build-review').open = true;
+  switchScene('assembly');
+});
+$$('[data-journey]').forEach(button => button.addEventListener('click', () => {
+  guideTrigger = button;
+  presentedChapters = journey.map(id => chapters.find(([key]) => key === id));
+  guide.hidden = false;
+  showChapter(0);
+}));
+document.querySelector('#build-review').addEventListener('toggle', event => {
+  if (!event.target.open) {
+    stopTour();
+    arch.pause();
+    sceneReady = false;
+    viewerPoster.hidden = false;
+    loadScene.hidden = false;
+    resetCamera.hidden = true;
+  }
+});
+
 const readingProgress = $('#reading-progress');
 const chapterLinks = [...$$('#main-nav a'), ...$$('.studio-index a')];
 const chapterSections = chapters.map(([id]) => document.getElementById(id));
