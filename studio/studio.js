@@ -282,7 +282,7 @@ projects.forEach(project => {
 projectDialog.addEventListener('close', () => lastProject?.focus());
 
 const markets = [
-  { id: 'indonesia', label: 'Indonesia', value: 'Rp26B', heading: 'Indonesian project opportunities', copy: 'Three opportunities across Bali and Lombok, subject to project awards, confirmed scope and payment dates.', items: [['Karangasem · Bali', 'Rp10B'], ['Candidasa · Bali', 'Rp6B'], ['Sapo · Lombok', 'Rp10B']] },
+  { id: 'indonesia', label: 'Indonesia', value: 'Rp31B', heading: 'Indonesian project opportunities', copy: 'Wavegarden is ongoing. The three further opportunities are subject to project awards, confirmed scope and payment dates.', items: [['Wavegarden · Bali (ongoing)', 'Rp5B'], ['Karangasem · Bali', 'Rp10B'], ['Candidasa · Bali', 'Rp6B'], ['Sapo · Lombok', 'Rp10B']] },
   { id: 'australia', label: 'Australia', value: 'Rp10B+', heading: 'Australian export prospects', copy: 'Multiple potential projects. Progress depends on purchase orders, available fabrication slots and confirmed payment rights.', items: [['Multiple project prospects', 'Rp10B+']] },
   { id: 'india', label: 'India', value: 'Rp30B+', heading: 'Indian Drop Pod prospects', copy: 'A repeatable export opportunity. Batch sizes, deposits, purchase orders and delivery capacity remain subject to confirmation.', items: [['Drop Pods', 'Rp30B+']] },
 ];
